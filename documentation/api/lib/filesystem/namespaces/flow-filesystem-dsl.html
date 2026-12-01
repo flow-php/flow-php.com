@@ -836,7 +836,7 @@ cross-filesystem moves stream-copy then remove the source (non-atomic).</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">operation_options</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$chunkSize</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">8192</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/Flow-Filesystem-Operations-OperationOptions.html"><abbr title="\Flow\Filesystem\Operations\OperationOptions">OperationOptions</abbr></a></span></code>
+                    <span class="phpdocumentor-signature__name">operation_options</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$chunkSize</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">8 * 1024 * 1024</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/Flow-Filesystem-Operations-OperationOptions.html"><abbr title="\Flow\Filesystem\Operations\OperationOptions">OperationOptions</abbr></a></span></code>
 
     
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
@@ -844,9 +844,9 @@ cross-filesystem moves stream-copy then remove the source (non-atomic).</p>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$chunkSize</span>
                 : <span class="phpdocumentor-argument-list__argument__type">int</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">8192</span>            </dt>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">8 * 1024 * 1024</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>Number of bytes read/written per iteration when streaming across filesystems (default: 8192)</p>
+                    <section class="phpdocumentor-description"><p>Number of bytes read/written per iteration when streaming across filesystems (default: 8 MiB)</p>
 </section>
 
             </dd>
