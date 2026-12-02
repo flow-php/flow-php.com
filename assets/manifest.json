@@ -1,5 +1,5 @@
 {
-    "@symfony\/stimulus-bundle\/controllers.js": "\/assets\/@symfony\/stimulus-bundle\/controllers-894d0b48bf851f6c9ae1459ebb8fbff5.js",
+    "@symfony\/stimulus-bundle\/controllers.js": "\/assets\/@symfony\/stimulus-bundle\/controllers-b1c01605190a21093cf01e99035722b6.js",
     "@symfony\/stimulus-bundle\/loader.js": "\/assets\/@symfony\/stimulus-bundle\/loader-20ecc10cbbb74d097d458e14577bcd99.js",
     "app.js": "\/assets\/app-396eb1b280b9b32f53a44b8e87aa6133.js",
     "bootstrap.js": "\/assets\/bootstrap-13edb607a8c6b40c285e5deacc875a08.js",
@@ -212,6 +212,6 @@
     "wasm\/mago\/mago_wasm_bg.wasm": "\/assets\/wasm\/mago\/mago_wasm_bg-ee314eafed51022d6428a8373f065d48.wasm",
     "wasm\/php.js": "\/assets\/wasm\/php-85ff8debb932d325bd3da1b1b62fa8e9.js",
     "wasm\/php.wasm": "\/assets\/wasm\/php-afa265774ae19f9e1a3e771bbbc1e692.wasm",
-    "wasm\/tools\/flow.phar": "\/assets\/wasm\/tools\/flow-9d60db371d0a7c89d3218a405eeb18e4.phar",
+    "wasm\/tools\/flow.phar": "\/assets\/wasm\/tools\/flow-5c87d42dc45b24e71ac2ab8482ae3ea9.phar",
     "wasm\/vendor\/autoload.php.wasm": "\/assets\/wasm\/vendor\/autoload.php-901f7714ee4a437fea3a9d6638722933.wasm"
 }
