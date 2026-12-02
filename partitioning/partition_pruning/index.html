@@ -20,13 +20,13 @@
         })();
     </script>
 
-    <title>Flow PHP - Partitioning - Partition pruning - Example</title>
-    <meta property="og:title" content="Flow PHP - Partitioning - Partition pruning - Example" />
-    <meta name="twitter:title" content="Flow PHP - Partitioning - Partition pruning - Example" >
+    <title>Skip partitions when reading files in PHP | Flow PHP</title>
+    <meta property="og:title" content="Skip partitions when reading files in PHP | Flow PHP" />
+    <meta name="twitter:title" content="Skip partitions when reading files in PHP | Flow PHP" >
 
-    <meta name="description" content="Code example showing partition pruning partitioning.">
-    <meta property="og:description" content="Code example showing partition pruning partitioning.">
-    <meta name="twitter:description" content="Code example showing partition pruning partitioning.">
+    <meta name="description" content="Filter on a partition column with filter() and the reader never opens the directories that fail the condition, here color=green.">
+    <meta property="og:description" content="Filter on a partition column with filter() and the reader never opens the directories that fail the condition, here color=green.">
+    <meta name="twitter:description" content="Filter on a partition column with filter() and the reader never opens the directories that fail the condition, here color=green.">
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://flow-php.com/partitioning/partition_pruning/" />
@@ -51,7 +51,7 @@
     <link rel="preload" fetchpriority="high" href="/assets/vendor/@fontsource-variable/cabin/files/cabin-latin-wght-normal-09fde3d26ef53aa9d098832893fb5bd9.woff2" as="font" crossorigin>
 
             <style>@font-face{font-family:'Cabin Variable';font-style:normal;font-display:swap;font-weight:400 700;src:url("/assets/vendor/@fontsource-variable/cabin/files/cabin-vietnamese-wght-normal-06275bf9cc72ae49efb1b4013fdca29c.woff2") format('woff2-variations');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Cabin Variable';font-style:normal;font-display:swap;font-weight:400 700;src:url("/assets/vendor/@fontsource-variable/cabin/files/cabin-latin-ext-wght-normal-cbc8f369e84be095dbe968df9de80ba2.woff2") format('woff2-variations');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Cabin Variable';font-style:normal;font-display:swap;font-weight:400 700;src:url("/assets/vendor/@fontsource-variable/cabin/files/cabin-latin-wght-normal-09fde3d26ef53aa9d098832893fb5bd9.woff2") format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-        <link rel="stylesheet" href="/assets/styles/app-7bc4d61fb8e9e190a3c88235ff6710e3.css">
+        <link rel="stylesheet" href="/assets/styles/app-6ffb8afe048495ac8235ae101bb637d9.css">
         <link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" onerror="this.remove()">
     
             <script src="/posthog.js"></script>
@@ -93,40 +93,39 @@
         "flowbite": "/assets/vendor/flowbite/flowbite.index-2d549eb40d809568e83026af5fd66277.js",
         "@symfony/stimulus-bundle": "/assets/@symfony/stimulus-bundle/loader-20ecc10cbbb74d097d458e14577bcd99.js",
         "@hotwired/stimulus": "/assets/vendor/@hotwired/stimulus/stimulus.index-af27b0728a07bda78f2ee3ba84fd1d21.js",
-        "/assets/@symfony/stimulus-bundle/controllers.js": "/assets/@symfony/stimulus-bundle/controllers-370893e23fb8f34de3d75dfbbfc50bf9.js",
-        "/assets/controllers/mermaid_controller.js": "/assets/controllers/mermaid_controller-9a32ae5699afaea825e2a6b255f6a103.js",
-        "/assets/controllers/playground_share_controller.js": "/assets/controllers/playground_share_controller-b46477dc9a9df2f286d21e99aa812dee.js",
-        "/assets/controllers/playground_run_controller.js": "/assets/controllers/playground_run_controller-7aaa0618fce0984e9232541bb4cf89d3.js",
-        "/assets/controllers/code_editor_controller.js": "/assets/controllers/code_editor_controller-6ada1d4fd3a36df179c603d096fd32b4.js",
-        "/assets/controllers/playground_format_controller.js": "/assets/controllers/playground_format_controller-df7389b9b876215a26cf5abb22d7bc9c.js",
-        "/assets/controllers/work_shop_confetti_controller.js": "/assets/controllers/work_shop_confetti_controller-96e71c0375b02555ba4bb64274357f1f.js",
-        "/assets/controllers/playground_tabs_controller.js": "/assets/controllers/playground_tabs_controller-f99c56fc34f1e2fae627a13aeb15348f.js",
-        "/assets/controllers/clipboard_controller.js": "/assets/controllers/clipboard_controller-a875f6c503b7a05733c9a12bcc7a6814.js",
-        "/assets/controllers/horizontal_scroll_controller.js": "/assets/controllers/horizontal_scroll_controller-85b5b3c13fb04790459b8167be1ca1fd.js",
-        "/assets/controllers/work_shop_nav_controller.js": "/assets/controllers/work_shop_nav_controller-3f834d57f9477c932584372ffd2e0bf0.js",
-        "/assets/controllers/scroll_to_top_controller.js": "/assets/controllers/scroll_to_top_controller-57ff8ad71f188ce68f4722b06aa28385.js",
-        "/assets/controllers/all_links_external_controller.js": "/assets/controllers/all_links_external_controller-2814b02105ed2e4f92c5f5747e0e46c8.js",
-        "/assets/controllers/toc_controller.js": "/assets/controllers/toc_controller-1a77aa51990b50e3d6247942ca0d73fa.js",
-        "/assets/controllers/site_search_controller.js": "/assets/controllers/site_search_controller-f6a96d098b6002d6ef98648712c4a66d.js",
-        "/assets/controllers/theme_switch_controller.js": "/assets/controllers/theme_switch_controller-2add5c8740f12415f479a153622011bf.js",
-        "/assets/controllers/playground_reset_controller.js": "/assets/controllers/playground_reset_controller-78985d1d372f9be795ba4fd35d78a527.js",
-        "/assets/controllers/wasm_controller.js": "/assets/controllers/wasm_controller-52fb0541f83c05a8f79c0c94dd0e1aab.js",
-        "/assets/controllers/image_swap_controller.js": "/assets/controllers/image_swap_controller-c22445e2f4c121053a31252d6e4277dd.js",
-        "/assets/controllers/syntax_highlight_controller.js": "/assets/controllers/syntax_highlight_controller-100481964fda5d8851adf00323b7f397.js",
-        "/assets/controllers/playground_help_controller.js": "/assets/controllers/playground_help_controller-3df04a84275f015ef7e6f86e3d9e7383.js",
+        "/assets/@symfony/stimulus-bundle/controllers.js": "/assets/@symfony/stimulus-bundle/controllers-894d0b48bf851f6c9ae1459ebb8fbff5.js",
         "/assets/controllers/playground_output_controller.js": "/assets/controllers/playground_output_controller-29f780a95240cba1c0e04b482e68c92f.js",
-        "/assets/controllers/playground_controller.js": "/assets/controllers/playground_controller-bc7a6da74c29c26033e2ad06f5b2f70f.js",
-        "/assets/controllers/playground_upload_controller.js": "/assets/controllers/playground_upload_controller-bf894f85b7c078e10a5269cb698c1e62.js",
-        "/assets/controllers/work_shop_checkout_controller.js": "/assets/controllers/work_shop_checkout_controller-46124094cc818cf316d5f7ae8db876eb.js",
+        "/assets/controllers/code_editor_controller.js": "/assets/controllers/code_editor_controller-6ada1d4fd3a36df179c603d096fd32b4.js",
         "/assets/controllers/playground_workspace_controller.js": "/assets/controllers/playground_workspace_controller-3c2f93e494c1fccdb0483d8e3963d880.js",
-        "/assets/controllers/code_tabs_controller.js": "/assets/controllers/code_tabs_controller-0aebac4a87164ea304173504b28c058c.js",
-        "/assets/controllers/turnstile_controller.js": "/assets/controllers/turnstile_controller-f38af05e660ec65b36a67bc61a91d1c9.js",
-        "/assets/controllers/work_shop_carousel_controller.js": "/assets/controllers/work_shop_carousel_controller-0e94f33a8d35b6ed62c3d5e44f087ce6.js",
-        "/assets/controllers/playground_storage_controller.js": "/assets/controllers/playground_storage_controller-46f3868ddb676ed42885cbff21bb4140.js",
+        "/assets/controllers/clipboard_controller.js": "/assets/controllers/clipboard_controller-a875f6c503b7a05733c9a12bcc7a6814.js",
+        "/assets/controllers/playground_reset_controller.js": "/assets/controllers/playground_reset_controller-78985d1d372f9be795ba4fd35d78a527.js",
+        "/assets/controllers/scroll_to_top_controller.js": "/assets/controllers/scroll_to_top_controller-57ff8ad71f188ce68f4722b06aa28385.js",
+        "/assets/controllers/wasm_controller.js": "/assets/controllers/wasm_controller-52fb0541f83c05a8f79c0c94dd0e1aab.js",
         "/assets/controllers/work_shop_order_controller.js": "/assets/controllers/work_shop_order_controller-f1c3e9164c42b6372191277b0cbf3982.js",
-        "@panzoom/panzoom": "/assets/vendor/@panzoom/panzoom/panzoom.index-cd8b90b6b954ea71b2caf099539ab48c.js",
-        "/assets/services/mermaid.js": "/assets/services/mermaid-38b784f426081f4dc9ebad01a050dff5.js",
-        "/assets/services/snippet-fingerprint.js": "/assets/services/snippet-fingerprint-ecdca9f86dfd0b5152217084cf6bc7b8.js",
+        "/assets/controllers/playground_storage_controller.js": "/assets/controllers/playground_storage_controller-46f3868ddb676ed42885cbff21bb4140.js",
+        "/assets/controllers/work_shop_nav_controller.js": "/assets/controllers/work_shop_nav_controller-3f834d57f9477c932584372ffd2e0bf0.js",
+        "/assets/controllers/turnstile_controller.js": "/assets/controllers/turnstile_controller-f38af05e660ec65b36a67bc61a91d1c9.js",
+        "/assets/controllers/work_shop_confetti_controller.js": "/assets/controllers/work_shop_confetti_controller-96e71c0375b02555ba4bb64274357f1f.js",
+        "/assets/controllers/playground_format_controller.js": "/assets/controllers/playground_format_controller-df7389b9b876215a26cf5abb22d7bc9c.js",
+        "/assets/controllers/mermaid_controller.js": "/assets/controllers/mermaid_controller-9a32ae5699afaea825e2a6b255f6a103.js",
+        "/assets/controllers/code_tabs_controller.js": "/assets/controllers/code_tabs_controller-0aebac4a87164ea304173504b28c058c.js",
+        "/assets/controllers/playground_help_controller.js": "/assets/controllers/playground_help_controller-3df04a84275f015ef7e6f86e3d9e7383.js",
+        "/assets/controllers/toc_controller.js": "/assets/controllers/toc_controller-1a77aa51990b50e3d6247942ca0d73fa.js",
+        "/assets/controllers/theme_switch_controller.js": "/assets/controllers/theme_switch_controller-2add5c8740f12415f479a153622011bf.js",
+        "/assets/controllers/playground_share_controller.js": "/assets/controllers/playground_share_controller-b46477dc9a9df2f286d21e99aa812dee.js",
+        "/assets/controllers/all_links_external_controller.js": "/assets/controllers/all_links_external_controller-2814b02105ed2e4f92c5f5747e0e46c8.js",
+        "/assets/controllers/playground_controller.js": "/assets/controllers/playground_controller-bc7a6da74c29c26033e2ad06f5b2f70f.js",
+        "/assets/controllers/work_shop_carousel_controller.js": "/assets/controllers/work_shop_carousel_controller-0e94f33a8d35b6ed62c3d5e44f087ce6.js",
+        "/assets/controllers/playground_upload_controller.js": "/assets/controllers/playground_upload_controller-bf894f85b7c078e10a5269cb698c1e62.js",
+        "/assets/controllers/site_search_controller.js": "/assets/controllers/site_search_controller-f6a96d098b6002d6ef98648712c4a66d.js",
+        "/assets/controllers/tag_filter_controller.js": "/assets/controllers/tag_filter_controller-2029b5723f00db40cbf479475302fe07.js",
+        "/assets/controllers/menu_close_controller.js": "/assets/controllers/menu_close_controller-07e53bbcfb5c7402bec2ecdbbaee7227.js",
+        "/assets/controllers/image_swap_controller.js": "/assets/controllers/image_swap_controller-c22445e2f4c121053a31252d6e4277dd.js",
+        "/assets/controllers/playground_run_controller.js": "/assets/controllers/playground_run_controller-7aaa0618fce0984e9232541bb4cf89d3.js",
+        "/assets/controllers/reading_progress_controller.js": "/assets/controllers/reading_progress_controller-a184158ea16f30b320be905253c79d9f.js",
+        "/assets/controllers/syntax_highlight_controller.js": "/assets/controllers/syntax_highlight_controller-0a3acf492f9bce062e6c4165a57fb838.js",
+        "/assets/controllers/work_shop_checkout_controller.js": "/assets/controllers/work_shop_checkout_controller-46124094cc818cf316d5f7ae8db876eb.js",
+        "/assets/controllers/playground_tabs_controller.js": "/assets/controllers/playground_tabs_controller-f99c56fc34f1e2fae627a13aeb15348f.js",
         "codemirror": "/assets/vendor/codemirror/codemirror.index-8b980decd613fa5f035e18571e2fe7fd.js",
         "@codemirror/state": "/assets/vendor/@codemirror/state/state.index-7c4ee203604e54f792fee3acbcb87c93.js",
         "@codemirror/view": "/assets/vendor/@codemirror/view/view.index-bf4b364bf92436eecb2d4cf673461365.js",
@@ -137,10 +136,11 @@
         "/assets/codemirror/flow_completion.js": "/assets/codemirror/flow_completion-62914c94640059e6ad8a638d1a29eb3b.js",
         "/assets/codemirror/flow_tooltips.js": "/assets/codemirror/flow_tooltips-24f431535c6d176014eff19e9346fcf8.js",
         "/assets/models/Violation.js": "/assets/models/Violation-4c9687032725053c94df98f23f106215.js",
-        "/assets/services/mago.js": "/assets/services/mago-98b8181eee469cad95c196e8412c97f6.js",
-        "@codemirror/lang-json": "/assets/vendor/@codemirror/lang-json/lang-json.index-fb800fbad7137750c2cdac4b06084b5b.js",
-        "@codemirror/lang-xml": "/assets/vendor/@codemirror/lang-xml/lang-xml.index-d6e874eae9a7400871fa44cd998d7593.js",
         "clipboard": "/assets/vendor/clipboard/clipboard.index-beae3d7f6a9dda8f8e6a253f81d4465e.js",
+        "/assets/services/mago.js": "/assets/services/mago-98b8181eee469cad95c196e8412c97f6.js",
+        "@panzoom/panzoom": "/assets/vendor/@panzoom/panzoom/panzoom.index-cd8b90b6b954ea71b2caf099539ab48c.js",
+        "/assets/services/mermaid.js": "/assets/services/mermaid-38b784f426081f4dc9ebad01a050dff5.js",
+        "/assets/services/snippet-fingerprint.js": "/assets/services/snippet-fingerprint-ecdca9f86dfd0b5152217084cf6bc7b8.js",
         "prismjs": "/assets/vendor/prismjs/prismjs.index-132821876efc775976b6e4aef9d847a6.js",
         "/assets/prismjs/themes/prism-flow.css": "data:application/javascript,",
         "/assets/prismjs/plugins/autolinker/autolinker.js": "/assets/prismjs/plugins/autolinker/autolinker-efa5395ca6016b871d8fd152524f5f4b.js",
@@ -151,7 +151,10 @@
         "prismjs/components/prism-json.min.js": "/assets/vendor/prismjs/components/prism-json.min-cf8b29c1d22900de623806ef6bb7a475.js",
         "prismjs/components/prism-csv.min.js": "/assets/vendor/prismjs/components/prism-csv.min-8760b5ad94aa7414c993d3fa7681abb9.js",
         "prismjs/components/prism-yaml.min.js": "/assets/vendor/prismjs/components/prism-yaml.min-75dd1a7fc4fcae22fbd4587d78aeefb4.js",
+        "prismjs/components/prism-sql.min.js": "/assets/vendor/prismjs/components/prism-sql.min-dad83960c3965b61622c66908cc056de.js",
         "@polar-sh/checkout/embed": "/assets/vendor/@polar-sh/checkout/embed-bb7951facb90313485c1aa8f0fe616bc.js",
+        "@codemirror/lang-json": "/assets/vendor/@codemirror/lang-json/lang-json.index-fb800fbad7137750c2cdac4b06084b5b.js",
+        "@codemirror/lang-xml": "/assets/vendor/@codemirror/lang-xml/lang-xml.index-d6e874eae9a7400871fa44cd998d7593.js",
         "crelt": "/assets/vendor/crelt/crelt.index-00278a0ffe00bf241d9e5c0b01771c6d.js",
         "@codemirror/language": "/assets/vendor/@codemirror/language/language.index-5d962260bc873cbff962cdd5eaea2c91.js",
         "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-518f9214c86b5ad34b5282fd3648198e.js",
@@ -193,40 +196,39 @@
 <link rel="modulepreload" href="/assets/vendor/flowbite/flowbite.index-2d549eb40d809568e83026af5fd66277.js">
 <link rel="modulepreload" href="/assets/@symfony/stimulus-bundle/loader-20ecc10cbbb74d097d458e14577bcd99.js">
 <link rel="modulepreload" href="/assets/vendor/@hotwired/stimulus/stimulus.index-af27b0728a07bda78f2ee3ba84fd1d21.js">
-<link rel="modulepreload" href="/assets/@symfony/stimulus-bundle/controllers-370893e23fb8f34de3d75dfbbfc50bf9.js">
-<link rel="modulepreload" href="/assets/controllers/mermaid_controller-9a32ae5699afaea825e2a6b255f6a103.js">
-<link rel="modulepreload" href="/assets/controllers/playground_share_controller-b46477dc9a9df2f286d21e99aa812dee.js">
-<link rel="modulepreload" href="/assets/controllers/playground_run_controller-7aaa0618fce0984e9232541bb4cf89d3.js">
-<link rel="modulepreload" href="/assets/controllers/code_editor_controller-6ada1d4fd3a36df179c603d096fd32b4.js">
-<link rel="modulepreload" href="/assets/controllers/playground_format_controller-df7389b9b876215a26cf5abb22d7bc9c.js">
-<link rel="modulepreload" href="/assets/controllers/work_shop_confetti_controller-96e71c0375b02555ba4bb64274357f1f.js">
-<link rel="modulepreload" href="/assets/controllers/playground_tabs_controller-f99c56fc34f1e2fae627a13aeb15348f.js">
-<link rel="modulepreload" href="/assets/controllers/clipboard_controller-a875f6c503b7a05733c9a12bcc7a6814.js">
-<link rel="modulepreload" href="/assets/controllers/horizontal_scroll_controller-85b5b3c13fb04790459b8167be1ca1fd.js">
-<link rel="modulepreload" href="/assets/controllers/work_shop_nav_controller-3f834d57f9477c932584372ffd2e0bf0.js">
-<link rel="modulepreload" href="/assets/controllers/scroll_to_top_controller-57ff8ad71f188ce68f4722b06aa28385.js">
-<link rel="modulepreload" href="/assets/controllers/all_links_external_controller-2814b02105ed2e4f92c5f5747e0e46c8.js">
-<link rel="modulepreload" href="/assets/controllers/toc_controller-1a77aa51990b50e3d6247942ca0d73fa.js">
-<link rel="modulepreload" href="/assets/controllers/site_search_controller-f6a96d098b6002d6ef98648712c4a66d.js">
-<link rel="modulepreload" href="/assets/controllers/theme_switch_controller-2add5c8740f12415f479a153622011bf.js">
-<link rel="modulepreload" href="/assets/controllers/playground_reset_controller-78985d1d372f9be795ba4fd35d78a527.js">
-<link rel="modulepreload" href="/assets/controllers/wasm_controller-52fb0541f83c05a8f79c0c94dd0e1aab.js">
-<link rel="modulepreload" href="/assets/controllers/image_swap_controller-c22445e2f4c121053a31252d6e4277dd.js">
-<link rel="modulepreload" href="/assets/controllers/syntax_highlight_controller-100481964fda5d8851adf00323b7f397.js">
-<link rel="modulepreload" href="/assets/controllers/playground_help_controller-3df04a84275f015ef7e6f86e3d9e7383.js">
+<link rel="modulepreload" href="/assets/@symfony/stimulus-bundle/controllers-894d0b48bf851f6c9ae1459ebb8fbff5.js">
 <link rel="modulepreload" href="/assets/controllers/playground_output_controller-29f780a95240cba1c0e04b482e68c92f.js">
-<link rel="modulepreload" href="/assets/controllers/playground_controller-bc7a6da74c29c26033e2ad06f5b2f70f.js">
-<link rel="modulepreload" href="/assets/controllers/playground_upload_controller-bf894f85b7c078e10a5269cb698c1e62.js">
-<link rel="modulepreload" href="/assets/controllers/work_shop_checkout_controller-46124094cc818cf316d5f7ae8db876eb.js">
+<link rel="modulepreload" href="/assets/controllers/code_editor_controller-6ada1d4fd3a36df179c603d096fd32b4.js">
 <link rel="modulepreload" href="/assets/controllers/playground_workspace_controller-3c2f93e494c1fccdb0483d8e3963d880.js">
-<link rel="modulepreload" href="/assets/controllers/code_tabs_controller-0aebac4a87164ea304173504b28c058c.js">
-<link rel="modulepreload" href="/assets/controllers/turnstile_controller-f38af05e660ec65b36a67bc61a91d1c9.js">
-<link rel="modulepreload" href="/assets/controllers/work_shop_carousel_controller-0e94f33a8d35b6ed62c3d5e44f087ce6.js">
-<link rel="modulepreload" href="/assets/controllers/playground_storage_controller-46f3868ddb676ed42885cbff21bb4140.js">
+<link rel="modulepreload" href="/assets/controllers/clipboard_controller-a875f6c503b7a05733c9a12bcc7a6814.js">
+<link rel="modulepreload" href="/assets/controllers/playground_reset_controller-78985d1d372f9be795ba4fd35d78a527.js">
+<link rel="modulepreload" href="/assets/controllers/scroll_to_top_controller-57ff8ad71f188ce68f4722b06aa28385.js">
+<link rel="modulepreload" href="/assets/controllers/wasm_controller-52fb0541f83c05a8f79c0c94dd0e1aab.js">
 <link rel="modulepreload" href="/assets/controllers/work_shop_order_controller-f1c3e9164c42b6372191277b0cbf3982.js">
-<link rel="modulepreload" href="/assets/vendor/@panzoom/panzoom/panzoom.index-cd8b90b6b954ea71b2caf099539ab48c.js">
-<link rel="modulepreload" href="/assets/services/mermaid-38b784f426081f4dc9ebad01a050dff5.js">
-<link rel="modulepreload" href="/assets/services/snippet-fingerprint-ecdca9f86dfd0b5152217084cf6bc7b8.js">
+<link rel="modulepreload" href="/assets/controllers/playground_storage_controller-46f3868ddb676ed42885cbff21bb4140.js">
+<link rel="modulepreload" href="/assets/controllers/work_shop_nav_controller-3f834d57f9477c932584372ffd2e0bf0.js">
+<link rel="modulepreload" href="/assets/controllers/turnstile_controller-f38af05e660ec65b36a67bc61a91d1c9.js">
+<link rel="modulepreload" href="/assets/controllers/work_shop_confetti_controller-96e71c0375b02555ba4bb64274357f1f.js">
+<link rel="modulepreload" href="/assets/controllers/playground_format_controller-df7389b9b876215a26cf5abb22d7bc9c.js">
+<link rel="modulepreload" href="/assets/controllers/mermaid_controller-9a32ae5699afaea825e2a6b255f6a103.js">
+<link rel="modulepreload" href="/assets/controllers/code_tabs_controller-0aebac4a87164ea304173504b28c058c.js">
+<link rel="modulepreload" href="/assets/controllers/playground_help_controller-3df04a84275f015ef7e6f86e3d9e7383.js">
+<link rel="modulepreload" href="/assets/controllers/toc_controller-1a77aa51990b50e3d6247942ca0d73fa.js">
+<link rel="modulepreload" href="/assets/controllers/theme_switch_controller-2add5c8740f12415f479a153622011bf.js">
+<link rel="modulepreload" href="/assets/controllers/playground_share_controller-b46477dc9a9df2f286d21e99aa812dee.js">
+<link rel="modulepreload" href="/assets/controllers/all_links_external_controller-2814b02105ed2e4f92c5f5747e0e46c8.js">
+<link rel="modulepreload" href="/assets/controllers/playground_controller-bc7a6da74c29c26033e2ad06f5b2f70f.js">
+<link rel="modulepreload" href="/assets/controllers/work_shop_carousel_controller-0e94f33a8d35b6ed62c3d5e44f087ce6.js">
+<link rel="modulepreload" href="/assets/controllers/playground_upload_controller-bf894f85b7c078e10a5269cb698c1e62.js">
+<link rel="modulepreload" href="/assets/controllers/site_search_controller-f6a96d098b6002d6ef98648712c4a66d.js">
+<link rel="modulepreload" href="/assets/controllers/tag_filter_controller-2029b5723f00db40cbf479475302fe07.js">
+<link rel="modulepreload" href="/assets/controllers/menu_close_controller-07e53bbcfb5c7402bec2ecdbbaee7227.js">
+<link rel="modulepreload" href="/assets/controllers/image_swap_controller-c22445e2f4c121053a31252d6e4277dd.js">
+<link rel="modulepreload" href="/assets/controllers/playground_run_controller-7aaa0618fce0984e9232541bb4cf89d3.js">
+<link rel="modulepreload" href="/assets/controllers/reading_progress_controller-a184158ea16f30b320be905253c79d9f.js">
+<link rel="modulepreload" href="/assets/controllers/syntax_highlight_controller-0a3acf492f9bce062e6c4165a57fb838.js">
+<link rel="modulepreload" href="/assets/controllers/work_shop_checkout_controller-46124094cc818cf316d5f7ae8db876eb.js">
+<link rel="modulepreload" href="/assets/controllers/playground_tabs_controller-f99c56fc34f1e2fae627a13aeb15348f.js">
 <link rel="modulepreload" href="/assets/vendor/codemirror/codemirror.index-8b980decd613fa5f035e18571e2fe7fd.js">
 <link rel="modulepreload" href="/assets/vendor/@codemirror/state/state.index-7c4ee203604e54f792fee3acbcb87c93.js">
 <link rel="modulepreload" href="/assets/vendor/@codemirror/view/view.index-bf4b364bf92436eecb2d4cf673461365.js">
@@ -237,10 +239,11 @@
 <link rel="modulepreload" href="/assets/codemirror/flow_completion-62914c94640059e6ad8a638d1a29eb3b.js">
 <link rel="modulepreload" href="/assets/codemirror/flow_tooltips-24f431535c6d176014eff19e9346fcf8.js">
 <link rel="modulepreload" href="/assets/models/Violation-4c9687032725053c94df98f23f106215.js">
-<link rel="modulepreload" href="/assets/services/mago-98b8181eee469cad95c196e8412c97f6.js">
-<link rel="modulepreload" href="/assets/vendor/@codemirror/lang-json/lang-json.index-fb800fbad7137750c2cdac4b06084b5b.js">
-<link rel="modulepreload" href="/assets/vendor/@codemirror/lang-xml/lang-xml.index-d6e874eae9a7400871fa44cd998d7593.js">
 <link rel="modulepreload" href="/assets/vendor/clipboard/clipboard.index-beae3d7f6a9dda8f8e6a253f81d4465e.js">
+<link rel="modulepreload" href="/assets/services/mago-98b8181eee469cad95c196e8412c97f6.js">
+<link rel="modulepreload" href="/assets/vendor/@panzoom/panzoom/panzoom.index-cd8b90b6b954ea71b2caf099539ab48c.js">
+<link rel="modulepreload" href="/assets/services/mermaid-38b784f426081f4dc9ebad01a050dff5.js">
+<link rel="modulepreload" href="/assets/services/snippet-fingerprint-ecdca9f86dfd0b5152217084cf6bc7b8.js">
 <link rel="modulepreload" href="/assets/vendor/prismjs/prismjs.index-132821876efc775976b6e4aef9d847a6.js">
 <link rel="modulepreload" href="/assets/prismjs/plugins/autolinker/autolinker-efa5395ca6016b871d8fd152524f5f4b.js">
 <link rel="modulepreload" href="/assets/vendor/prismjs/plugins/autoloader/prism-autoloader-38a9b68c655ffe286da7cb57673b2286.js">
@@ -250,7 +253,10 @@
 <link rel="modulepreload" href="/assets/vendor/prismjs/components/prism-json.min-cf8b29c1d22900de623806ef6bb7a475.js">
 <link rel="modulepreload" href="/assets/vendor/prismjs/components/prism-csv.min-8760b5ad94aa7414c993d3fa7681abb9.js">
 <link rel="modulepreload" href="/assets/vendor/prismjs/components/prism-yaml.min-75dd1a7fc4fcae22fbd4587d78aeefb4.js">
+<link rel="modulepreload" href="/assets/vendor/prismjs/components/prism-sql.min-dad83960c3965b61622c66908cc056de.js">
 <link rel="modulepreload" href="/assets/vendor/@polar-sh/checkout/embed-bb7951facb90313485c1aa8f0fe616bc.js">
+<link rel="modulepreload" href="/assets/vendor/@codemirror/lang-json/lang-json.index-fb800fbad7137750c2cdac4b06084b5b.js">
+<link rel="modulepreload" href="/assets/vendor/@codemirror/lang-xml/lang-xml.index-d6e874eae9a7400871fa44cd998d7593.js">
 <link rel="modulepreload" href="/assets/vendor/crelt/crelt.index-00278a0ffe00bf241d9e5c0b01771c6d.js">
 <link rel="modulepreload" href="/assets/vendor/@codemirror/language/language.index-5d962260bc873cbff962cdd5eaea2c91.js">
 <link rel="modulepreload" href="/assets/vendor/@lezer/highlight/highlight.index-518f9214c86b5ad34b5282fd3648198e.js">
@@ -294,7 +300,7 @@
                    >
                     Playground
                 </a>
-                                            <a href="/reading/array/#example"
+                                            <a href="/examples/"
                    class="rounded-md px-2 2xl:px-3 py-2 whitespace-nowrap font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06] transition-colors no-underline !text-slate-900 bg-slate-100 dark:!text-white dark:bg-white/[0.08] "
                    aria-current="page">
                     Examples
@@ -445,7 +451,7 @@
                             </a>
                         </li>
                                             <li>
-                            <a href="/reading/array/#example"
+                            <a href="/examples/"
                                class="flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-slate-900 hover:bg-slate-100 dark:text-white dark:hover:bg-white/[0.06] no-underline ">
                                 <img src="/assets/images/icons/code-5d9f22dbc373192322ba3d1f4422371f.svg" alt="" width="20" height="20" class="opacity-75 dark:invert-0 invert">
                                 Examples
@@ -577,233 +583,154 @@
     <main id="main">
         
             <div class="pt-10 pb-5 px-4 sm:px-6 lg:px-8 mx-auto max-w-screen-2xl">
-        <span class="eyebrow">
-            <span class="h-1.5 w-1.5 rounded-full bg-orange-100"></span>
-            Examples
-        </span>
-        <h1 class="mt-3 section-title mb-5">Partitioning</h1>
+        <nav aria-label="Breadcrumb" class="eyebrow">
+            <a href="/examples/">Examples</a> / <a href="/examples/#Partition">Partition</a>
+        </nav>
+        <h1 class="mt-3 section-title">Skip partitions when reading files in PHP</h1>
+        <p class="mt-3 muted text-lg leading-relaxed">Filter on a partition column with filter() and the reader never opens the directories that fail the condition, here color=green.</p>
 
-        <nav aria-label="Example topics" class="rounded-xl border border-slate-200 bg-white p-1.5 dark:border-white/10 dark:bg-white/[0.03]">
-    <ul class="flex whitespace-nowrap overflow-x-auto gap-1 scrollbar-hide">
-                                <li class="grow">
-                <a href="/getting_started/01_first_pipeline/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                   >
-                    Getting started
-                </a>
-            </li>
-                                <li class="grow">
-                <a href="/reading/array/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                   >
-                    Reading
-                </a>
-            </li>
-                                <li class="grow">
-                <a href="/writing/array/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                   >
-                    Writing
-                </a>
-            </li>
-                                <li class="grow">
-                <a href="/columns/create/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                   >
-                    Columns
-                </a>
-            </li>
-                                <li class="grow">
-                <a href="/inspecting/display/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                   >
-                    Inspecting
-                </a>
-            </li>
-                                <li class="grow">
-                <a href="/transformations/literals/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                   >
-                    Transformations
-                </a>
-            </li>
-                                <li class="grow">
-                <a href="/aggregations/group_by/group_by/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                   >
-                    Aggregations
-                </a>
-            </li>
-                                <li class="grow">
-                <a href="/window_functions/row_number/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                   >
-                    Window functions
-                </a>
-            </li>
-                                <li class="grow">
-                <a href="/joins/join/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                   >
-                    Joins
-                </a>
-            </li>
-                                <li class="grow">
-                <a href="/schema/inferring/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                   >
-                    Schema
-                </a>
-            </li>
-                                <li class="grow">
-                <a href="/partitioning/partitioning/overwrite/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          bg-orange-100 text-white hover:bg-orange-200"
-                   aria-current="page">
-                    Partitioning
-                </a>
-            </li>
-                                <li class="grow">
-                <a href="/batching/batch_by/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                   >
-                    Batching
-                </a>
-            </li>
-                                <li class="grow">
-                <a href="/caching/cache/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                   >
-                    Caching
-                </a>
-            </li>
-                                <li class="grow">
-                <a href="/filesystem/local/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                   >
-                    Filesystem
-                </a>
-            </li>
-                                <li class="grow">
-                <a href="/types/assert/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                   >
-                    Types
-                </a>
-            </li>
-                                <li class="grow">
-                <a href="/telemetry/tracer/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                   >
-                    Telemetry
-                </a>
-            </li>
-                                <li class="grow">
-                <a href="/errors/ignore/#example"
-                   class="flex items-center justify-center w-full rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors
-                          text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                   >
-                    Errors
-                </a>
-            </li>
-            </ul>
-</nav>
+        <div class="mt-6 grid gap-3 sm:grid-cols-3 lg:max-w-6xl" data-ph-capture-attribute-link-location="example_menu" data-controller="menu-close" data-action="click@window->menu-close#closeOutside keydown.esc@window->menu-close#closeAll">
+            <details class="tag-filter-menu " name="example-nav" data-menu-close-target="menu">
+    <summary class="tag-filter-trigger">
+        <span class="tag-filter-label">I want to</span>
+        <span class="tag-filter-selected" data-active>Partition</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-chevron" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="tag-filter-panel" role="group" aria-label="I want to">
+                    <a class="tag-filter-option" href="/getting_started/01_first_pipeline/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Start</span>
+                                    <span class="tag-filter-count">5</span>
+                            </a>
+                    <a class="tag-filter-option" href="/reading/array/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Read</span>
+                                    <span class="tag-filter-count">13</span>
+                            </a>
+                    <a class="tag-filter-option" href="/writing/array/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Write</span>
+                                    <span class="tag-filter-count">12</span>
+                            </a>
+                    <a class="tag-filter-option" href="/columns/create/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Select columns</span>
+                                    <span class="tag-filter-count">7</span>
+                            </a>
+                    <a class="tag-filter-option" href="/inspecting/display/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Inspect</span>
+                                    <span class="tag-filter-count">3</span>
+                            </a>
+                    <a class="tag-filter-option" href="/transformations/literals/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Transform</span>
+                                    <span class="tag-filter-count">11</span>
+                            </a>
+                    <a class="tag-filter-option" href="/aggregations/group_by/group_by/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Aggregate</span>
+                                    <span class="tag-filter-count">3</span>
+                            </a>
+                    <a class="tag-filter-option" href="/window_functions/row_number/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Rank</span>
+                                    <span class="tag-filter-count">4</span>
+                            </a>
+                    <a class="tag-filter-option" href="/joins/join/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Join</span>
+                                    <span class="tag-filter-count">3</span>
+                            </a>
+                    <a class="tag-filter-option" href="/schema/inferring/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Validate</span>
+                                    <span class="tag-filter-count">6</span>
+                            </a>
+                    <a class="tag-filter-option" href="/partitioning/partitioning/overwrite/#example" aria-current="page">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Partition</span>
+                                    <span class="tag-filter-count">5</span>
+                            </a>
+                    <a class="tag-filter-option" href="/batching/batch_by/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Batch</span>
+                                    <span class="tag-filter-count">4</span>
+                            </a>
+                    <a class="tag-filter-option" href="/caching/cache/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Cache</span>
+                                    <span class="tag-filter-count">1</span>
+                            </a>
+                    <a class="tag-filter-option" href="/filesystem/local/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Store files</span>
+                                    <span class="tag-filter-count">4</span>
+                            </a>
+                    <a class="tag-filter-option" href="/types/assert/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Cast</span>
+                                    <span class="tag-filter-count">3</span>
+                            </a>
+                    <a class="tag-filter-option" href="/telemetry/tracer/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Observe</span>
+                                    <span class="tag-filter-count">6</span>
+                            </a>
+                    <a class="tag-filter-option" href="/errors/ignore/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                                                    <span class="tag-filter-option-name">Handle errors</span>
+                                    <span class="tag-filter-count">3</span>
+                            </a>
+            </div>
+</details>
+            <details class="tag-filter-menu tag-filter-menu-topic" name="example-nav" data-menu-close-target="menu">
+    <summary class="tag-filter-trigger">
+        <span class="tag-filter-label">Example</span>
+        <span class="tag-filter-selected" data-active>Partition pruning</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-chevron" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="tag-filter-panel" role="group" aria-label="Example">
+                    <a class="tag-filter-option" href="/partitioning/partitioning/overwrite/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4"/><path d="M7 16.5a1.5 1.5 0 0 0 -3 0v3a1.5 1.5 0 0 0 3 0"/><path d="M10 20.25c0 .414 .336 .75 .75 .75h1.25a1 1 0 0 0 1 -1v-1a1 1 0 0 0 -1 -1h-1a1 1 0 0 1 -1 -1v-1a1 1 0 0 1 1 -1h1.25a.75 .75 0 0 1 .75 .75"/><path d="M16 15l2 6l2 -6"/></svg>
 
-        <div class="-mt-20 pt-20">
-            <nav aria-label="Example" class="mt-3 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-white/10 dark:bg-white/[0.03]">
-                <ul class="flex whitespace-nowrap overflow-x-auto gap-1 scrollbar-hide">
-                                                                    <li>
-                            <a href="/partitioning/partitioning/overwrite/#example"
-                               class="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium no-underline transition-colors
-                                      text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                               >
-                                <img src="/assets/images/icons/flow-cafc61a123235340b0846daa351952ee.svg" alt="" width="14" height="14" class="opacity-80 dark:invert-0 invert">
-                                Partitioning
+                                <span class="tag-filter-option-name">Partitioning</span>
                             </a>
-                        </li>
-                                                                    <li>
-                            <a href="/partitioning/partition_placeholders/#example"
-                               class="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium no-underline transition-colors
-                                      text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                               >
-                                <img src="/assets/images/icons/flow-cafc61a123235340b0846daa351952ee.svg" alt="" width="14" height="14" class="opacity-80 dark:invert-0 invert">
-                                Partition placeholders
-                            </a>
-                        </li>
-                                                                    <li>
-                            <a href="/partitioning/reading/basic/#example"
-                               class="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium no-underline transition-colors
-                                      text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                               >
-                                <img src="/assets/images/icons/flow-cafc61a123235340b0846daa351952ee.svg" alt="" width="14" height="14" class="opacity-80 dark:invert-0 invert">
-                                Reading
-                            </a>
-                        </li>
-                                                                    <li>
-                            <a href="/partitioning/partition_pruning/#example"
-                               class="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium no-underline transition-colors
-                                      bg-orange-100 text-white hover:bg-orange-200"
-                               aria-current="page">
-                                <img src="/assets/images/icons/flow-cafc61a123235340b0846daa351952ee.svg" alt="" width="14" height="14" class="opacity-80 ">
-                                Partition pruning
-                            </a>
-                        </li>
-                                                                    <li>
-                            <a href="/partitioning/path_partitions/#example"
-                               class="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium no-underline transition-colors
-                                      text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06]"
-                               >
-                                <img src="/assets/images/icons/flow-cafc61a123235340b0846daa351952ee.svg" alt="" width="14" height="14" class="opacity-80 dark:invert-0 invert">
-                                Path partitions
-                            </a>
-                        </li>
-                                    </ul>
-            </nav>
+                    <a class="tag-filter-option" href="/partitioning/partition_placeholders/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4"/><path d="M7 16.5a1.5 1.5 0 0 0 -3 0v3a1.5 1.5 0 0 0 3 0"/><path d="M10 20.25c0 .414 .336 .75 .75 .75h1.25a1 1 0 0 0 1 -1v-1a1 1 0 0 0 -1 -1h-1a1 1 0 0 1 -1 -1v-1a1 1 0 0 1 1 -1h1.25a.75 .75 0 0 1 .75 .75"/><path d="M16 15l2 6l2 -6"/></svg>
 
-            
-            <div id="example" class="-mt-36 pt-36">
-                                    <h2 class="text-xl font-semibold mt-8 mb-3">Description</h2>
-                    <article id="example-description"
-                             class="card overflow-auto"
-                            data-controller="all-links-external"
-                    >
-                        <p>A <code>filter()</code> that reads only partition columns is pushed into the reader: directories whose path
-fails the predicate (<code>color=green</code>) are never opened.</p>
+                                <span class="tag-filter-option-name">Partition placeholders</span>
+                            </a>
+                    <a class="tag-filter-option" href="/partitioning/reading/basic/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4"/><path d="M7 16.5a1.5 1.5 0 0 0 -3 0v3a1.5 1.5 0 0 0 3 0"/><path d="M10 20.25c0 .414 .336 .75 .75 .75h1.25a1 1 0 0 0 1 -1v-1a1 1 0 0 0 -1 -1h-1a1 1 0 0 1 -1 -1v-1a1 1 0 0 1 1 -1h1.25a.75 .75 0 0 1 .75 .75"/><path d="M16 15l2 6l2 -6"/></svg>
 
-                    </article>
-                
-                                    <h2 class="text-xl font-semibold mt-8 mb-3">Documentation</h2>
-                    <article class="card overflow-auto">
-                        <p>Partitioning is declared on the loader, and lets a reader skip whole directories.</p>
-<ul>
-<li><a href="/documentation/components/core/partitioning/">Partitioning</a></li>
-</ul>
+                                <span class="tag-filter-option-name">Reading</span>
+                            </a>
+                    <a class="tag-filter-option" href="/partitioning/partition_pruning/#example" aria-current="page">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4"/><path d="M7 16.5a1.5 1.5 0 0 0 -3 0v3a1.5 1.5 0 0 0 3 0"/><path d="M10 20.25c0 .414 .336 .75 .75 .75h1.25a1 1 0 0 0 1 -1v-1a1 1 0 0 0 -1 -1h-1a1 1 0 0 1 -1 -1v-1a1 1 0 0 1 1 -1h1.25a.75 .75 0 0 1 .75 .75"/><path d="M16 15l2 6l2 -6"/></svg>
 
-                    </article>
-                
-                <h2 class="text-xl font-semibold mt-8 mb-3" id="documentation">Code</h2><div id="code" class="relative"><div class="absolute top-3 right-3 flex gap-2 z-10"><a href="/playground/partitioning/partition_pruning/"
-                           data-ph-capture-attribute-cta="example_playground"
-                           class="inline-flex items-center justify-center h-9 w-9 rounded-md bg-orange-100 hover:bg-orange-200 text-white no-underline"
-                           title="Try in Playground"
-                           aria-label="Try in Playground"><img src="/assets/images/icons/play-b3d8bbbafaea96f437f51fa0a5041e8f.svg" alt="" width="18" height="18"></a><button class="inline-flex items-center justify-center h-9 w-9 rounded-md bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 [&.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] dark:border-white/10 dark:text-white"
+                                <span class="tag-filter-option-name">Partition pruning</span>
+                            </a>
+                    <a class="tag-filter-option" href="/partitioning/path_partitions/#example" >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tag-filter-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0" aria-hidden="true"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/></svg>
+
+                                <span class="tag-filter-option-name">Path partitions</span>
+                            </a>
+            </div>
+</details>
+                    </div>
+
+        <div id="example" class="mt-8 grid scroll-mt-36 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+            <div class="contents lg:block lg:min-w-0 lg:space-y-6">
+                <div id="code" class="card order-2 min-w-0 overflow-hidden !p-0"><div class="flex items-center justify-between border-b border-slate-200 px-4 py-2 dark:border-white/10"><span class="muted font-mono text-sm" data-code-file>code.php</span><button class="relative inline-flex items-center justify-center h-9 w-9 rounded-md bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 [&.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] dark:border-white/10 dark:text-white"
                                 data-clipboard-target="#code-php"
                                 aria-label="Copy code"
-                                data-controller="clipboard" data-clipboard-kind-value="example"><img src="/assets/images/icons/copy-989b160d0097e8acebf8e18e3d2838c6.svg" alt="" width="18" height="18" class="dark:invert-0 invert"></button></div><pre id="code-php" class="card !p-4 overflow-auto language-php" data-controller="syntax-highlight"><code>&lt;?php
+                                data-controller="clipboard" data-clipboard-kind-value="example"><img src="/assets/images/icons/copy-989b160d0097e8acebf8e18e3d2838c6.svg" alt="" width="18" height="18" class="dark:invert-0 invert"></button></div><pre id="code-php" class="!m-0 !rounded-none !border-0 !bg-transparent !p-4 overflow-auto language-php" data-controller="syntax-highlight"><code>&lt;?php
 
 declare(strict_types=1);
 
@@ -818,27 +745,74 @@ data_frame()
     -&gt;collect()
     -&gt;write(to_output(truncate: false))
     -&gt;run();
-</code></pre></div>            </div>
-
-            <div class="mt-5">
-                <script src="https://giscus.app/client.js"
-                        data-repo="flow-php/flow-php.com"
-                        data-repo-id="R_kgDOHja2Yg"
-                        data-category="Examples"
-                        data-category-id="DIC_kwDOHja2Ys4CieC7"
-                        data-mapping="url"
-                        data-strict="0"
-                        data-reactions-enabled="0"
-                        data-emit-metadata="0"
-                        data-input-position="bottom"
-                        data-theme="preferred_color_scheme"
-                        data-lang="en"
-                        crossorigin="anonymous"
-                        async>
-                </script>
+</code></pre></div>            <nav aria-label="More examples" class="order-4 grid gap-3 sm:grid-cols-2" data-ph-capture-attribute-link-location="example_pager">
+                                                                                                                                                                                                                                                <a rel="prev" href="/partitioning/reading/basic/" class="example-pager group">
+                                <span class="example-pager-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span>
+                                <span class="min-w-0">
+                                    <span class="example-pager-label">Previous in Partition</span>
+                                    <span class="example-pager-name">Reading</span>
+                                </span>
+                            </a>
+                                                                                                        <a rel="next" href="/partitioning/path_partitions/" class="example-pager group justify-end text-right sm:col-start-2">
+                                <span class="min-w-0">
+                                    <span class="example-pager-label">Next in Partition</span>
+                                    <span class="example-pager-name">Path partitions</span>
+                                </span>
+                                <span class="example-pager-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+                            </a>
+                                                                                                            </nav>
             </div>
+
+            <aside class="contents lg:sticky lg:top-24 lg:block lg:space-y-6">
+                <section class="card order-1">
+                                            <h2 class="eyebrow mb-3">About</h2>
+                        <article id="example-description" class="mb-5 overflow-auto" data-controller="all-links-external">
+                            <p>A <code>filter()</code> that reads only partition columns is pushed into the reader: directories whose path
+fails the predicate (<code>color=green</code>) are never opened.</p>
+
+                        </article>
+                                        <a href="/playground/partitioning/partition_pruning/"
+                       data-ph-capture-attribute-cta="example_playground"
+                       class="btn btn-primary w-full no-underline">
+                        <img src="/assets/images/icons/play-b3d8bbbafaea96f437f51fa0a5041e8f.svg" alt="" width="18" height="18">
+                        Run in Playground
+                    </a>
+                </section>
+
+                                    <section class="card order-3" data-ph-capture-attribute-link-location="example_docs">
+                        <h2 class="eyebrow mb-3">Related docs</h2>
+                        <div class="example-docs">
+                            <p>Partitioning is declared on the loader, and lets a reader skip whole directories.</p>
+<ul>
+<li><a href="/documentation/components/core/partitioning/">Partitioning</a></li>
+</ul>
+
+                        </div>
+                    </section>
+                
+                            </aside>
+        </div>
+
+        <div class="mt-5">
+            <script src="https://giscus.app/client.js"
+                    data-repo="flow-php/flow-php.com"
+                    data-repo-id="R_kgDOHja2Yg"
+                    data-category="Examples"
+                    data-category-id="DIC_kwDOHja2Ys4CieC7"
+                    data-mapping="url"
+                    data-strict="0"
+                    data-reactions-enabled="0"
+                    data-emit-metadata="0"
+                    data-input-position="bottom"
+                    data-theme="preferred_color_scheme"
+                    data-lang="en"
+                    crossorigin="anonymous"
+                    async>
+            </script>
         </div>
     </div>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Examples","item":"https://flow-php.com/examples/"},{"@type":"ListItem","position":2,"name":"Skip partitions when reading files in PHP","item":"https://flow-php.com/partitioning/partition_pruning/"}]}</script>
 
                     <section class="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8 mt-20 lg:mt-28">
     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-8">
@@ -888,7 +862,7 @@ data_frame()
                     <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="/documentation/">Docs</a></li>
                     <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="/guides/">Guides</a></li>
                     <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="/playground/">Playground</a></li>
-                    <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="/reading/array/#example">Examples</a></li>
+                    <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="/examples/">Examples</a></li>
                     <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="/changelog/">Changelog</a></li>
                 </ul>
             </div>

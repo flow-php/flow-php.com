@@ -571,6 +571,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Bridge-Symfony-TelemetryBundle-Instrumentation-Doctrine-DBAL-DbAttributes.html#constant_DB_CONNECTION_NAME"
         },                {
+            "fqsen": "\\Flow\\Bridge\\Symfony\\TelemetryBundle\\Instrumentation\\Doctrine\\DBAL\\DbAttributes\u003A\u003ADB_RESPONSE_AFFECTED_ROWS",
+            "name": "DB_RESPONSE_AFFECTED_ROWS",
+            "summary": "",
+            "url": "classes/Flow-Bridge-Symfony-TelemetryBundle-Instrumentation-Doctrine-DBAL-DbAttributes.html#constant_DB_RESPONSE_AFFECTED_ROWS"
+        },                {
             "fqsen": "\\Flow\\Bridge\\Symfony\\TelemetryBundle\\Instrumentation\\Doctrine\\DBAL\\DbAttributes\u003A\u003ADB_TRANSACTION_NESTING_LEVEL",
             "name": "DB_TRANSACTION_NESTING_LEVEL",
             "summary": "",
@@ -625,6 +630,11 @@ Search.appendIndex(
             "name": "recordError",
             "summary": "",
             "url": "classes/Flow-Bridge-Symfony-TelemetryBundle-Instrumentation-Doctrine-DBAL-QueryTracer.html#method_recordError"
+        },                {
+            "fqsen": "\\Flow\\Bridge\\Symfony\\TelemetryBundle\\Instrumentation\\Doctrine\\DBAL\\QueryTracer\u003A\u003AaffectedRows\u0028\u0029",
+            "name": "affectedRows",
+            "summary": "",
+            "url": "classes/Flow-Bridge-Symfony-TelemetryBundle-Instrumentation-Doctrine-DBAL-QueryTracer.html#method_affectedRows"
         },                {
             "fqsen": "\\Flow\\Bridge\\Symfony\\TelemetryBundle\\Instrumentation\\Doctrine\\DBAL\\QueryTracer\u003A\u003ArecordQueryMetrics\u0028\u0029",
             "name": "recordQueryMetrics",
