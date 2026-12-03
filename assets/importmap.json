@@ -1,394 +1,394 @@
 {
     "app": {
-        "path": "\/assets\/app-396eb1b280b9b32f53a44b8e87aa6133.js",
+        "path": "\/assets\/app-OW6xsoC.js",
         "type": "js"
     },
     "\/assets\/bootstrap.js": {
-        "path": "\/assets\/bootstrap-13edb607a8c6b40c285e5deacc875a08.js",
+        "path": "\/assets\/bootstrap-E-22B6j.js",
         "type": "js"
     },
     "\/assets\/@symfony\/stimulus-bundle\/controllers.js": {
-        "path": "\/assets\/@symfony\/stimulus-bundle\/controllers-894d0b48bf851f6c9ae1459ebb8fbff5.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/playground_output_controller.js": {
-        "path": "\/assets\/controllers\/playground_output_controller-29f780a95240cba1c0e04b482e68c92f.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/code_editor_controller.js": {
-        "path": "\/assets\/controllers\/code_editor_controller-6ada1d4fd3a36df179c603d096fd32b4.js",
-        "type": "js"
-    },
-    "\/assets\/codemirror\/themes\/theme-flow.js": {
-        "path": "\/assets\/codemirror\/themes\/theme-flow-41987259c50eb49577919bc4891e57e3.js",
-        "type": "js"
-    },
-    "\/assets\/codemirror\/flow_completion.js": {
-        "path": "\/assets\/codemirror\/flow_completion-62914c94640059e6ad8a638d1a29eb3b.js",
-        "type": "js"
-    },
-    "\/assets\/codemirror\/completions\/flow-api.js": {
-        "path": "\/assets\/codemirror\/completions\/flow-api-c96d3a82c825728660510ac22873643e.js",
-        "type": "js"
-    },
-    "\/assets\/codemirror\/php_analysis.js": {
-        "path": "\/assets\/codemirror\/php_analysis-d14f22ef25449facdcbd60f91cff2c92.js",
-        "type": "js"
-    },
-    "\/assets\/codemirror\/flow_tooltips.js": {
-        "path": "\/assets\/codemirror\/flow_tooltips-24f431535c6d176014eff19e9346fcf8.js",
-        "type": "js"
-    },
-    "\/assets\/prismjs\/themes\/prism-flow.css": {
-        "path": "\/assets\/prismjs\/themes\/prism-flow-b46b11f7f7a760aeb62b5e588f943d9b.css",
-        "type": "css"
-    },
-    "\/assets\/models\/Violation.js": {
-        "path": "\/assets\/models\/Violation-4c9687032725053c94df98f23f106215.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/playground_workspace_controller.js": {
-        "path": "\/assets\/controllers\/playground_workspace_controller-3c2f93e494c1fccdb0483d8e3963d880.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/clipboard_controller.js": {
-        "path": "\/assets\/controllers\/clipboard_controller-a875f6c503b7a05733c9a12bcc7a6814.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/playground_reset_controller.js": {
-        "path": "\/assets\/controllers\/playground_reset_controller-78985d1d372f9be795ba4fd35d78a527.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/scroll_to_top_controller.js": {
-        "path": "\/assets\/controllers\/scroll_to_top_controller-57ff8ad71f188ce68f4722b06aa28385.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/wasm_controller.js": {
-        "path": "\/assets\/controllers\/wasm_controller-52fb0541f83c05a8f79c0c94dd0e1aab.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/work_shop_order_controller.js": {
-        "path": "\/assets\/controllers\/work_shop_order_controller-f1c3e9164c42b6372191277b0cbf3982.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/playground_storage_controller.js": {
-        "path": "\/assets\/controllers\/playground_storage_controller-46f3868ddb676ed42885cbff21bb4140.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/work_shop_nav_controller.js": {
-        "path": "\/assets\/controllers\/work_shop_nav_controller-3f834d57f9477c932584372ffd2e0bf0.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/turnstile_controller.js": {
-        "path": "\/assets\/controllers\/turnstile_controller-f38af05e660ec65b36a67bc61a91d1c9.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/work_shop_confetti_controller.js": {
-        "path": "\/assets\/controllers\/work_shop_confetti_controller-96e71c0375b02555ba4bb64274357f1f.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/playground_format_controller.js": {
-        "path": "\/assets\/controllers\/playground_format_controller-df7389b9b876215a26cf5abb22d7bc9c.js",
-        "type": "js"
-    },
-    "\/assets\/services\/mago.js": {
-        "path": "\/assets\/services\/mago-98b8181eee469cad95c196e8412c97f6.js",
-        "type": "js"
-    },
-    "\/assets\/wasm\/mago\/mago_wasm_bg.js": {
-        "path": "\/assets\/wasm\/mago\/mago_wasm_bg-6d96d5585954bc6ab8e3e55b5d0b3846.js",
+        "path": "\/assets\/@symfony\/stimulus-bundle\/controllers-scAWBRk.js",
         "type": "js"
     },
     "\/assets\/controllers\/mermaid_controller.js": {
-        "path": "\/assets\/controllers\/mermaid_controller-9a32ae5699afaea825e2a6b255f6a103.js",
+        "path": "\/assets\/controllers\/mermaid_controller-mjKuVpm.js",
         "type": "js"
     },
     "\/assets\/services\/mermaid.js": {
-        "path": "\/assets\/services\/mermaid-38b784f426081f4dc9ebad01a050dff5.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/code_tabs_controller.js": {
-        "path": "\/assets\/controllers\/code_tabs_controller-0aebac4a87164ea304173504b28c058c.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/playground_help_controller.js": {
-        "path": "\/assets\/controllers\/playground_help_controller-3df04a84275f015ef7e6f86e3d9e7383.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/toc_controller.js": {
-        "path": "\/assets\/controllers\/toc_controller-1a77aa51990b50e3d6247942ca0d73fa.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/theme_switch_controller.js": {
-        "path": "\/assets\/controllers\/theme_switch_controller-2add5c8740f12415f479a153622011bf.js",
+        "path": "\/assets\/services\/mermaid-OLeE9CY.js",
         "type": "js"
     },
     "\/assets\/controllers\/playground_share_controller.js": {
-        "path": "\/assets\/controllers\/playground_share_controller-b46477dc9a9df2f286d21e99aa812dee.js",
+        "path": "\/assets\/controllers\/playground_share_controller-tGR33Jq.js",
         "type": "js"
     },
     "\/assets\/services\/snippet-fingerprint.js": {
-        "path": "\/assets\/services\/snippet-fingerprint-ecdca9f86dfd0b5152217084cf6bc7b8.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/all_links_external_controller.js": {
-        "path": "\/assets\/controllers\/all_links_external_controller-2814b02105ed2e4f92c5f5747e0e46c8.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/playground_controller.js": {
-        "path": "\/assets\/controllers\/playground_controller-bc7a6da74c29c26033e2ad06f5b2f70f.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/work_shop_carousel_controller.js": {
-        "path": "\/assets\/controllers\/work_shop_carousel_controller-0e94f33a8d35b6ed62c3d5e44f087ce6.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/playground_upload_controller.js": {
-        "path": "\/assets\/controllers\/playground_upload_controller-bf894f85b7c078e10a5269cb698c1e62.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/site_search_controller.js": {
-        "path": "\/assets\/controllers\/site_search_controller-f6a96d098b6002d6ef98648712c4a66d.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/tag_filter_controller.js": {
-        "path": "\/assets\/controllers\/tag_filter_controller-2029b5723f00db40cbf479475302fe07.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/menu_close_controller.js": {
-        "path": "\/assets\/controllers\/menu_close_controller-07e53bbcfb5c7402bec2ecdbbaee7227.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/image_swap_controller.js": {
-        "path": "\/assets\/controllers\/image_swap_controller-c22445e2f4c121053a31252d6e4277dd.js",
+        "path": "\/assets\/services\/snippet-fingerprint-7Nyp-G3.js",
         "type": "js"
     },
     "\/assets\/controllers\/playground_run_controller.js": {
-        "path": "\/assets\/controllers\/playground_run_controller-7aaa0618fce0984e9232541bb4cf89d3.js",
+        "path": "\/assets\/controllers\/playground_run_controller-eqoGGPz.js",
         "type": "js"
     },
-    "\/assets\/controllers\/reading_progress_controller.js": {
-        "path": "\/assets\/controllers\/reading_progress_controller-a184158ea16f30b320be905253c79d9f.js",
+    "\/assets\/controllers\/tag_filter_controller.js": {
+        "path": "\/assets\/controllers\/tag_filter_controller-ICm1cj8.js",
         "type": "js"
     },
-    "\/assets\/controllers\/syntax_highlight_controller.js": {
-        "path": "\/assets\/controllers\/syntax_highlight_controller-0a3acf492f9bce062e6c4165a57fb838.js",
+    "\/assets\/controllers\/code_editor_controller.js": {
+        "path": "\/assets\/controllers\/code_editor_controller-atodT9O.js",
         "type": "js"
     },
-    "\/assets\/prismjs\/plugins\/autolinker\/autolinker.js": {
-        "path": "\/assets\/prismjs\/plugins\/autolinker\/autolinker-efa5395ca6016b871d8fd152524f5f4b.js",
+    "\/assets\/codemirror\/themes\/theme-flow.js": {
+        "path": "\/assets\/codemirror\/themes\/theme-flow-QZhyWcU.js",
         "type": "js"
     },
-    "\/assets\/controllers\/work_shop_checkout_controller.js": {
-        "path": "\/assets\/controllers\/work_shop_checkout_controller-46124094cc818cf316d5f7ae8db876eb.js",
+    "\/assets\/codemirror\/flow_completion.js": {
+        "path": "\/assets\/codemirror\/flow_completion-YpFMlGQ.js",
+        "type": "js"
+    },
+    "\/assets\/codemirror\/completions\/flow-api.js": {
+        "path": "\/assets\/codemirror\/completions\/flow-api-1fgCKf5.js",
+        "type": "js"
+    },
+    "\/assets\/codemirror\/php_analysis.js": {
+        "path": "\/assets\/codemirror\/php_analysis-0U8i7yV.js",
+        "type": "js"
+    },
+    "\/assets\/codemirror\/flow_tooltips.js": {
+        "path": "\/assets\/codemirror\/flow_tooltips-JPQxU1x.js",
+        "type": "js"
+    },
+    "\/assets\/prismjs\/themes\/prism-flow.css": {
+        "path": "\/assets\/prismjs\/themes\/prism-flow-tGsR9_e.css",
+        "type": "css"
+    },
+    "\/assets\/models\/Violation.js": {
+        "path": "\/assets\/models\/Violation-TJaHAyc.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_format_controller.js": {
+        "path": "\/assets\/controllers\/playground_format_controller-33OJubh.js",
+        "type": "js"
+    },
+    "\/assets\/services\/mago.js": {
+        "path": "\/assets\/services\/mago-mLgYHu5.js",
+        "type": "js"
+    },
+    "\/assets\/wasm\/mago\/mago_wasm_bg.js": {
+        "path": "\/assets\/wasm\/mago\/mago_wasm_bg-bZbVWFl.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/work_shop_confetti_controller.js": {
+        "path": "\/assets\/controllers\/work_shop_confetti_controller-luccA3W.js",
         "type": "js"
     },
     "\/assets\/controllers\/playground_tabs_controller.js": {
-        "path": "\/assets\/controllers\/playground_tabs_controller-f99c56fc34f1e2fae627a13aeb15348f.js",
+        "path": "\/assets\/controllers\/playground_tabs_controller--ZxW_DT.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/clipboard_controller.js": {
+        "path": "\/assets\/controllers\/clipboard_controller-qHX2xQO.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/work_shop_nav_controller.js": {
+        "path": "\/assets\/controllers\/work_shop_nav_controller-P4NNV_l.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/scroll_to_top_controller.js": {
+        "path": "\/assets\/controllers\/scroll_to_top_controller-V_-K1x8.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/all_links_external_controller.js": {
+        "path": "\/assets\/controllers\/all_links_external_controller-KBSwIQX.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/toc_controller.js": {
+        "path": "\/assets\/controllers\/toc_controller-GneqUZk.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/site_search_controller.js": {
+        "path": "\/assets\/controllers\/site_search_controller-9qltCYt.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/theme_switch_controller.js": {
+        "path": "\/assets\/controllers\/theme_switch_controller-Kt1ch0D.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/menu_close_controller.js": {
+        "path": "\/assets\/controllers\/menu_close_controller-B-U7vPt.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_reset_controller.js": {
+        "path": "\/assets\/controllers\/playground_reset_controller-eJhdHTc.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/wasm_controller.js": {
+        "path": "\/assets\/controllers\/wasm_controller-UvsFQfg.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/image_swap_controller.js": {
+        "path": "\/assets\/controllers\/image_swap_controller-wiRF4vT.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/syntax_highlight_controller.js": {
+        "path": "\/assets\/controllers\/syntax_highlight_controller-CjrPSS-.js",
+        "type": "js"
+    },
+    "\/assets\/prismjs\/plugins\/autolinker\/autolinker.js": {
+        "path": "\/assets\/prismjs\/plugins\/autolinker\/autolinker-76U5XKY.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_help_controller.js": {
+        "path": "\/assets\/controllers\/playground_help_controller-PfBKhCd.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_output_controller.js": {
+        "path": "\/assets\/controllers\/playground_output_controller-KfeAqVJ.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_controller.js": {
+        "path": "\/assets\/controllers\/playground_controller-vHptp0w.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_upload_controller.js": {
+        "path": "\/assets\/controllers\/playground_upload_controller-v4lPhbf.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/work_shop_checkout_controller.js": {
+        "path": "\/assets\/controllers\/work_shop_checkout_controller-RhJAlMy.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_workspace_controller.js": {
+        "path": "\/assets\/controllers\/playground_workspace_controller-PC-T5JT.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/code_tabs_controller.js": {
+        "path": "\/assets\/controllers\/code_tabs_controller-CuusSoc.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/reading_progress_controller.js": {
+        "path": "\/assets\/controllers\/reading_progress_controller-oYQVjqF.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/turnstile_controller.js": {
+        "path": "\/assets\/controllers\/turnstile_controller-84rwXmY.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/work_shop_carousel_controller.js": {
+        "path": "\/assets\/controllers\/work_shop_carousel_controller-DpTzOo0.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_storage_controller.js": {
+        "path": "\/assets\/controllers\/playground_storage_controller-RvOGjdt.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/work_shop_order_controller.js": {
+        "path": "\/assets\/controllers\/work_shop_order_controller-8cPpFkx.js",
         "type": "js"
     },
     "@symfony\/stimulus-bundle": {
-        "path": "\/assets\/@symfony\/stimulus-bundle\/loader-20ecc10cbbb74d097d458e14577bcd99.js",
+        "path": "\/assets\/@symfony\/stimulus-bundle\/loader-IOzBDLu.js",
         "type": "js"
     },
     "@hotwired\/stimulus": {
-        "path": "\/assets\/vendor\/@hotwired\/stimulus\/stimulus.index-af27b0728a07bda78f2ee3ba84fd1d21.js",
+        "path": "\/assets\/vendor\/@hotwired\/stimulus\/stimulus.index-ryewcoo.js",
         "type": "js"
     },
     "@fontsource-variable\/cabin\/index.min.css": {
-        "path": "\/assets\/vendor\/@fontsource-variable\/cabin\/index.min-2fd942a10b44e40a5f63d90a3479e0ee.css",
+        "path": "\/assets\/vendor\/@fontsource-variable\/cabin\/index.min-HUx63Ml.css",
         "type": "css"
     },
     "htmx.org": {
-        "path": "\/assets\/vendor\/htmx.org\/htmx.org.index-30c27e2f1da99996dceb70dd06db87fe.js",
+        "path": "\/assets\/vendor\/htmx.org\/htmx.org.index-MMJ-Lx2.js",
         "type": "js"
     },
     "clipboard": {
-        "path": "\/assets\/vendor\/clipboard\/clipboard.index-beae3d7f6a9dda8f8e6a253f81d4465e.js",
+        "path": "\/assets\/vendor\/clipboard\/clipboard.index-vq49f2q.js",
         "type": "js"
     },
     "prismjs": {
-        "path": "\/assets\/vendor\/prismjs\/prismjs.index-132821876efc775976b6e4aef9d847a6.js",
+        "path": "\/assets\/vendor\/prismjs\/prismjs.index-Eyghh27.js",
         "type": "js"
     },
     "prismjs\/themes\/prism.min.css": {
-        "path": "\/assets\/vendor\/prismjs\/themes\/prism.min-1698e178d1bb208a059f63cb8dcc0517.css",
+        "path": "\/assets\/vendor\/prismjs\/themes\/prism.min-FpjheNG.css",
         "type": "css"
     },
     "prismjs\/themes\/prism-okaidia.min.css": {
-        "path": "\/assets\/vendor\/prismjs\/themes\/prism-okaidia.min-08069b61612f4d092d8705c78d4e814b.css",
+        "path": "\/assets\/vendor\/prismjs\/themes\/prism-okaidia.min-CAabYWE.css",
         "type": "css"
     },
     "prismjs\/plugins\/autoloader\/prism-autoloader.js": {
-        "path": "\/assets\/vendor\/prismjs\/plugins\/autoloader\/prism-autoloader-38a9b68c655ffe286da7cb57673b2286.js",
+        "path": "\/assets\/vendor\/prismjs\/plugins\/autoloader\/prism-autoloader-OKm2jGV.js",
         "type": "js"
     },
     "prismjs\/components\/prism-bash.min.js": {
-        "path": "\/assets\/vendor\/prismjs\/components\/prism-bash.min-225d13be4b2dc8db515d962953335bda.js",
+        "path": "\/assets\/vendor\/prismjs\/components\/prism-bash.min-Il0Tvks.js",
         "type": "js"
     },
     "prismjs\/components\/prism-markup-templating.min.js": {
-        "path": "\/assets\/vendor\/prismjs\/components\/prism-markup-templating.min-b695403b78eb9f92ebe96b15679f946a.js",
+        "path": "\/assets\/vendor\/prismjs\/components\/prism-markup-templating.min-tpVAO3j.js",
         "type": "js"
     },
     "prismjs\/components\/prism-php.min.js": {
-        "path": "\/assets\/vendor\/prismjs\/components\/prism-php.min-5474e247f3f19219db503da1b03e8a66.js",
+        "path": "\/assets\/vendor\/prismjs\/components\/prism-php.min-VHTiR_P.js",
         "type": "js"
     },
     "prismjs\/components\/prism-json.min.js": {
-        "path": "\/assets\/vendor\/prismjs\/components\/prism-json.min-cf8b29c1d22900de623806ef6bb7a475.js",
+        "path": "\/assets\/vendor\/prismjs\/components\/prism-json.min-z4spwdI.js",
         "type": "js"
     },
     "flowbite": {
-        "path": "\/assets\/vendor\/flowbite\/flowbite.index-2d549eb40d809568e83026af5fd66277.js",
+        "path": "\/assets\/vendor\/flowbite\/flowbite.index-LVSetA2.js",
         "type": "js"
     },
     "@popperjs\/core": {
-        "path": "\/assets\/vendor\/@popperjs\/core\/core.index-bb9f2a0eeacd70c62bec98aee26a1f90.js",
+        "path": "\/assets\/vendor\/@popperjs\/core\/core.index-u58qDur.js",
         "type": "js"
     },
     "flowbite-datepicker": {
-        "path": "\/assets\/vendor\/flowbite-datepicker\/flowbite-datepicker.index-460dd973b9a5031080f10eca24faf66a.js",
+        "path": "\/assets\/vendor\/flowbite-datepicker\/flowbite-datepicker.index-Rg3Zc7m.js",
         "type": "js"
     },
     "flowbite\/dist\/flowbite.min.css": {
-        "path": "\/assets\/vendor\/flowbite\/dist\/flowbite.min-8dc7b9df0aefdab23e2ae95803c89f95.css",
+        "path": "\/assets\/vendor\/flowbite\/dist\/flowbite.min-jce53wr.css",
         "type": "css"
     },
     "prismjs\/components\/prism-csv.min.js": {
-        "path": "\/assets\/vendor\/prismjs\/components\/prism-csv.min-8760b5ad94aa7414c993d3fa7681abb9.js",
+        "path": "\/assets\/vendor\/prismjs\/components\/prism-csv.min-h2C1rZS.js",
         "type": "js"
     },
     "prismjs\/components\/prism-yaml.min.js": {
-        "path": "\/assets\/vendor\/prismjs\/components\/prism-yaml.min-75dd1a7fc4fcae22fbd4587d78aeefb4.js",
+        "path": "\/assets\/vendor\/prismjs\/components\/prism-yaml.min-dd0af8T.js",
         "type": "js"
     },
     "@panzoom\/panzoom": {
-        "path": "\/assets\/vendor\/@panzoom\/panzoom\/panzoom.index-cd8b90b6b954ea71b2caf099539ab48c.js",
+        "path": "\/assets\/vendor\/@panzoom\/panzoom\/panzoom.index-zYuQtrl.js",
         "type": "js"
     },
     "lz-string": {
-        "path": "\/assets\/vendor\/lz-string\/lz-string.index-410aa439041e3345a7789acb6213a8c6.js",
+        "path": "\/assets\/vendor\/lz-string\/lz-string.index-QQqkOQQ.js",
         "type": "js"
     },
     "codemirror": {
-        "path": "\/assets\/vendor\/codemirror\/codemirror.index-8b980decd613fa5f035e18571e2fe7fd.js",
+        "path": "\/assets\/vendor\/codemirror\/codemirror.index-i5gN7NY.js",
         "type": "js"
     },
     "@codemirror\/view": {
-        "path": "\/assets\/vendor\/@codemirror\/view\/view.index-bf4b364bf92436eecb2d4cf673461365.js",
+        "path": "\/assets\/vendor\/@codemirror\/view\/view.index-v0s2S_k.js",
         "type": "js"
     },
     "@codemirror\/state": {
-        "path": "\/assets\/vendor\/@codemirror\/state\/state.index-7c4ee203604e54f792fee3acbcb87c93.js",
+        "path": "\/assets\/vendor\/@codemirror\/state\/state.index-fE7iA2B.js",
         "type": "js"
     },
     "@codemirror\/language": {
-        "path": "\/assets\/vendor\/@codemirror\/language\/language.index-5d962260bc873cbff962cdd5eaea2c91.js",
+        "path": "\/assets\/vendor\/@codemirror\/language\/language.index-XZYiYLy.js",
         "type": "js"
     },
     "@codemirror\/commands": {
-        "path": "\/assets\/vendor\/@codemirror\/commands\/commands.index-bb1eaa9328336e3f881856f795534ba5.js",
+        "path": "\/assets\/vendor\/@codemirror\/commands\/commands.index-ux6qkyg.js",
         "type": "js"
     },
     "@codemirror\/search": {
-        "path": "\/assets\/vendor\/@codemirror\/search\/search.index-ef052861da6a9e575191772ab3074f99.js",
+        "path": "\/assets\/vendor\/@codemirror\/search\/search.index-7wUoYdp.js",
         "type": "js"
     },
     "@codemirror\/autocomplete": {
-        "path": "\/assets\/vendor\/@codemirror\/autocomplete\/autocomplete.index-bb799fac1bd628dfa039da2ddacebd75.js",
+        "path": "\/assets\/vendor\/@codemirror\/autocomplete\/autocomplete.index-u3mfrBv.js",
         "type": "js"
     },
     "@codemirror\/lint": {
-        "path": "\/assets\/vendor\/@codemirror\/lint\/lint.index-31811dcaa244ccfe5962f7e181ecb1da.js",
+        "path": "\/assets\/vendor\/@codemirror\/lint\/lint.index-MYEdyqJ.js",
         "type": "js"
     },
     "style-mod": {
-        "path": "\/assets\/vendor\/style-mod\/style-mod.index-588e6af17f2fe73b257128d2e9855af7.js",
+        "path": "\/assets\/vendor\/style-mod\/style-mod.index-WI5q8X8.js",
         "type": "js"
     },
     "w3c-keyname": {
-        "path": "\/assets\/vendor\/w3c-keyname\/w3c-keyname.index-56012273866cb858372ed7bae608a851.js",
+        "path": "\/assets\/vendor\/w3c-keyname\/w3c-keyname.index-VgEic4Z.js",
         "type": "js"
     },
     "crelt": {
-        "path": "\/assets\/vendor\/crelt\/crelt.index-00278a0ffe00bf241d9e5c0b01771c6d.js",
+        "path": "\/assets\/vendor\/crelt\/crelt.index-ACeKD_4.js",
         "type": "js"
     },
     "@marijn\/find-cluster-break": {
-        "path": "\/assets\/vendor\/@marijn\/find-cluster-break\/find-cluster-break.index-65df291c9349b22e899326b52a467640.js",
+        "path": "\/assets\/vendor\/@marijn\/find-cluster-break\/find-cluster-break.index-Zd8pHJN.js",
         "type": "js"
     },
     "@lezer\/common": {
-        "path": "\/assets\/vendor\/@lezer\/common\/common.index-e314a279bb63c819ad75863f4684e600.js",
+        "path": "\/assets\/vendor\/@lezer\/common\/common.index-4xSiebt.js",
         "type": "js"
     },
     "@lezer\/highlight": {
-        "path": "\/assets\/vendor\/@lezer\/highlight\/highlight.index-518f9214c86b5ad34b5282fd3648198e.js",
+        "path": "\/assets\/vendor\/@lezer\/highlight\/highlight.index-UY-SFMh.js",
         "type": "js"
     },
     "@codemirror\/lang-php": {
-        "path": "\/assets\/vendor\/@codemirror\/lang-php\/lang-php.index-5fad2a3aca7bd99e640bf00501e0c262.js",
+        "path": "\/assets\/vendor\/@codemirror\/lang-php\/lang-php.index-X60qOsp.js",
         "type": "js"
     },
     "@lezer\/php": {
-        "path": "\/assets\/vendor\/@lezer\/php\/php.index-523db025ab149a0d2d4fd9c0b90fd09f.js",
+        "path": "\/assets\/vendor\/@lezer\/php\/php.index-Uj2wJas.js",
         "type": "js"
     },
     "@codemirror\/lang-html": {
-        "path": "\/assets\/vendor\/@codemirror\/lang-html\/lang-html.index-abf9d5878eb5851abe6f28a5de40e767.js",
+        "path": "\/assets\/vendor\/@codemirror\/lang-html\/lang-html.index-q_nVh46.js",
         "type": "js"
     },
     "@lezer\/lr": {
-        "path": "\/assets\/vendor\/@lezer\/lr\/lr.index-788f341cc3650f60be234027851efb4e.js",
+        "path": "\/assets\/vendor\/@lezer\/lr\/lr.index-eI80HMN.js",
         "type": "js"
     },
     "@lezer\/html": {
-        "path": "\/assets\/vendor\/@lezer\/html\/html.index-0481780402f2a6eeaaf532a1413d0f20.js",
+        "path": "\/assets\/vendor\/@lezer\/html\/html.index-BIF4BAL.js",
         "type": "js"
     },
     "@codemirror\/lang-css": {
-        "path": "\/assets\/vendor\/@codemirror\/lang-css\/lang-css.index-b946dbbd707cdf2a2db82c863ab2548b.js",
+        "path": "\/assets\/vendor\/@codemirror\/lang-css\/lang-css.index-uUbbvXB.js",
         "type": "js"
     },
     "@codemirror\/lang-javascript": {
-        "path": "\/assets\/vendor\/@codemirror\/lang-javascript\/lang-javascript.index-78c4c2c397dbe185a5a0c813c0c80793.js",
+        "path": "\/assets\/vendor\/@codemirror\/lang-javascript\/lang-javascript.index-eMTCw5f.js",
         "type": "js"
     },
     "@lezer\/css": {
-        "path": "\/assets\/vendor\/@lezer\/css\/css.index-af23c5aa735420a046c34d7272c33887.js",
+        "path": "\/assets\/vendor\/@lezer\/css\/css.index-ryPFqnN.js",
         "type": "js"
     },
     "@lezer\/javascript": {
-        "path": "\/assets\/vendor\/@lezer\/javascript\/javascript.index-a493e7d83fc33a9da35741f7b704b7a5.js",
+        "path": "\/assets\/vendor\/@lezer\/javascript\/javascript.index-pJPn2D_.js",
         "type": "js"
     },
     "@codemirror\/theme-one-dark": {
-        "path": "\/assets\/vendor\/@codemirror\/theme-one-dark\/theme-one-dark.index-337434b7c848f5996e25612e2df66675.js",
+        "path": "\/assets\/vendor\/@codemirror\/theme-one-dark\/theme-one-dark.index-M3Q0t8h.js",
         "type": "js"
     },
     "@codemirror\/lang-json": {
-        "path": "\/assets\/vendor\/@codemirror\/lang-json\/lang-json.index-fb800fbad7137750c2cdac4b06084b5b.js",
+        "path": "\/assets\/vendor\/@codemirror\/lang-json\/lang-json.index--4APutc.js",
         "type": "js"
     },
     "@lezer\/json": {
-        "path": "\/assets\/vendor\/@lezer\/json\/json.index-d243d4d7e180c7b0f0d659be6736188e.js",
+        "path": "\/assets\/vendor\/@lezer\/json\/json.index-0kPU1-G.js",
         "type": "js"
     },
     "@codemirror\/lang-xml": {
-        "path": "\/assets\/vendor\/@codemirror\/lang-xml\/lang-xml.index-d6e874eae9a7400871fa44cd998d7593.js",
+        "path": "\/assets\/vendor\/@codemirror\/lang-xml\/lang-xml.index-1uh06um.js",
         "type": "js"
     },
     "@lezer\/xml": {
-        "path": "\/assets\/vendor\/@lezer\/xml\/xml.index-9aba9a7dff4b790d518b12ad9e87b2ca.js",
+        "path": "\/assets\/vendor\/@lezer\/xml\/xml.index-mrqaff9.js",
         "type": "js"
     },
     "@polar-sh\/checkout\/embed": {
-        "path": "\/assets\/vendor\/@polar-sh\/checkout\/embed-bb7951facb90313485c1aa8f0fe616bc.js",
+        "path": "\/assets\/vendor\/@polar-sh\/checkout\/embed-u3lR-su.js",
         "type": "js"
     },
     "prismjs\/components\/prism-sql.min.js": {
-        "path": "\/assets\/vendor\/prismjs\/components\/prism-sql.min-dad83960c3965b61622c66908cc056de.js",
+        "path": "\/assets\/vendor\/prismjs\/components\/prism-sql.min-2tg5YMO.js",
         "type": "js"
     }
 }

@@ -124,7 +124,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/Values/Schema/TypesMap.php"><a href="files/src-adapter-etl-adapter-doctrine-src-flow-etl-adapter-doctrine-values-schema-typesmap.html"><abbr title="src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/Values/Schema/TypesMap.php">TypesMap.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">57</span>
+    <span class="phpdocumentor-element-found-in__line">36</span>
 
     </aside>
 
@@ -150,7 +150,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/Flow-ETL-Adapter-Doctrine-Values-Schema-TypesMap.html#constant_DBAL_TYPES">DBAL_TYPES</a>
     <span>
-        &nbsp;: array&lt;string|int, mixed&gt;&nbsp;= [\Doctrine\DBAL\Types\StringType::class =&gt; \Flo...                            </span>
+        &nbsp;: array&lt;string|int, mixed&gt;&nbsp;= [\Doctrine\DBAL\Types\Types::STRING =&gt; \Flow\Ty...                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
@@ -178,14 +178,13 @@
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Flow-ETL-Adapter-Doctrine-Values-Schema-TypesMap.html#method_flowSchemaTypes">flowSchemaTypes()</a>
     <span>
-                                &nbsp;: array&lt;string, <abbr title="\Doctrine\DBAL\Types\Type">Type</abbr>&gt;    </span>
+                                &nbsp;: array&lt;string, non-empty-string&gt;    </span>
 </dt>
-<dd>Build DBAL types array from a schema&#039;s definitions.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Flow-ETL-Adapter-Doctrine-Values-Schema-TypesMap.html#method_toDbalType">toDbalType()</a>
     <span>
-                                &nbsp;: <abbr title="class-string<\Doctrine\DBAL\Types\Type>">Type></abbr>    </span>
+                                &nbsp;: non-empty-string    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
@@ -215,7 +214,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/Values/Schema/TypesMap.php"><a href="files/src-adapter-etl-adapter-doctrine-src-flow-etl-adapter-doctrine-values-schema-typesmap.html"><abbr title="src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/Values/Schema/TypesMap.php">TypesMap.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">62</span>
+    <span class="phpdocumentor-element-found-in__line">41</span>
 
     </aside>
 
@@ -225,7 +224,7 @@
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">DBAL_TYPES</span>
-    = <span class="phpdocumentor-signature__default-value">[\Doctrine\DBAL\Types\StringType::class =&gt; \Flow\Types\Type\Native\StringType::class, \Doctrine\DBAL\Types\TextType::class =&gt; \Flow\Types\Type\Native\StringType::class, \Doctrine\DBAL\Types\IntegerType::class =&gt; \Flow\Types\Type\Native\IntegerType::class, \Doctrine\DBAL\Types\BigIntType::class =&gt; \Flow\Types\Type\Native\IntegerType::class, \Doctrine\DBAL\Types\SmallIntType::class =&gt; \Flow\Types\Type\Native\IntegerType::class, \Doctrine\DBAL\Types\FloatType::class =&gt; \Flow\Types\Type\Native\FloatType::class, \Doctrine\DBAL\Types\SmallFloatType::class =&gt; \Flow\Types\Type\Native\FloatType::class, \Doctrine\DBAL\Types\BooleanType::class =&gt; \Flow\Types\Type\Native\BooleanType::class, \Doctrine\DBAL\Types\DateType::class =&gt; \Flow\Types\Type\Logical\DateType::class, \Doctrine\DBAL\Types\DateImmutableType::class =&gt; \Flow\Types\Type\Logical\DateType::class, \Doctrine\DBAL\Types\TimeImmutableType::class =&gt; \Flow\Types\Type\Logical\TimeType::class, \Doctrine\DBAL\Types\TimeType::class =&gt; \Flow\Types\Type\Logical\TimeType::class, \Doctrine\DBAL\Types\DateTimeImmutableType::class =&gt; \Flow\Types\Type\Logical\DateTimeType::class, \Doctrine\DBAL\Types\DateTimeTzImmutableType::class =&gt; \Flow\Types\Type\Logical\DateTimeType::class, \Doctrine\DBAL\Types\DateTimeTzType::class =&gt; \Flow\Types\Type\Logical\DateTimeType::class, \Doctrine\DBAL\Types\DateTimeType::class =&gt; \Flow\Types\Type\Logical\DateTimeType::class, \Doctrine\DBAL\Types\GuidType::class =&gt; \Flow\Types\Type\Logical\UuidType::class, \Doctrine\DBAL\Types\JsonType::class =&gt; \Flow\Types\Type\Logical\JsonType::class, \Doctrine\DBAL\Types\BlobType::class =&gt; \Flow\Types\Type\Native\StringType::class, \Doctrine\DBAL\Types\DecimalType::class =&gt; \Flow\Types\Type\Native\FloatType::class]</span>
+    = <span class="phpdocumentor-signature__default-value">[\Doctrine\DBAL\Types\Types::STRING =&gt; \Flow\Types\Type\Native\StringType::class, \Doctrine\DBAL\Types\Types::TEXT =&gt; \Flow\Types\Type\Native\StringType::class, \Doctrine\DBAL\Types\Types::INTEGER =&gt; \Flow\Types\Type\Native\IntegerType::class, \Doctrine\DBAL\Types\Types::BIGINT =&gt; \Flow\Types\Type\Native\IntegerType::class, \Doctrine\DBAL\Types\Types::SMALLINT =&gt; \Flow\Types\Type\Native\IntegerType::class, \Doctrine\DBAL\Types\Types::FLOAT =&gt; \Flow\Types\Type\Native\FloatType::class, \Doctrine\DBAL\Types\Types::SMALLFLOAT =&gt; \Flow\Types\Type\Native\FloatType::class, \Doctrine\DBAL\Types\Types::BOOLEAN =&gt; \Flow\Types\Type\Native\BooleanType::class, &#039;date&#039; =&gt; \Flow\Types\Type\Logical\DateType::class, \Doctrine\DBAL\Types\Types::DATE_IMMUTABLE =&gt; \Flow\Types\Type\Logical\DateType::class, \Doctrine\DBAL\Types\Types::TIME_IMMUTABLE =&gt; \Flow\Types\Type\Logical\TimeType::class, &#039;time&#039; =&gt; \Flow\Types\Type\Logical\TimeType::class, \Doctrine\DBAL\Types\Types::DATETIME_IMMUTABLE =&gt; \Flow\Types\Type\Logical\DateTimeType::class, \Doctrine\DBAL\Types\Types::DATETIMETZ_IMMUTABLE =&gt; \Flow\Types\Type\Logical\DateTimeType::class, &#039;datetimetz&#039; =&gt; \Flow\Types\Type\Logical\DateTimeType::class, &#039;datetime&#039; =&gt; \Flow\Types\Type\Logical\DateTimeType::class, \Doctrine\DBAL\Types\Types::GUID =&gt; \Flow\Types\Type\Logical\UuidType::class, \Doctrine\DBAL\Types\Types::JSON =&gt; \Flow\Types\Type\Logical\JsonType::class, \Doctrine\DBAL\Types\Types::BLOB =&gt; \Flow\Types\Type\Native\StringType::class, \Doctrine\DBAL\Types\Types::DECIMAL =&gt; \Flow\Types\Type\Native\FloatType::class]</span>
 </code>
 
 
@@ -245,7 +244,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/Values/Schema/TypesMap.php"><a href="files/src-adapter-etl-adapter-doctrine-src-flow-etl-adapter-doctrine-values-schema-typesmap.html"><abbr title="src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/Values/Schema/TypesMap.php">TypesMap.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">88</span>
+    <span class="phpdocumentor-element-found-in__line">67</span>
 
     </aside>
 
@@ -255,7 +254,7 @@
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">FLOW_TYPES</span>
-    = <span class="phpdocumentor-signature__default-value">[\Flow\Types\Type\Native\StringType::class =&gt; \Doctrine\DBAL\Types\StringType::class, \Flow\Types\Type\Native\IntegerType::class =&gt; \Doctrine\DBAL\Types\IntegerType::class, \Flow\Types\Type\Native\FloatType::class =&gt; \Doctrine\DBAL\Types\FloatType::class, \Flow\Types\Type\Native\BooleanType::class =&gt; \Doctrine\DBAL\Types\BooleanType::class, \Flow\Types\Type\Logical\DateType::class =&gt; \Doctrine\DBAL\Types\DateImmutableType::class, \Flow\Types\Type\Logical\TimeType::class =&gt; \Doctrine\DBAL\Types\TimeImmutableType::class, \Flow\Types\Type\Logical\DateTimeType::class =&gt; \Doctrine\DBAL\Types\DateTimeImmutableType::class, \Flow\Types\Type\Logical\UuidType::class =&gt; \Doctrine\DBAL\Types\GuidType::class, \Flow\Types\Type\Logical\TimeZoneType::class =&gt; \Doctrine\DBAL\Types\StringType::class, \Flow\Types\Type\Logical\JsonType::class =&gt; \Doctrine\DBAL\Types\JsonType::class, \Flow\Types\Type\Logical\XMLType::class =&gt; \Doctrine\DBAL\Types\StringType::class, \Flow\Types\Type\Logical\XMLElementType::class =&gt; \Doctrine\DBAL\Types\StringType::class, \Flow\Types\Type\Logical\HTMLType::class =&gt; \Doctrine\DBAL\Types\StringType::class, \Flow\Types\Type\Logical\HTMLElementType::class =&gt; \Doctrine\DBAL\Types\StringType::class, \Flow\Types\Type\Native\EnumType::class =&gt; \Doctrine\DBAL\Types\StringType::class, \Flow\Types\Type\Logical\ListType::class =&gt; \Doctrine\DBAL\Types\JsonType::class, \Flow\Types\Type\Logical\MapType::class =&gt; \Doctrine\DBAL\Types\JsonType::class, \Flow\Types\Type\Logical\StructureType::class =&gt; \Doctrine\DBAL\Types\JsonType::class]</span>
+    = <span class="phpdocumentor-signature__default-value">[\Flow\Types\Type\Native\StringType::class =&gt; \Doctrine\DBAL\Types\Types::STRING, \Flow\Types\Type\Native\IntegerType::class =&gt; \Doctrine\DBAL\Types\Types::INTEGER, \Flow\Types\Type\Native\FloatType::class =&gt; \Doctrine\DBAL\Types\Types::FLOAT, \Flow\Types\Type\Native\BooleanType::class =&gt; \Doctrine\DBAL\Types\Types::BOOLEAN, \Flow\Types\Type\Logical\DateType::class =&gt; \Doctrine\DBAL\Types\Types::DATE_IMMUTABLE, \Flow\Types\Type\Logical\TimeType::class =&gt; \Doctrine\DBAL\Types\Types::TIME_IMMUTABLE, \Flow\Types\Type\Logical\DateTimeType::class =&gt; \Doctrine\DBAL\Types\Types::DATETIME_IMMUTABLE, \Flow\Types\Type\Logical\UuidType::class =&gt; \Doctrine\DBAL\Types\Types::GUID, \Flow\Types\Type\Logical\TimeZoneType::class =&gt; \Doctrine\DBAL\Types\Types::STRING, \Flow\Types\Type\Logical\JsonType::class =&gt; \Doctrine\DBAL\Types\Types::JSON, \Flow\Types\Type\Logical\XMLType::class =&gt; \Doctrine\DBAL\Types\Types::STRING, \Flow\Types\Type\Logical\XMLElementType::class =&gt; \Doctrine\DBAL\Types\Types::STRING, \Flow\Types\Type\Logical\HTMLType::class =&gt; \Doctrine\DBAL\Types\Types::STRING, \Flow\Types\Type\Logical\HTMLElementType::class =&gt; \Doctrine\DBAL\Types\Types::STRING, \Flow\Types\Type\Native\EnumType::class =&gt; \Doctrine\DBAL\Types\Types::STRING, \Flow\Types\Type\Logical\ListType::class =&gt; \Doctrine\DBAL\Types\Types::JSON, \Flow\Types\Type\Logical\MapType::class =&gt; \Doctrine\DBAL\Types\Types::JSON, \Flow\Types\Type\Logical\StructureType::class =&gt; \Doctrine\DBAL\Types\Types::JSON]</span>
 </code>
 
 
@@ -289,7 +288,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/Values/Schema/TypesMap.php"><a href="files/src-adapter-etl-adapter-doctrine-src-flow-etl-adapter-doctrine-values-schema-typesmap.html"><abbr title="src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/Values/Schema/TypesMap.php">TypesMap.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">117</span>
+    <span class="phpdocumentor-element-found-in__line">96</span>
 
     </aside>
 
@@ -333,15 +332,14 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/Values/Schema/TypesMap.php"><a href="files/src-adapter-etl-adapter-doctrine-src-flow-etl-adapter-doctrine-values-schema-typesmap.html"><abbr title="src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/Values/Schema/TypesMap.php">TypesMap.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">142</span>
+    <span class="phpdocumentor-element-found-in__line">122</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Build DBAL types array from a schema&#039;s definitions.</p>
-
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">flowSchemaTypes</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\Flow\ETL\Values\Schema">Schema</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$schema</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string, <abbr title="\Doctrine\DBAL\Types\Type">Type</abbr>&gt;</span></code>
+                    <span class="phpdocumentor-signature__name">flowSchemaTypes</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\Flow\ETL\Values\Schema">Schema</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$schema</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string, non-empty-string&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -364,9 +362,9 @@
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array&lt;string, <abbr title="\Doctrine\DBAL\Types\Type">Type</abbr>&gt;</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string, non-empty-string&gt;</span>
                     &mdash;
-                <section class="phpdocumentor-description"><p>Column name =&gt; DBAL Type instance</p>
+                <section class="phpdocumentor-description"><p>Column name =&gt; DBAL type name</p>
 </section>
 
             </section>
@@ -386,14 +384,14 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/Values/Schema/TypesMap.php"><a href="files/src-adapter-etl-adapter-doctrine-src-flow-etl-adapter-doctrine-values-schema-typesmap.html"><abbr title="src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/Values/Schema/TypesMap.php">TypesMap.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">165</span>
+    <span class="phpdocumentor-element-found-in__line">138</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">toDbalType</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$flowType</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="class-string<\Doctrine\DBAL\Types\Type>">Type></abbr></span></code>
+                    <span class="phpdocumentor-signature__name">toDbalType</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$flowType</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">non-empty-string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -416,7 +414,7 @@
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><abbr title="class-string<\Doctrine\DBAL\Types\Type>">Type></abbr></span>
+        <span class="phpdocumentor-signature__response_type">non-empty-string</span>
             </section>
 
 </article>
@@ -434,7 +432,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/Values/Schema/TypesMap.php"><a href="files/src-adapter-etl-adapter-doctrine-src-flow-etl-adapter-doctrine-values-schema-typesmap.html"><abbr title="src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/Values/Schema/TypesMap.php">TypesMap.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">179</span>
+    <span class="phpdocumentor-element-found-in__line">152</span>
 
     </aside>
 

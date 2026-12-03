@@ -616,6 +616,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Doctrine-Bulk-TableDefinition.html#method_dbalColumn"
         },                {
+            "fqsen": "\\Flow\\Doctrine\\Bulk\\TableDefinition\u003A\u003AdbalType\u0028\u0029",
+            "name": "dbalType",
+            "summary": "",
+            "url": "classes/Flow-Doctrine-Bulk-TableDefinition.html#method_dbalType"
+        },                {
             "fqsen": "\\Flow\\Doctrine\\Bulk\\TableDefinition\u003A\u003AdbalParameterTypes\u0028\u0029",
             "name": "dbalParameterTypes",
             "summary": "",
@@ -635,6 +640,11 @@ Search.appendIndex(
             "name": "name",
             "summary": "",
             "url": "classes/Flow-Doctrine-Bulk-TableDefinition.html#method_name"
+        },                {
+            "fqsen": "\\Flow\\Doctrine\\Bulk\\TableDefinition\u003A\u003AquotedName\u0028\u0029",
+            "name": "quotedName",
+            "summary": "",
+            "url": "classes/Flow-Doctrine-Bulk-TableDefinition.html#method_quotedName"
         },                {
             "fqsen": "\\Flow\\Doctrine\\Bulk\\TableDefinition\u003A\u003Aplatform\u0028\u0029",
             "name": "platform",

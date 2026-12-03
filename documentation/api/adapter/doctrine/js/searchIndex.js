@@ -1188,7 +1188,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\Doctrine\\Values\\Schema\\TypesMap\u003A\u003AflowSchemaTypes\u0028\u0029",
             "name": "flowSchemaTypes",
-            "summary": "Build\u0020DBAL\u0020types\u0020array\u0020from\u0020a\u0020schema\u0027s\u0020definitions.",
+            "summary": "",
             "url": "classes/Flow-ETL-Adapter-Doctrine-Values-Schema-TypesMap.html#method_flowSchemaTypes"
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\Doctrine\\Values\\Schema\\TypesMap\u003A\u003AtoDbalType\u0028\u0029",

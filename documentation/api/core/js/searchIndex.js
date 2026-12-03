@@ -3371,16 +3371,6 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-ETL-Foundation-Exception-RemoteStepException.html#method_remoteClass"
         },                {
-            "fqsen": "\\Flow\\ETL\\Foundation\\Exception\\RequiredPHPVersionException",
-            "name": "RequiredPHPVersionException",
-            "summary": "",
-            "url": "classes/Flow-ETL-Foundation-Exception-RequiredPHPVersionException.html"
-        },                {
-            "fqsen": "\\Flow\\ETL\\Foundation\\Exception\\RequiredPHPVersionException\u003A\u003A__construct\u0028\u0029",
-            "name": "__construct",
-            "summary": "",
-            "url": "classes/Flow-ETL-Foundation-Exception-RequiredPHPVersionException.html#method___construct"
-        },                {
             "fqsen": "\\Flow\\ETL\\Foundation\\Exception\\RuntimeException",
             "name": "RuntimeException",
             "summary": "",
@@ -14993,7 +14983,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\ETL\\IO\\Inference\\InferredTypes\u003A\u003Adefault\u0028\u0029",
             "name": "default",
-            "summary": "Every\u0020rung\u0020but\u0020html\u0020and\u0020xml\u003A\u0020no\u0020engine\u0020infers\u0020markup,\u0020HTMLType\u003A\u003Acast\u0028\u0029\u0020throws\u0020below\u0020PHP\u00208.4,\u0020and\u0020isXML\u0028\u0029\nbuilds\u0020a\u0020DOMDocument\u0020per\u0020cell.",
+            "summary": "Every\u0020rung\u0020but\u0020html\u0020and\u0020xml\u003A\u0020no\u0020engine\u0020infers\u0020markup,\u0020and\u0020isXML\u0028\u0029\nbuilds\u0020a\u0020DOMDocument\u0020per\u0020cell.",
             "url": "classes/Flow-ETL-IO-Inference-InferredTypes.html#method_default"
         },                {
             "fqsen": "\\Flow\\ETL\\IO\\Inference\\InferredTypes\u003A\u003Aallows\u0028\u0029",
@@ -27368,7 +27358,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\ETL\\Values\\Column\\Physical\\XmlElementPhysical",
             "name": "XmlElementPhysical",
-            "summary": "A\u0020\\Dom\\Element\u0020\u0028PHP\u00208.4\u0029\u0020is\u0020stored\u0020by\u0020its\u0020markup\u0020too\u0020and\u0020reads\u0020back\u0020as\u0020the\u0020DOMElement\u0020XMLElementType\u003A\u003Acast\u0028\u0029\u0020builds\nfrom\u0020a\u0020string.",
+            "summary": "A\u0020\\Dom\\Element\u0020is\u0020stored\u0020by\u0020its\u0020markup\u0020too\u0020and\u0020reads\u0020back\u0020as\u0020the\u0020DOMElement\u0020XMLElementType\u003A\u003Acast\u0028\u0029\u0020builds\nfrom\u0020a\u0020string.",
             "url": "classes/Flow-ETL-Values-Column-Physical-XmlElementPhysical.html"
         },                {
             "fqsen": "\\Flow\\ETL\\Values\\Column\\Physical\\XmlElementPhysical\u003A\u003A__construct\u0028\u0029",
