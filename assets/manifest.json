@@ -1,5 +1,5 @@
 {
-    "@symfony\/stimulus-bundle\/controllers.js": "\/assets\/@symfony\/stimulus-bundle\/controllers-463f5Tr.js",
+    "@symfony\/stimulus-bundle\/controllers.js": "\/assets\/@symfony\/stimulus-bundle\/controllers-scAWBRk.js",
     "@symfony\/stimulus-bundle\/loader.js": "\/assets\/@symfony\/stimulus-bundle\/loader-IOzBDLu.js",
     "app.js": "\/assets\/app-OW6xsoC.js",
     "bootstrap.js": "\/assets\/bootstrap-E-22B6j.js",
@@ -212,6 +212,6 @@
     "wasm\/mago\/mago_wasm_bg.wasm": "\/assets\/wasm\/mago\/mago_wasm_bg-7jFOr-1.wasm",
     "wasm\/php.js": "\/assets\/wasm\/php-hf-N67k.js",
     "wasm\/php.wasm": "\/assets\/wasm\/php-r6Jld0r.wasm",
-    "wasm\/tools\/flow.phar": "\/assets\/wasm\/tools\/flow-sagaPsJ.phar",
+    "wasm\/tools\/flow.phar": "\/assets\/wasm\/tools\/flow-cSVC3QB.phar",
     "wasm\/vendor\/autoload.php.wasm": "\/assets\/wasm\/vendor\/autoload.php-kB93FO5.wasm"
 }
