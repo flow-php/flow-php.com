@@ -79,6 +79,24 @@
             </li>
             </ul>
 
+                                            <h4 class="phpdocumentor-sidebar__root-namespace">
+    <a href="namespaces/thrift.html" class="">Thrift</a>
+</h4>
+    <ul class="phpdocumentor-list">
+                    <li>
+                <a href="namespaces/thrift-exception.html" class="">Exception</a>
+                
+            </li>
+                    <li>
+                <a href="namespaces/thrift-protocol.html" class="">Protocol</a>
+                
+            </li>
+                    <li>
+                <a href="namespaces/thrift-type.html" class="">Type</a>
+                
+            </li>
+            </ul>
+
                                 </section>
                                     
     <section class="phpdocumentor-sidebar__category -reports">
@@ -119,7 +137,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-rowgroup.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php">RowGroup.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">19</span>
+    <span class="phpdocumentor-element-found-in__line">24</span>
 
     </aside>
 
@@ -145,12 +163,6 @@
 </h4>
 <dl class="phpdocumentor-table-of-contents">
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
-    <a class="" href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property__TSPEC">$_TSPEC</a>
-    <span>
-                        &nbsp;: mixed            </span>
-</dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_columns">$columns</a>
     <span>
                         &nbsp;: array&lt;string|int, <a href="classes/Flow-Parquet-ThriftModel-ColumnChunk.html"><abbr title="\Flow\Parquet\ThriftModel\ColumnChunk">ColumnChunk</abbr></a>&gt;            </span>
@@ -160,7 +172,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_file_offset">$file_offset</a>
     <span>
-                        &nbsp;: null|int            </span>
+                        &nbsp;: int|null            </span>
 </dt>
 <dd>Byte offset from beginning of file to first page (data or dictionary)
 in this row group *</dd>
@@ -168,44 +180,50 @@ in this row group *</dd>
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_isValidate">$isValidate</a>
     <span>
-                        &nbsp;: mixed            </span>
+                        &nbsp;: bool            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_num_rows">$num_rows</a>
     <span>
-                        &nbsp;: int            </span>
+                        &nbsp;: int|null            </span>
 </dt>
 <dd>Number of rows in this row group *</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_ordinal">$ordinal</a>
     <span>
-                        &nbsp;: null|int            </span>
+                        &nbsp;: int|null            </span>
 </dt>
 <dd>Row group ordinal in the file *</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_sorting_columns">$sorting_columns</a>
     <span>
-                        &nbsp;: null|array&lt;string|int, <a href="classes/Flow-Parquet-ThriftModel-SortingColumn.html"><abbr title="\Flow\Parquet\ThriftModel\SortingColumn">SortingColumn</abbr></a>&gt;            </span>
+                        &nbsp;: array&lt;string|int, <a href="classes/Flow-Parquet-ThriftModel-SortingColumn.html"><abbr title="\Flow\Parquet\ThriftModel\SortingColumn">SortingColumn</abbr></a>&gt;            </span>
 </dt>
 <dd>If set, specifies a sort ordering of the rows in this RowGroup.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_total_byte_size">$total_byte_size</a>
     <span>
-                        &nbsp;: int            </span>
+                        &nbsp;: int|null            </span>
 </dt>
 <dd>Total byte size of all the uncompressed column data in this row group *</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_total_compressed_size">$total_compressed_size</a>
     <span>
-                        &nbsp;: null|int            </span>
+                        &nbsp;: int|null            </span>
 </dt>
 <dd>Total byte size of all compressed (and potentially encrypted) column data
 in this row group *</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -public">
+    <a class="" href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_tspec">$tspec</a>
+    <span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
+</dt>
 
     </dl>
 
@@ -224,19 +242,19 @@ in this row group *</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-RowGroup.html#method_getName">getName()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: string    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-RowGroup.html#method_read">read()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: int    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-RowGroup.html#method_write">write()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: int    </span>
 </dt>
 
     </dl>
@@ -257,43 +275,6 @@ in this row group *</dd>
             phpdocumentor-element
             -property
             -public
-            -static                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="property__TSPEC">
-        $_TSPEC
-        <a href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property__TSPEC" class="headerlink"><i class="fas fa-link"></i></a>
-
-        <span class="phpdocumentor-element__modifiers">
-                                            </span>
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-rowgroup.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php">RowGroup.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">23</span>
-
-    </aside>
-
-    
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-        <span class="phpdocumentor-signature__visibility">public</span>
-        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">mixed</span>
-    <span class="phpdocumentor-signature__name">$_TSPEC</span>
-     = <span class="phpdocumentor-signature__default-value">array(1 =&gt; array(&#039;var&#039; =&gt; &#039;columns&#039;, &#039;isRequired&#039; =&gt; true, &#039;type&#039; =&gt; \Thrift\Type\TType::LST, &#039;etype&#039; =&gt; \Thrift\Type\TType::STRUCT, &#039;elem&#039; =&gt; array(&#039;type&#039; =&gt; \Thrift\Type\TType::STRUCT, &#039;class&#039; =&gt; &#039;\Flow\Parquet\ThriftModel\ColumnChunk&#039;)), 2 =&gt; array(&#039;var&#039; =&gt; &#039;total_byte_size&#039;, &#039;isRequired&#039; =&gt; true, &#039;type&#039; =&gt; \Thrift\Type\TType::I64), 3 =&gt; array(&#039;var&#039; =&gt; &#039;num_rows&#039;, &#039;isRequired&#039; =&gt; true, &#039;type&#039; =&gt; \Thrift\Type\TType::I64), 4 =&gt; array(&#039;var&#039; =&gt; &#039;sorting_columns&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::LST, &#039;etype&#039; =&gt; \Thrift\Type\TType::STRUCT, &#039;elem&#039; =&gt; array(&#039;type&#039; =&gt; \Thrift\Type\TType::STRUCT, &#039;class&#039; =&gt; &#039;\Flow\Parquet\ThriftModel\SortingColumn&#039;)), 5 =&gt; array(&#039;var&#039; =&gt; &#039;file_offset&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I64), 6 =&gt; array(&#039;var&#039; =&gt; &#039;total_compressed_size&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I64), 7 =&gt; array(&#039;var&#039; =&gt; &#039;ordinal&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I16))</span></code>
-
-    
-    
-    
-
-        
-        
-
-</article>
-                    <article
-        class="
-            phpdocumentor-element
-            -property
-            -public
                                                                     "
 >
     <h4 class="phpdocumentor-element__name" id="property_columns">
@@ -306,7 +287,7 @@ in this row group *</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-rowgroup.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php">RowGroup.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">78</span>
+    <span class="phpdocumentor-element-found-in__line">83</span>
 
     </aside>
 
@@ -346,7 +327,7 @@ in this row group *</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-rowgroup.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php">RowGroup.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">104</span>
+    <span class="phpdocumentor-element-found-in__line">106</span>
 
     </aside>
 
@@ -356,7 +337,7 @@ in this row group *</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">null|int</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
     <span class="phpdocumentor-signature__name">$file_offset</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -385,7 +366,7 @@ in this row group *</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-rowgroup.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php">RowGroup.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">21</span>
+    <span class="phpdocumentor-element-found-in__line">26</span>
 
     </aside>
 
@@ -393,7 +374,7 @@ in this row group *</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">mixed</span>
+        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">bool</span>
     <span class="phpdocumentor-signature__name">$isValidate</span>
      = <span class="phpdocumentor-signature__default-value">false</span></code>
 
@@ -422,7 +403,7 @@ in this row group *</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-rowgroup.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php">RowGroup.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">90</span>
+    <span class="phpdocumentor-element-found-in__line">93</span>
 
     </aside>
 
@@ -431,7 +412,7 @@ in this row group *</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">int</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
     <span class="phpdocumentor-signature__name">$num_rows</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -469,7 +450,7 @@ in this row group *</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">null|int</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
     <span class="phpdocumentor-signature__name">$ordinal</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -498,7 +479,7 @@ in this row group *</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-rowgroup.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php">RowGroup.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">97</span>
+    <span class="phpdocumentor-element-found-in__line">100</span>
 
     </aside>
 
@@ -507,7 +488,7 @@ in this row group *</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">null|array&lt;string|int, <a href="classes/Flow-Parquet-ThriftModel-SortingColumn.html"><abbr title="\Flow\Parquet\ThriftModel\SortingColumn">SortingColumn</abbr></a>&gt;</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, <a href="classes/Flow-Parquet-ThriftModel-SortingColumn.html"><abbr title="\Flow\Parquet\ThriftModel\SortingColumn">SortingColumn</abbr></a>&gt;</span>
     <span class="phpdocumentor-signature__name">$sorting_columns</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -538,7 +519,7 @@ in this row group *</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-rowgroup.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php">RowGroup.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">84</span>
+    <span class="phpdocumentor-element-found-in__line">88</span>
 
     </aside>
 
@@ -547,7 +528,7 @@ in this row group *</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">int</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
     <span class="phpdocumentor-signature__name">$total_byte_size</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -576,7 +557,7 @@ in this row group *</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-rowgroup.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php">RowGroup.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">111</span>
+    <span class="phpdocumentor-element-found-in__line">112</span>
 
     </aside>
 
@@ -586,9 +567,46 @@ in this row group *</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">null|int</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
     <span class="phpdocumentor-signature__name">$total_compressed_size</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -public
+            -static                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="property_tspec">
+        $tspec
+        <a href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_tspec" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-rowgroup.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php">RowGroup.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">28</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
+    <span class="phpdocumentor-signature__name">$tspec</span>
+     = <span class="phpdocumentor-signature__default-value">[1 =&gt; [&#039;var&#039; =&gt; &#039;columns&#039;, &#039;isRequired&#039; =&gt; true, &#039;type&#039; =&gt; \Thrift\Type\TType::LST, &#039;etype&#039; =&gt; \Thrift\Type\TType::STRUCT, &#039;elem&#039; =&gt; [&#039;type&#039; =&gt; \Thrift\Type\TType::STRUCT, &#039;class&#039; =&gt; &#039;\Flow\Parquet\ThriftModel\ColumnChunk&#039;]], 2 =&gt; [&#039;var&#039; =&gt; &#039;total_byte_size&#039;, &#039;isRequired&#039; =&gt; true, &#039;type&#039; =&gt; \Thrift\Type\TType::I64], 3 =&gt; [&#039;var&#039; =&gt; &#039;num_rows&#039;, &#039;isRequired&#039; =&gt; true, &#039;type&#039; =&gt; \Thrift\Type\TType::I64], 4 =&gt; [&#039;var&#039; =&gt; &#039;sorting_columns&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::LST, &#039;etype&#039; =&gt; \Thrift\Type\TType::STRUCT, &#039;elem&#039; =&gt; [&#039;type&#039; =&gt; \Thrift\Type\TType::STRUCT, &#039;class&#039; =&gt; &#039;\Flow\Parquet\ThriftModel\SortingColumn&#039;]], 5 =&gt; [&#039;var&#039; =&gt; &#039;file_offset&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I64], 6 =&gt; [&#039;var&#039; =&gt; &#039;total_compressed_size&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I64], 7 =&gt; [&#039;var&#039; =&gt; &#039;ordinal&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I16]]</span></code>
 
     
     
@@ -627,7 +645,7 @@ in this row group *</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$vals</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$vals</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -637,7 +655,7 @@ in this row group *</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$vals</span>
-                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;|null</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -671,7 +689,7 @@ in this row group *</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">getName</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">getName</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -682,7 +700,11 @@ in this row group *</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+            </section>
+
 </article>
                     <article
         class="phpdocumentor-element
@@ -698,14 +720,14 @@ in this row group *</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-rowgroup.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php">RowGroup.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">152</span>
+    <span class="phpdocumentor-element-found-in__line">151</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">read</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$input</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">read</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Thrift-Protocol-TProtocol.html"><abbr title="\Thrift\Protocol\TProtocol">TProtocol</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$input</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -715,7 +737,7 @@ in this row group *</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$input</span>
-                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Thrift-Protocol-TProtocol.html"><abbr title="\Thrift\Protocol\TProtocol">TProtocol</abbr></a></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -726,7 +748,11 @@ in this row group *</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">int</span>
+            </section>
+
 </article>
                     <article
         class="phpdocumentor-element
@@ -742,14 +768,14 @@ in this row group *</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-rowgroup.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/RowGroup.php">RowGroup.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">244</span>
+    <span class="phpdocumentor-element-found-in__line">249</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">write</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$output</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">write</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Thrift-Protocol-TProtocol.html"><abbr title="\Thrift\Protocol\TProtocol">TProtocol</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$output</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -759,7 +785,7 @@ in this row group *</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$output</span>
-                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Thrift-Protocol-TProtocol.html"><abbr title="\Thrift\Protocol\TProtocol">TProtocol</abbr></a></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -770,7 +796,11 @@ in this row group *</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">int</span>
+            </section>
+
 </article>
             </section>
 
@@ -794,7 +824,6 @@ in this row group *</p>
                             <li class="phpdocumentor-on-this-page-section__title">Properties</li>
                 <li>
                     <ul class="phpdocumentor-list -clean">
-                                                    <li class=""><a href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property__TSPEC">$_TSPEC</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_columns">$columns</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_file_offset">$file_offset</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_isValidate">$isValidate</a></li>
@@ -803,6 +832,7 @@ in this row group *</p>
                                                     <li class=""><a href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_sorting_columns">$sorting_columns</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_total_byte_size">$total_byte_size</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_total_compressed_size">$total_compressed_size</a></li>
+                                                    <li class=""><a href="classes/Flow-Parquet-ThriftModel-RowGroup.html#property_tspec">$tspec</a></li>
                                             </ul>
                 </li>
             

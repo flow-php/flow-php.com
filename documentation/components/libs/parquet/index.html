@@ -169,7 +169,7 @@
         "@lezer/common": "/assets/vendor/@lezer/common/common.index-4xSiebt.js",
         "@codemirror/lang-html": "/assets/vendor/@codemirror/lang-html/lang-html.index-q_nVh46.js",
         "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js",
-        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-bhZTItC.js",
+        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-e__w21W.js",
         "/assets/codemirror/php_analysis.js": "/assets/codemirror/php_analysis-0U8i7yV.js",
         "@lezer/json": "/assets/vendor/@lezer/json/json.index-0kPU1-G.js",
         "@lezer/xml": "/assets/vendor/@lezer/xml/xml.index-mrqaff9.js",
@@ -278,7 +278,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/vendor/@lezer/common/common.index-4xSiebt.js">
 <link rel="modulepreload" href="/assets/vendor/@codemirror/lang-html/lang-html.index-q_nVh46.js">
 <link rel="modulepreload" href="/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js">
-<link rel="modulepreload" href="/assets/codemirror/completions/flow-api-bhZTItC.js">
+<link rel="modulepreload" href="/assets/codemirror/completions/flow-api-e__w21W.js">
 <link rel="modulepreload" href="/assets/codemirror/php_analysis-0U8i7yV.js">
 <link rel="modulepreload" href="/assets/vendor/@lezer/json/json.index-0kPU1-G.js">
 <link rel="modulepreload" href="/assets/vendor/@lezer/xml/xml.index-mrqaff9.js">
@@ -2079,9 +2079,8 @@ With smaller pages, the page index can skip more of a filtered read.</li>
 <li><code>PAGE_SIZE_BYTES</code> - default: <code>128Kb</code> - maximum size of a data page.</li>
 <li><code>ROW_GROUP_MAXIMUM_ROWS_COUNT</code> - default: <code>1048576</code> - maximum rows for each row group. Both engines close a row group
 at exactly that number, or earlier at <code>ROW_GROUP_SIZE_BYTES</code>.</li>
-<li><code>ROW_GROUP_SIZE_BYTES</code> - default: <code>32Mb</code> - maximum size of a row group.</li>
-<li><code>ROW_GROUP_SIZE_CHECK_INTERVAL</code> default: <code>1000</code> - the number of rows that the writer writes between two checks of the
-row group size limit.</li>
+<li><code>ROW_GROUP_SIZE_BYTES</code> - default: <code>32Mb</code> - maximum size of a row group. With a byte limit, the first row of a row
+group is written alone. Later writes are split by the average row size, as the arrow writer does.</li>
 <li><code>STATISTICS_LEVEL</code> - default: <code>StatisticsLevel::PAGE</code> - <code>NONE</code>, <code>CHUNK</code> (column chunk statistics) or <code>PAGE</code> (also a
 column index). The offset index is written at each level.</li>
 <li><code>STATISTICS_TRUNCATE_LENGTH</code> - default: <code>64</code> - the number of bytes to which the writer cuts the min/max statistics of
@@ -2095,7 +2094,6 @@ dictionary. Under <code>1</code>, it is <code>PLAIN</code>. Under <code>2</code>
 <ul>
 <li><code>ROW_GROUP_MAXIMUM_ROWS_COUNT</code></li>
 <li><code>ROW_GROUP_SIZE_BYTES</code></li>
-<li><code>ROW_GROUP_SIZE_CHECK_INTERVAL</code></li>
 </ul>
 <p>The row group size sets how much data the writer (and also the reader) keeps in memory
 before it flushes the data to the file.

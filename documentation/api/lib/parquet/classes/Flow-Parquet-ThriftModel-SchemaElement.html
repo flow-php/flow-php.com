@@ -79,6 +79,24 @@
             </li>
             </ul>
 
+                                            <h4 class="phpdocumentor-sidebar__root-namespace">
+    <a href="namespaces/thrift.html" class="">Thrift</a>
+</h4>
+    <ul class="phpdocumentor-list">
+                    <li>
+                <a href="namespaces/thrift-exception.html" class="">Exception</a>
+                
+            </li>
+                    <li>
+                <a href="namespaces/thrift-protocol.html" class="">Protocol</a>
+                
+            </li>
+                    <li>
+                <a href="namespaces/thrift-type.html" class="">Type</a>
+                
+            </li>
+            </ul>
+
                                 </section>
                                     
     <section class="phpdocumentor-sidebar__category -reports">
@@ -119,7 +137,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">25</span>
+    <span class="phpdocumentor-element-found-in__line">30</span>
 
     </aside>
 
@@ -152,22 +170,16 @@ the nodes are listed in depth first traversal order.</li>
 </h4>
 <dl class="phpdocumentor-table-of-contents">
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
-    <a class="" href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property__TSPEC">$_TSPEC</a>
-    <span>
-                        &nbsp;: mixed            </span>
-</dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_converted_type">$converted_type</a>
     <span>
-                        &nbsp;: null|int            </span>
+                        &nbsp;: int|null            </span>
 </dt>
 <dd>DEPRECATED: When the schema is the result of a conversion from another model.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_field_id">$field_id</a>
     <span>
-                        &nbsp;: null|int            </span>
+                        &nbsp;: int|null            </span>
 </dt>
 <dd>When the original schema supports field ids, this will save the
 original field id in the parquet schema</dd>
@@ -175,27 +187,27 @@ original field id in the parquet schema</dd>
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_isValidate">$isValidate</a>
     <span>
-                        &nbsp;: mixed            </span>
+                        &nbsp;: bool            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_logicalType">$logicalType</a>
     <span>
-                        &nbsp;: null|<a href="classes/Flow-Parquet-ThriftModel-LogicalType.html"><abbr title="\Flow\Parquet\ThriftModel\LogicalType">LogicalType</abbr></a>            </span>
+                        &nbsp;: <a href="classes/Flow-Parquet-ThriftModel-LogicalType.html"><abbr title="\Flow\Parquet\ThriftModel\LogicalType">LogicalType</abbr></a>|null            </span>
 </dt>
 <dd>The logical type of this SchemaElement</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_name">$name</a>
     <span>
-                        &nbsp;: string            </span>
+                        &nbsp;: string|null            </span>
 </dt>
 <dd>Name of the field in the schema</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_num_children">$num_children</a>
     <span>
-                        &nbsp;: null|int            </span>
+                        &nbsp;: int|null            </span>
 </dt>
 <dd>Nested fields.  Since thrift does not support nested fields,
 the nesting is flattened to a single list by a depth-first traversal.</dd>
@@ -203,34 +215,40 @@ the nesting is flattened to a single list by a depth-first traversal.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_precision">$precision</a>
     <span>
-                        &nbsp;: null|int            </span>
+                        &nbsp;: int|null            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_repetition_type">$repetition_type</a>
     <span>
-                        &nbsp;: null|int            </span>
+                        &nbsp;: int|null            </span>
 </dt>
 <dd>repetition of the field. The root of the schema does not have a repetition_type.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_scale">$scale</a>
     <span>
-                        &nbsp;: null|int            </span>
+                        &nbsp;: int|null            </span>
 </dt>
 <dd>DEPRECATED: Used when this column contains decimal data.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
+    <a class="" href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_tspec">$tspec</a>
+    <span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_type">$type</a>
     <span>
-                        &nbsp;: null|int            </span>
+                        &nbsp;: int|null            </span>
 </dt>
 <dd>Data type for this field. Not set if the current element is a non-leaf node</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_type_length">$type_length</a>
     <span>
-                        &nbsp;: null|int            </span>
+                        &nbsp;: int|null            </span>
 </dt>
 <dd>If type is FIXED_LEN_BYTE_ARRAY, this is the byte length of the values.</dd>
 
@@ -251,19 +269,19 @@ the nesting is flattened to a single list by a depth-first traversal.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#method_getName">getName()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: string    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#method_read">read()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: int    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#method_write">write()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: int    </span>
 </dt>
 
     </dl>
@@ -284,43 +302,6 @@ the nesting is flattened to a single list by a depth-first traversal.</dd>
             phpdocumentor-element
             -property
             -public
-            -static                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="property__TSPEC">
-        $_TSPEC
-        <a href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property__TSPEC" class="headerlink"><i class="fas fa-link"></i></a>
-
-        <span class="phpdocumentor-element__modifiers">
-                                            </span>
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">29</span>
-
-    </aside>
-
-    
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-        <span class="phpdocumentor-signature__visibility">public</span>
-        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">mixed</span>
-    <span class="phpdocumentor-signature__name">$_TSPEC</span>
-     = <span class="phpdocumentor-signature__default-value">array(1 =&gt; array(&#039;var&#039; =&gt; &#039;type&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I32, &#039;class&#039; =&gt; &#039;\Flow\Parquet\ThriftModel\Type&#039;), 2 =&gt; array(&#039;var&#039; =&gt; &#039;type_length&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I32), 3 =&gt; array(&#039;var&#039; =&gt; &#039;repetition_type&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I32, &#039;class&#039; =&gt; &#039;\Flow\Parquet\ThriftModel\FieldRepetitionType&#039;), 4 =&gt; array(&#039;var&#039; =&gt; &#039;name&#039;, &#039;isRequired&#039; =&gt; true, &#039;type&#039; =&gt; \Thrift\Type\TType::STRING), 5 =&gt; array(&#039;var&#039; =&gt; &#039;num_children&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I32), 6 =&gt; array(&#039;var&#039; =&gt; &#039;converted_type&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I32, &#039;class&#039; =&gt; &#039;\Flow\Parquet\ThriftModel\ConvertedType&#039;), 7 =&gt; array(&#039;var&#039; =&gt; &#039;scale&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I32), 8 =&gt; array(&#039;var&#039; =&gt; &#039;precision&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I32), 9 =&gt; array(&#039;var&#039; =&gt; &#039;field_id&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I32), 10 =&gt; array(&#039;var&#039; =&gt; &#039;logicalType&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::STRUCT, &#039;class&#039; =&gt; &#039;\Flow\Parquet\ThriftModel\LogicalType&#039;))</span></code>
-
-    
-    
-    
-
-        
-        
-
-</article>
-                    <article
-        class="
-            phpdocumentor-element
-            -property
-            -public
                                                                     "
 >
     <h4 class="phpdocumentor-element__name" id="property_converted_type">
@@ -333,7 +314,7 @@ the nesting is flattened to a single list by a depth-first traversal.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">131</span>
+    <span class="phpdocumentor-element-found-in__line">130</span>
 
     </aside>
 
@@ -342,7 +323,7 @@ the nesting is flattened to a single list by a depth-first traversal.</dd>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">null|int</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
     <span class="phpdocumentor-signature__name">$converted_type</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -374,7 +355,7 @@ the nesting is flattened to a single list by a depth-first traversal.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">151</span>
+    <span class="phpdocumentor-element-found-in__line">145</span>
 
     </aside>
 
@@ -384,7 +365,7 @@ original field id in the parquet schema</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">null|int</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
     <span class="phpdocumentor-signature__name">$field_id</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -413,7 +394,7 @@ original field id in the parquet schema</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">27</span>
+    <span class="phpdocumentor-element-found-in__line">32</span>
 
     </aside>
 
@@ -421,7 +402,7 @@ original field id in the parquet schema</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">mixed</span>
+        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">bool</span>
     <span class="phpdocumentor-signature__name">$isValidate</span>
      = <span class="phpdocumentor-signature__default-value">false</span></code>
 
@@ -450,7 +431,7 @@ original field id in the parquet schema</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">160</span>
+    <span class="phpdocumentor-element-found-in__line">153</span>
 
     </aside>
 
@@ -459,7 +440,7 @@ original field id in the parquet schema</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">null|<a href="classes/Flow-Parquet-ThriftModel-LogicalType.html"><abbr title="\Flow\Parquet\ThriftModel\LogicalType">LogicalType</abbr></a></span>
+            <span class="phpdocumentor-signature__type"><a href="classes/Flow-Parquet-ThriftModel-LogicalType.html"><abbr title="\Flow\Parquet\ThriftModel\LogicalType">LogicalType</abbr></a>|null</span>
     <span class="phpdocumentor-signature__name">$logicalType</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -491,7 +472,7 @@ for some logical types to ensure forward-compatibility in format v1.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">113</span>
+    <span class="phpdocumentor-element-found-in__line">114</span>
 
     </aside>
 
@@ -500,7 +481,7 @@ for some logical types to ensure forward-compatibility in format v1.</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">string</span>
+            <span class="phpdocumentor-signature__type">string|null</span>
     <span class="phpdocumentor-signature__name">$name</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -539,7 +520,7 @@ the nesting is flattened to a single list by a depth-first traversal.</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">null|int</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
     <span class="phpdocumentor-signature__name">$num_children</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -571,7 +552,7 @@ This field is not set when the element is a primitive type</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">144</span>
+    <span class="phpdocumentor-element-found-in__line">139</span>
 
     </aside>
 
@@ -579,7 +560,7 @@ This field is not set when the element is a primitive type</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">null|int</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
     <span class="phpdocumentor-signature__name">$precision</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -608,7 +589,7 @@ This field is not set when the element is a primitive type</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">107</span>
+    <span class="phpdocumentor-element-found-in__line">109</span>
 
     </aside>
 
@@ -617,7 +598,7 @@ This field is not set when the element is a primitive type</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">null|int</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
     <span class="phpdocumentor-signature__name">$repetition_type</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -648,7 +629,7 @@ This field is not set when the element is a primitive type</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">140</span>
+    <span class="phpdocumentor-element-found-in__line">138</span>
 
     </aside>
 
@@ -657,7 +638,7 @@ This field is not set when the element is a primitive type</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">null|int</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
     <span class="phpdocumentor-signature__name">$scale</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -665,6 +646,43 @@ This field is not set when the element is a primitive type</p>
 <p>This is superseded by using the DecimalType annotation in logicalType.</p>
 </section>
 
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -public
+            -static                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="property_tspec">
+        $tspec
+        <a href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_tspec" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">34</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
+    <span class="phpdocumentor-signature__name">$tspec</span>
+     = <span class="phpdocumentor-signature__default-value">[1 =&gt; [&#039;var&#039; =&gt; &#039;type&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I32, &#039;class&#039; =&gt; &#039;\Flow\Parquet\ThriftModel\Type&#039;], 2 =&gt; [&#039;var&#039; =&gt; &#039;type_length&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I32], 3 =&gt; [&#039;var&#039; =&gt; &#039;repetition_type&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I32, &#039;class&#039; =&gt; &#039;\Flow\Parquet\ThriftModel\FieldRepetitionType&#039;], 4 =&gt; [&#039;var&#039; =&gt; &#039;name&#039;, &#039;isRequired&#039; =&gt; true, &#039;type&#039; =&gt; \Thrift\Type\TType::STRING], 5 =&gt; [&#039;var&#039; =&gt; &#039;num_children&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I32], 6 =&gt; [&#039;var&#039; =&gt; &#039;converted_type&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I32, &#039;class&#039; =&gt; &#039;\Flow\Parquet\ThriftModel\ConvertedType&#039;], 7 =&gt; [&#039;var&#039; =&gt; &#039;scale&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I32], 8 =&gt; [&#039;var&#039; =&gt; &#039;precision&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I32], 9 =&gt; [&#039;var&#039; =&gt; &#039;field_id&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::I32], 10 =&gt; [&#039;var&#039; =&gt; &#039;logicalType&#039;, &#039;isRequired&#039; =&gt; false, &#039;type&#039; =&gt; \Thrift\Type\TType::STRUCT, &#039;class&#039; =&gt; &#039;\Flow\Parquet\ThriftModel\LogicalType&#039;]]</span></code>
+
+    
     
     
 
@@ -689,7 +707,7 @@ This field is not set when the element is a primitive type</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">91</span>
+    <span class="phpdocumentor-element-found-in__line">95</span>
 
     </aside>
 
@@ -698,7 +716,7 @@ This field is not set when the element is a primitive type</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">null|int</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
     <span class="phpdocumentor-signature__name">$type</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -727,7 +745,7 @@ This field is not set when the element is a primitive type</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">100</span>
+    <span class="phpdocumentor-element-found-in__line">103</span>
 
     </aside>
 
@@ -736,7 +754,7 @@ This field is not set when the element is a primitive type</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">null|int</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
     <span class="phpdocumentor-signature__name">$type_length</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -774,14 +792,14 @@ in the schema, and therefore fixed for the entire file.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">162</span>
+    <span class="phpdocumentor-element-found-in__line">155</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$vals</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$vals</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -791,7 +809,7 @@ in the schema, and therefore fixed for the entire file.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$vals</span>
-                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;|null</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -818,14 +836,14 @@ in the schema, and therefore fixed for the entire file.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">198</span>
+    <span class="phpdocumentor-element-found-in__line">191</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">getName</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">getName</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -836,7 +854,11 @@ in the schema, and therefore fixed for the entire file.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+            </section>
+
 </article>
                     <article
         class="phpdocumentor-element
@@ -852,14 +874,14 @@ in the schema, and therefore fixed for the entire file.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">204</span>
+    <span class="phpdocumentor-element-found-in__line">196</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">read</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$input</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">read</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Thrift-Protocol-TProtocol.html"><abbr title="\Thrift\Protocol\TProtocol">TProtocol</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$input</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -869,7 +891,7 @@ in the schema, and therefore fixed for the entire file.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$input</span>
-                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Thrift-Protocol-TProtocol.html"><abbr title="\Thrift\Protocol\TProtocol">TProtocol</abbr></a></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -880,7 +902,11 @@ in the schema, and therefore fixed for the entire file.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">int</span>
+            </section>
+
 </article>
                     <article
         class="phpdocumentor-element
@@ -896,14 +922,14 @@ in the schema, and therefore fixed for the entire file.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-schemaelement.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/SchemaElement.php">SchemaElement.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">298</span>
+    <span class="phpdocumentor-element-found-in__line">296</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">write</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$output</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">write</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Thrift-Protocol-TProtocol.html"><abbr title="\Thrift\Protocol\TProtocol">TProtocol</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$output</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -913,7 +939,7 @@ in the schema, and therefore fixed for the entire file.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$output</span>
-                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Thrift-Protocol-TProtocol.html"><abbr title="\Thrift\Protocol\TProtocol">TProtocol</abbr></a></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -924,7 +950,11 @@ in the schema, and therefore fixed for the entire file.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">int</span>
+            </section>
+
 </article>
             </section>
 
@@ -948,7 +978,6 @@ in the schema, and therefore fixed for the entire file.</p>
                             <li class="phpdocumentor-on-this-page-section__title">Properties</li>
                 <li>
                     <ul class="phpdocumentor-list -clean">
-                                                    <li class=""><a href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property__TSPEC">$_TSPEC</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_converted_type">$converted_type</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_field_id">$field_id</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_isValidate">$isValidate</a></li>
@@ -958,6 +987,7 @@ in the schema, and therefore fixed for the entire file.</p>
                                                     <li class=""><a href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_precision">$precision</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_repetition_type">$repetition_type</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_scale">$scale</a></li>
+                                                    <li class=""><a href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_tspec">$tspec</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_type">$type</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_type_length">$type_length</a></li>
                                             </ul>

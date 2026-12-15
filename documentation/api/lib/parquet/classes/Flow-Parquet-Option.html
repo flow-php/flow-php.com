@@ -79,6 +79,24 @@
             </li>
             </ul>
 
+                                            <h4 class="phpdocumentor-sidebar__root-namespace">
+    <a href="namespaces/thrift.html" class="">Thrift</a>
+</h4>
+    <ul class="phpdocumentor-list">
+                    <li>
+                <a href="namespaces/thrift-exception.html" class="">Exception</a>
+                
+            </li>
+                    <li>
+                <a href="namespaces/thrift-protocol.html" class="">Protocol</a>
+                
+            </li>
+                    <li>
+                <a href="namespaces/thrift-type.html" class="">Type</a>
+                
+            </li>
+            </ul>
+
                                 </section>
                                     
     <section class="phpdocumentor-sidebar__category -reports">
@@ -138,14 +156,6 @@
 </h4>
 <dl class="phpdocumentor-table-of-contents">
             <dt class="phpdocumentor-table-of-contents__entry -case -">
-    <a class="" href="classes/Flow-Parquet-Option.html#enumcase_ARROW_WRITE_BATCH_SIZE">ARROW_WRITE_BATCH_SIZE</a>
-    <span>
-                                    </span>
-</dt>
-<dd>When using the Arrow engine, controls how many rows are buffered in PHP
-before sending them to the extension&#039;s writeBatch() in a single call.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -case -">
     <a class="" href="classes/Flow-Parquet-Option.html#enumcase_BROTLI_COMPRESSION_LEVEL">BROTLI_COMPRESSION_LEVEL</a>
     <span>
                                     </span>
@@ -186,9 +196,8 @@ STATISTICS_TRUNCATE_LENGTH truncates column chunk statistics (arrow-rs set_colum
     <span>
                                     </span>
 </dt>
-<dd>Columns without a COLUMNS_ENCODINGS entry are dictionary-encoded (RLE_DICTIONARY), except BOOLEAN and, under
-writer version 1, FIXED_LEN_BYTE_ARRAY, as arrow-rs and parquet-java write them. False writes the writer
-version&#039;s fallback encoding instead. A COLUMNS_ENCODINGS entry always wins.</dd>
+<dd>Columns without a COLUMNS_ENCODINGS entry are dictionary-encoded (RLE_DICTIONARY), except BOOLEAN, as arrow-rs
+writes them. False writes the writer version&#039;s fallback encoding instead. A COLUMNS_ENCODINGS entry always wins.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -case -">
     <a class="" href="classes/Flow-Parquet-Option.html#enumcase_DICTIONARY_PAGE_SIZE">DICTIONARY_PAGE_SIZE</a>
@@ -267,13 +276,6 @@ is closed when either limit is reached. Readers decode a row group at a time, so
 before flushing it on disk.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -case -">
-    <a class="" href="classes/Flow-Parquet-Option.html#enumcase_ROW_GROUP_SIZE_CHECK_INTERVAL">ROW_GROUP_SIZE_CHECK_INTERVAL</a>
-    <span>
-                                    </span>
-</dt>
-<dd>RowGroupBuilder is going to use this value to determine how often it should check if RowGroup size is not exceeded.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -case -">
     <a class="" href="classes/Flow-Parquet-Option.html#enumcase_STATISTICS_LEVEL">STATISTICS_LEVEL</a>
     <span>
                                     </span>
@@ -328,38 +330,6 @@ as arrow-rs does: the min is cut, the max is cut and incremented, and a truncate
             -enum-case
         "
 >
-    <h4 class="phpdocumentor-element__name" id="enumcase_ARROW_WRITE_BATCH_SIZE">
-        ARROW_WRITE_BATCH_SIZE
-        <a href="classes/Flow-Parquet-Option.html#enumcase_ARROW_WRITE_BATCH_SIZE" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">18</span>
-
-    </aside>
-
-        <p class="phpdocumentor-summary">When using the Arrow engine, controls how many rows are buffered in PHP
-before sending them to the extension&#039;s writeBatch() in a single call.</p>
-
-    
-        <section class="phpdocumentor-description"><p>Larger values reduce call overhead but increase PHP memory usage.</p>
-<p>Only affects the Arrow engine. Ignored by the PHP engine.</p>
-<p>Default: 1000</p>
-</section>
-
-    
-    
-
-        
-    </article>
-                    <article
-        class="
-            phpdocumentor-element
-            -enum-case
-        "
->
     <h4 class="phpdocumentor-element__name" id="enumcase_BROTLI_COMPRESSION_LEVEL">
         BROTLI_COMPRESSION_LEVEL
         <a href="classes/Flow-Parquet-Option.html#enumcase_BROTLI_COMPRESSION_LEVEL" class="headerlink"><i class="fas fa-link"></i></a>
@@ -368,7 +338,7 @@ before sending them to the extension&#039;s writeBatch() in a single call.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">25</span>
+    <span class="phpdocumentor-element-found-in__line">15</span>
 
     </aside>
 
@@ -398,7 +368,7 @@ before sending them to the extension&#039;s writeBatch() in a single call.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">41</span>
+    <span class="phpdocumentor-element-found-in__line">31</span>
 
     </aside>
 
@@ -436,7 +406,7 @@ before sending them to the extension&#039;s writeBatch() in a single call.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">58</span>
+    <span class="phpdocumentor-element-found-in__line">48</span>
 
     </aside>
 
@@ -475,7 +445,7 @@ probability and expected distinct values.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">74</span>
+    <span class="phpdocumentor-element-found-in__line">64</span>
 
     </aside>
 
@@ -513,7 +483,7 @@ probability and expected distinct values.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">82</span>
+    <span class="phpdocumentor-element-found-in__line">72</span>
 
     </aside>
 
@@ -543,13 +513,12 @@ STATISTICS_TRUNCATE_LENGTH truncates column chunk statistics (arrow-rs set_colum
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">91</span>
+    <span class="phpdocumentor-element-found-in__line">80</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Columns without a COLUMNS_ENCODINGS entry are dictionary-encoded (RLE_DICTIONARY), except BOOLEAN and, under
-writer version 1, FIXED_LEN_BYTE_ARRAY, as arrow-rs and parquet-java write them. False writes the writer
-version&#039;s fallback encoding instead. A COLUMNS_ENCODINGS entry always wins.</p>
+        <p class="phpdocumentor-summary">Columns without a COLUMNS_ENCODINGS entry are dictionary-encoded (RLE_DICTIONARY), except BOOLEAN, as arrow-rs
+writes them. False writes the writer version&#039;s fallback encoding instead. A COLUMNS_ENCODINGS entry always wins.</p>
 
     
         <section class="phpdocumentor-description"><p>Default value is true</p>
@@ -574,7 +543,7 @@ version&#039;s fallback encoding instead. A COLUMNS_ENCODINGS entry always wins.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">99</span>
+    <span class="phpdocumentor-element-found-in__line">88</span>
 
     </aside>
 
@@ -604,7 +573,7 @@ fallback encoding (PLAIN under v1).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">107</span>
+    <span class="phpdocumentor-element-found-in__line">96</span>
 
     </aside>
 
@@ -634,7 +603,7 @@ fallback encoding (PLAIN under v1).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">121</span>
+    <span class="phpdocumentor-element-found-in__line">110</span>
 
     </aside>
 
@@ -669,7 +638,7 @@ return array of bytes (12) that represents INT96.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">129</span>
+    <span class="phpdocumentor-element-found-in__line">118</span>
 
     </aside>
 
@@ -699,7 +668,7 @@ return array of bytes (12) that represents INT96.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">137</span>
+    <span class="phpdocumentor-element-found-in__line">126</span>
 
     </aside>
 
@@ -729,7 +698,7 @@ set_write_page_header_statistics. Readers prune pages through the column index i
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">146</span>
+    <span class="phpdocumentor-element-found-in__line">135</span>
 
     </aside>
 
@@ -760,7 +729,7 @@ index skip more of a filtered read, at the cost of more page headers.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">157</span>
+    <span class="phpdocumentor-element-found-in__line">146</span>
 
     </aside>
 
@@ -792,7 +761,7 @@ This should be considered as a threshold rather than a strict value.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">166</span>
+    <span class="phpdocumentor-element-found-in__line">155</span>
 
     </aside>
 
@@ -823,7 +792,7 @@ If the value is set to 100, ColumnChunksBuilder is going to check the size only 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">174</span>
+    <span class="phpdocumentor-element-found-in__line">163</span>
 
     </aside>
 
@@ -853,7 +822,7 @@ is closed when either limit is reached. Readers decode a row group at a time, so
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">185</span>
+    <span class="phpdocumentor-element-found-in__line">174</span>
 
     </aside>
 
@@ -877,37 +846,6 @@ https://parquet.apache.org/docs/file-format/configurations/#row-group-size</p>
             -enum-case
         "
 >
-    <h4 class="phpdocumentor-element__name" id="enumcase_ROW_GROUP_SIZE_CHECK_INTERVAL">
-        ROW_GROUP_SIZE_CHECK_INTERVAL
-        <a href="classes/Flow-Parquet-Option.html#enumcase_ROW_GROUP_SIZE_CHECK_INTERVAL" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">194</span>
-
-    </aside>
-
-        <p class="phpdocumentor-summary">RowGroupBuilder is going to use this value to determine how often it should check if RowGroup size is not exceeded.</p>
-
-    
-        <section class="phpdocumentor-description"><p>This is a performance optimization, since checking RowGroup size is a costly operation.
-If the value is set to 1000, RowGroupBuilder is going to check the size only after adding 1000 rows to the buffer.</p>
-<p>Default value is 1000</p>
-</section>
-
-    
-    
-
-        
-    </article>
-                    <article
-        class="
-            phpdocumentor-element
-            -enum-case
-        "
->
     <h4 class="phpdocumentor-element__name" id="enumcase_STATISTICS_LEVEL">
         STATISTICS_LEVEL
         <a href="classes/Flow-Parquet-Option.html#enumcase_STATISTICS_LEVEL" class="headerlink"><i class="fas fa-link"></i></a>
@@ -916,7 +854,7 @@ If the value is set to 1000, RowGroupBuilder is going to check the size only aft
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">202</span>
+    <span class="phpdocumentor-element-found-in__line">182</span>
 
     </aside>
 
@@ -946,7 +884,7 @@ column index (per page min, max, null and NaN counts). The offset index is writt
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">211</span>
+    <span class="phpdocumentor-element-found-in__line">191</span>
 
     </aside>
 
@@ -977,7 +915,7 @@ as arrow-rs does: the min is cut, the max is cut and incremented, and a truncate
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">217</span>
+    <span class="phpdocumentor-element-found-in__line">197</span>
 
     </aside>
 
@@ -1006,7 +944,7 @@ as arrow-rs does: the min is cut, the max is cut and incremented, and a truncate
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">227</span>
+    <span class="phpdocumentor-element-found-in__line">207</span>
 
     </aside>
 
@@ -1040,7 +978,7 @@ as arrow-rs does: the min is cut, the max is cut and incremented, and a truncate
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Option.php"><a href="files/src-lib-parquet-src-flow-parquet-option.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Option.php">Option.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">235</span>
+    <span class="phpdocumentor-element-found-in__line">215</span>
 
     </aside>
 
@@ -1077,7 +1015,6 @@ as arrow-rs does: the min is cut, the max is cut and incremented, and a truncate
                             <li class="phpdocumentor-on-this-page-section__title">Cases</li>
                 <li>
                     <ul class="phpdocumentor-list -clean">
-                                                    <li class=""><a href="classes/Flow-Parquet-Option.html#enumcase_ARROW_WRITE_BATCH_SIZE">ARROW_WRITE_BATCH_SIZE</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-Option.html#enumcase_BROTLI_COMPRESSION_LEVEL">BROTLI_COMPRESSION_LEVEL</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-Option.html#enumcase_COLUMNS_COMPRESSIONS">COLUMNS_COMPRESSIONS</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-Option.html#enumcase_COLUMNS_BLOOM_FILTERS">COLUMNS_BLOOM_FILTERS</a></li>
@@ -1094,7 +1031,6 @@ as arrow-rs does: the min is cut, the max is cut and incremented, and a truncate
                                                     <li class=""><a href="classes/Flow-Parquet-Option.html#enumcase_PAGE_SIZE_CHECK_INTERVAL">PAGE_SIZE_CHECK_INTERVAL</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-Option.html#enumcase_ROW_GROUP_MAXIMUM_ROWS_COUNT">ROW_GROUP_MAXIMUM_ROWS_COUNT</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-Option.html#enumcase_ROW_GROUP_SIZE_BYTES">ROW_GROUP_SIZE_BYTES</a></li>
-                                                    <li class=""><a href="classes/Flow-Parquet-Option.html#enumcase_ROW_GROUP_SIZE_CHECK_INTERVAL">ROW_GROUP_SIZE_CHECK_INTERVAL</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-Option.html#enumcase_STATISTICS_LEVEL">STATISTICS_LEVEL</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-Option.html#enumcase_STATISTICS_TRUNCATE_LENGTH">STATISTICS_TRUNCATE_LENGTH</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-Option.html#enumcase_VALIDATE_DATA">VALIDATE_DATA</a></li>

@@ -79,6 +79,24 @@
             </li>
             </ul>
 
+                                            <h4 class="phpdocumentor-sidebar__root-namespace">
+    <a href="namespaces/thrift.html" class="">Thrift</a>
+</h4>
+    <ul class="phpdocumentor-list">
+                    <li>
+                <a href="namespaces/thrift-exception.html" class="">Exception</a>
+                
+            </li>
+                    <li>
+                <a href="namespaces/thrift-protocol.html" class="">Protocol</a>
+                
+            </li>
+                    <li>
+                <a href="namespaces/thrift-type.html" class="">Type</a>
+                
+            </li>
+            </ul>
+
                                 </section>
                                     
     <section class="phpdocumentor-sidebar__category -reports">
@@ -121,7 +139,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php"><a href="files/src-lib-parquet-src-flow-parquet-writer-rowgroupbuilder.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php">RowGroupBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">23</span>
+    <span class="phpdocumentor-element-found-in__line">24</span>
 
     </aside>
 
@@ -155,12 +173,6 @@
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_addColumns">addColumns()</a>
-    <span>
-                                &nbsp;: void    </span>
-</dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_addRow">addRow()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
@@ -202,6 +214,12 @@
                                 &nbsp;: int    </span>
 </dt>
 
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_rowsToAdd">rowsToAdd()</a>
+    <span>
+                                &nbsp;: int    </span>
+</dt>
+
     </dl>
 
 
@@ -230,7 +248,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php"><a href="files/src-lib-parquet-src-flow-parquet-writer-rowgroupbuilder.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php">RowGroupBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">50</span>
+    <span class="phpdocumentor-element-found-in__line">46</span>
 
     </aside>
 
@@ -295,7 +313,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php"><a href="files/src-lib-parquet-src-flow-parquet-writer-rowgroupbuilder.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php">RowGroupBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">128</span>
+    <span class="phpdocumentor-element-found-in__line">113</span>
 
     </aside>
 
@@ -349,50 +367,6 @@
             -public
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_addRow">
-        addRow()
-        <a href="classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_addRow" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php"><a href="files/src-lib-parquet-src-flow-parquet-writer-rowgroupbuilder.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php">RowGroupBuilder.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">89</span>
-
-    </aside>
-
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">addRow</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$row</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$row</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-    
-    
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
     <h4 class="phpdocumentor-element__name" id="method_addRows">
         addRows()
         <a href="classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_addRows" class="headerlink"><i class="fas fa-link"></i></a>
@@ -401,7 +375,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php"><a href="files/src-lib-parquet-src-flow-parquet-writer-rowgroupbuilder.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php">RowGroupBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">104</span>
+    <span class="phpdocumentor-element-found-in__line">85</span>
 
     </aside>
 
@@ -445,7 +419,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php"><a href="files/src-lib-parquet-src-flow-parquet-writer-rowgroupbuilder.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php">RowGroupBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">162</span>
+    <span class="phpdocumentor-element-found-in__line">145</span>
 
     </aside>
 
@@ -494,7 +468,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php"><a href="files/src-lib-parquet-src-flow-parquet-writer-rowgroupbuilder.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php">RowGroupBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">202</span>
+    <span class="phpdocumentor-element-found-in__line">183</span>
 
     </aside>
 
@@ -532,7 +506,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php"><a href="files/src-lib-parquet-src-flow-parquet-writer-rowgroupbuilder.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php">RowGroupBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">207</span>
+    <span class="phpdocumentor-element-found-in__line">188</span>
 
     </aside>
 
@@ -570,7 +544,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php"><a href="files/src-lib-parquet-src-flow-parquet-writer-rowgroupbuilder.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php">RowGroupBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">217</span>
+    <span class="phpdocumentor-element-found-in__line">222</span>
 
     </aside>
 
@@ -608,7 +582,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php"><a href="files/src-lib-parquet-src-flow-parquet-writer-rowgroupbuilder.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php">RowGroupBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">212</span>
+    <span class="phpdocumentor-element-found-in__line">217</span>
 
     </aside>
 
@@ -622,6 +596,54 @@
     
     
     
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">int</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_rowsToAdd">
+        rowsToAdd()
+        <a href="classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_rowsToAdd" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php"><a href="files/src-lib-parquet-src-flow-parquet-writer-rowgroupbuilder.html"><abbr title="src/lib/parquet/src/Flow/Parquet/Writer/RowGroupBuilder.php">RowGroupBuilder.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">193</span>
+
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">rowsToAdd</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$candidate</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$candidate</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
     
 
         
@@ -656,13 +678,13 @@
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/Flow-Parquet-Writer-RowGroupBuilder.html#method___construct">__construct()</a></li>
                                             <li class=""><a href="classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_addColumns">addColumns()</a></li>
-                                            <li class=""><a href="classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_addRow">addRow()</a></li>
                                             <li class=""><a href="classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_addRows">addRows()</a></li>
                                             <li class=""><a href="classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_flush">flush()</a></li>
                                             <li class=""><a href="classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_isEmpty">isEmpty()</a></li>
                                             <li class=""><a href="classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_isFull">isFull()</a></li>
                                             <li class=""><a href="classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_rowsCount">rowsCount()</a></li>
                                             <li class=""><a href="classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_rowsLeft">rowsLeft()</a></li>
+                                            <li class=""><a href="classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_rowsToAdd">rowsToAdd()</a></li>
                                     </ul>
             </li>
                     </ul>

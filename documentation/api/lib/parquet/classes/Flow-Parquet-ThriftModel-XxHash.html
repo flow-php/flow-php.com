@@ -79,6 +79,24 @@
             </li>
             </ul>
 
+                                            <h4 class="phpdocumentor-sidebar__root-namespace">
+    <a href="namespaces/thrift.html" class="">Thrift</a>
+</h4>
+    <ul class="phpdocumentor-list">
+                    <li>
+                <a href="namespaces/thrift-exception.html" class="">Exception</a>
+                
+            </li>
+                    <li>
+                <a href="namespaces/thrift-protocol.html" class="">Protocol</a>
+                
+            </li>
+                    <li>
+                <a href="namespaces/thrift-type.html" class="">Type</a>
+                
+            </li>
+            </ul>
+
                                 </section>
                                     
     <section class="phpdocumentor-sidebar__category -reports">
@@ -119,7 +137,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/XxHash.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-xxhash.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/XxHash.php">XxHash.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">24</span>
+    <span class="phpdocumentor-element-found-in__line">29</span>
 
     </aside>
 
@@ -147,15 +165,15 @@ algorithm. It uses 64 bits version of xxHash.</p>
 </h4>
 <dl class="phpdocumentor-table-of-contents">
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
-    <a class="" href="classes/Flow-Parquet-ThriftModel-XxHash.html#property__TSPEC">$_TSPEC</a>
+    <a class="" href="classes/Flow-Parquet-ThriftModel-XxHash.html#property_isValidate">$isValidate</a>
     <span>
-                        &nbsp;: mixed            </span>
+                        &nbsp;: bool            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
-    <a class="" href="classes/Flow-Parquet-ThriftModel-XxHash.html#property_isValidate">$isValidate</a>
+    <a class="" href="classes/Flow-Parquet-ThriftModel-XxHash.html#property_tspec">$tspec</a>
     <span>
-                        &nbsp;: mixed            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
     </dl>
@@ -175,19 +193,19 @@ algorithm. It uses 64 bits version of xxHash.</p>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-XxHash.html#method_getName">getName()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: string    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-XxHash.html#method_read">read()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: int    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Flow-Parquet-ThriftModel-XxHash.html#method_write">write()</a>
     <span>
-                                &nbsp;: mixed    </span>
+                                &nbsp;: int    </span>
 </dt>
 
     </dl>
@@ -210,9 +228,9 @@ algorithm. It uses 64 bits version of xxHash.</p>
             -public
             -static                                                        "
 >
-    <h4 class="phpdocumentor-element__name" id="property__TSPEC">
-        $_TSPEC
-        <a href="classes/Flow-Parquet-ThriftModel-XxHash.html#property__TSPEC" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="property_isValidate">
+        $isValidate
+        <a href="classes/Flow-Parquet-ThriftModel-XxHash.html#property_isValidate" class="headerlink"><i class="fas fa-link"></i></a>
 
         <span class="phpdocumentor-element__modifiers">
                                             </span>
@@ -220,7 +238,7 @@ algorithm. It uses 64 bits version of xxHash.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/XxHash.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-xxhash.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/XxHash.php">XxHash.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">28</span>
+    <span class="phpdocumentor-element-found-in__line">31</span>
 
     </aside>
 
@@ -228,9 +246,9 @@ algorithm. It uses 64 bits version of xxHash.</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">mixed</span>
-    <span class="phpdocumentor-signature__name">$_TSPEC</span>
-     = <span class="phpdocumentor-signature__default-value">array()</span></code>
+        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">bool</span>
+    <span class="phpdocumentor-signature__name">$isValidate</span>
+     = <span class="phpdocumentor-signature__default-value">false</span></code>
 
     
     
@@ -247,9 +265,9 @@ algorithm. It uses 64 bits version of xxHash.</p>
             -public
             -static                                                        "
 >
-    <h4 class="phpdocumentor-element__name" id="property_isValidate">
-        $isValidate
-        <a href="classes/Flow-Parquet-ThriftModel-XxHash.html#property_isValidate" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="property_tspec">
+        $tspec
+        <a href="classes/Flow-Parquet-ThriftModel-XxHash.html#property_tspec" class="headerlink"><i class="fas fa-link"></i></a>
 
         <span class="phpdocumentor-element__modifiers">
                                             </span>
@@ -257,7 +275,7 @@ algorithm. It uses 64 bits version of xxHash.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/XxHash.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-xxhash.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/XxHash.php">XxHash.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">26</span>
+    <span class="phpdocumentor-element-found-in__line">33</span>
 
     </aside>
 
@@ -265,9 +283,9 @@ algorithm. It uses 64 bits version of xxHash.</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">mixed</span>
-    <span class="phpdocumentor-signature__name">$isValidate</span>
-     = <span class="phpdocumentor-signature__default-value">false</span></code>
+        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
+    <span class="phpdocumentor-signature__name">$tspec</span>
+     = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
     
     
@@ -299,7 +317,7 @@ algorithm. It uses 64 bits version of xxHash.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/XxHash.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-xxhash.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/XxHash.php">XxHash.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">32</span>
+    <span class="phpdocumentor-element-found-in__line">36</span>
 
     </aside>
 
@@ -333,14 +351,14 @@ algorithm. It uses 64 bits version of xxHash.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/XxHash.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-xxhash.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/XxHash.php">XxHash.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">36</span>
+    <span class="phpdocumentor-element-found-in__line">40</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">getName</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">getName</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -351,7 +369,11 @@ algorithm. It uses 64 bits version of xxHash.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+            </section>
+
 </article>
                     <article
         class="phpdocumentor-element
@@ -367,14 +389,14 @@ algorithm. It uses 64 bits version of xxHash.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/XxHash.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-xxhash.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/XxHash.php">XxHash.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">42</span>
+    <span class="phpdocumentor-element-found-in__line">45</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">read</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$input</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">read</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Thrift-Protocol-TProtocol.html"><abbr title="\Thrift\Protocol\TProtocol">TProtocol</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$input</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -384,7 +406,7 @@ algorithm. It uses 64 bits version of xxHash.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$input</span>
-                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Thrift-Protocol-TProtocol.html"><abbr title="\Thrift\Protocol\TProtocol">TProtocol</abbr></a></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -395,7 +417,11 @@ algorithm. It uses 64 bits version of xxHash.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">int</span>
+            </section>
+
 </article>
                     <article
         class="phpdocumentor-element
@@ -411,14 +437,14 @@ algorithm. It uses 64 bits version of xxHash.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/parquet/src/Flow/Parquet/ThriftModel/XxHash.php"><a href="files/src-lib-parquet-src-flow-parquet-thriftmodel-xxhash.html"><abbr title="src/lib/parquet/src/Flow/Parquet/ThriftModel/XxHash.php">XxHash.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">65</span>
+    <span class="phpdocumentor-element-found-in__line">74</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">write</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$output</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">write</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Thrift-Protocol-TProtocol.html"><abbr title="\Thrift\Protocol\TProtocol">TProtocol</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$output</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -428,7 +454,7 @@ algorithm. It uses 64 bits version of xxHash.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$output</span>
-                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Thrift-Protocol-TProtocol.html"><abbr title="\Thrift\Protocol\TProtocol">TProtocol</abbr></a></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -439,7 +465,11 @@ algorithm. It uses 64 bits version of xxHash.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">int</span>
+            </section>
+
 </article>
             </section>
 
@@ -463,8 +493,8 @@ algorithm. It uses 64 bits version of xxHash.</p>
                             <li class="phpdocumentor-on-this-page-section__title">Properties</li>
                 <li>
                     <ul class="phpdocumentor-list -clean">
-                                                    <li class=""><a href="classes/Flow-Parquet-ThriftModel-XxHash.html#property__TSPEC">$_TSPEC</a></li>
                                                     <li class=""><a href="classes/Flow-Parquet-ThriftModel-XxHash.html#property_isValidate">$isValidate</a></li>
+                                                    <li class=""><a href="classes/Flow-Parquet-ThriftModel-XxHash.html#property_tspec">$tspec</a></li>
                                             </ul>
                 </li>
             

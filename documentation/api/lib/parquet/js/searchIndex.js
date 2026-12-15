@@ -1516,15 +1516,15 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-Engine-PhpParquetFileWriter.html#method_writeColumns"
         },                {
-            "fqsen": "\\Flow\\Parquet\\Engine\\PhpParquetFileWriter\u003A\u003AwriteStoredColumns\u0028\u0029",
-            "name": "writeStoredColumns",
-            "summary": "writeColumns\u0028\u0029\u0020with\u0020every\u0020DATE,\u0020TIMESTAMP,\u0020TIME\u0020and\u0020UUID\u0020value,\u0020at\u0020any\u0020depth,\u0020as\u0020readStoredColumns\u0028\u0029\u0020reads\u0020it.",
-            "url": "classes/Flow-Parquet-Engine-PhpParquetFileWriter.html#method_writeStoredColumns"
-        },                {
             "fqsen": "\\Flow\\Parquet\\Engine\\PhpParquetFileWriter\u003A\u003AwriteRow\u0028\u0029",
             "name": "writeRow",
             "summary": "",
             "url": "classes/Flow-Parquet-Engine-PhpParquetFileWriter.html#method_writeRow"
+        },                {
+            "fqsen": "\\Flow\\Parquet\\Engine\\PhpParquetFileWriter\u003A\u003AwriteStoredColumns\u0028\u0029",
+            "name": "writeStoredColumns",
+            "summary": "writeColumns\u0028\u0029\u0020with\u0020every\u0020DATE,\u0020TIMESTAMP,\u0020TIME\u0020and\u0020UUID\u0020value,\u0020at\u0020any\u0020depth,\u0020as\u0020readStoredColumns\u0028\u0029\u0020reads\u0020it.",
+            "url": "classes/Flow-Parquet-Engine-PhpParquetFileWriter.html#method_writeStoredColumns"
         },                {
             "fqsen": "\\Flow\\Parquet\\Engine\\PhpParquetFooter",
             "name": "PhpParquetFooter",
@@ -1570,6 +1570,11 @@ Search.appendIndex(
             "name": "InvalidArgumentException",
             "summary": "",
             "url": "classes/Flow-Parquet-Exception-InvalidArgumentException.html"
+        },                {
+            "fqsen": "\\Flow\\Parquet\\Exception\\InvalidArgumentException\u003A\u003AmissingThriftField\u0028\u0029",
+            "name": "missingThriftField",
+            "summary": "",
+            "url": "classes/Flow-Parquet-Exception-InvalidArgumentException.html#method_missingThriftField"
         },                {
             "fqsen": "\\Flow\\Parquet\\Exception\\OutOfBoundsException",
             "name": "OutOfBoundsException",
@@ -2916,11 +2921,6 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-Option.html"
         },                {
-            "fqsen": "\\Flow\\Parquet\\Option\u003A\u003AARROW_WRITE_BATCH_SIZE",
-            "name": "ARROW_WRITE_BATCH_SIZE",
-            "summary": "When\u0020using\u0020the\u0020Arrow\u0020engine,\u0020controls\u0020how\u0020many\u0020rows\u0020are\u0020buffered\u0020in\u0020PHP\nbefore\u0020sending\u0020them\u0020to\u0020the\u0020extension\u0027s\u0020writeBatch\u0028\u0029\u0020in\u0020a\u0020single\u0020call.",
-            "url": "classes/Flow-Parquet-Option.html#enumcase_ARROW_WRITE_BATCH_SIZE"
-        },                {
             "fqsen": "\\Flow\\Parquet\\Option\u003A\u003ABROTLI_COMPRESSION_LEVEL",
             "name": "BROTLI_COMPRESSION_LEVEL",
             "summary": "Compression\u0020level\u0020for\u0020Brotli\u0020codec.\u0020This\u0020option\u0020is\u0020going\u0020to\u0020be\u0020passed\u0020to\u0020gzcompress\u0020function\u0020when\u0020Compression\u0020is\u0020set\u0020to\u0020Brotli.",
@@ -2948,7 +2948,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\Parquet\\Option\u003A\u003ADICTIONARY_ENABLED",
             "name": "DICTIONARY_ENABLED",
-            "summary": "Columns\u0020without\u0020a\u0020COLUMNS_ENCODINGS\u0020entry\u0020are\u0020dictionary\u002Dencoded\u0020\u0028RLE_DICTIONARY\u0029,\u0020except\u0020BOOLEAN\u0020and,\u0020under\nwriter\u0020version\u00201,\u0020FIXED_LEN_BYTE_ARRAY,\u0020as\u0020arrow\u002Drs\u0020and\u0020parquet\u002Djava\u0020write\u0020them.\u0020False\u0020writes\u0020the\u0020writer\nversion\u0027s\u0020fallback\u0020encoding\u0020instead.\u0020A\u0020COLUMNS_ENCODINGS\u0020entry\u0020always\u0020wins.",
+            "summary": "Columns\u0020without\u0020a\u0020COLUMNS_ENCODINGS\u0020entry\u0020are\u0020dictionary\u002Dencoded\u0020\u0028RLE_DICTIONARY\u0029,\u0020except\u0020BOOLEAN,\u0020as\u0020arrow\u002Drs\nwrites\u0020them.\u0020False\u0020writes\u0020the\u0020writer\u0020version\u0027s\u0020fallback\u0020encoding\u0020instead.\u0020A\u0020COLUMNS_ENCODINGS\u0020entry\u0020always\u0020wins.",
             "url": "classes/Flow-Parquet-Option.html#enumcase_DICTIONARY_ENABLED"
         },                {
             "fqsen": "\\Flow\\Parquet\\Option\u003A\u003ADICTIONARY_PAGE_SIZE",
@@ -3000,11 +3000,6 @@ Search.appendIndex(
             "name": "ROW_GROUP_SIZE_BYTES",
             "summary": "RowGroupBuilder\u0020is\u0020going\u0020to\u0020use\u0020this\u0020value\u0020to\u0020determine\u0020for\u0020how\u0020long\u0020it\u0020should\u0020keep\u0020adding\u0020rows\u0020to\u0020the\u0020buffer\nbefore\u0020flushing\u0020it\u0020on\u0020disk.",
             "url": "classes/Flow-Parquet-Option.html#enumcase_ROW_GROUP_SIZE_BYTES"
-        },                {
-            "fqsen": "\\Flow\\Parquet\\Option\u003A\u003AROW_GROUP_SIZE_CHECK_INTERVAL",
-            "name": "ROW_GROUP_SIZE_CHECK_INTERVAL",
-            "summary": "RowGroupBuilder\u0020is\u0020going\u0020to\u0020use\u0020this\u0020value\u0020to\u0020determine\u0020how\u0020often\u0020it\u0020should\u0020check\u0020if\u0020RowGroup\u0020size\u0020is\u0020not\u0020exceeded.",
-            "url": "classes/Flow-Parquet-Option.html#enumcase_ROW_GROUP_SIZE_CHECK_INTERVAL"
         },                {
             "fqsen": "\\Flow\\Parquet\\Option\u003A\u003ASTATISTICS_LEVEL",
             "name": "STATISTICS_LEVEL",
@@ -3095,6 +3090,11 @@ Search.appendIndex(
             "name": "set",
             "summary": "",
             "url": "classes/Flow-Parquet-Options.html#method_set"
+        },                {
+            "fqsen": "\\Flow\\Parquet\\Options\u003A\u003AWRITE_PASS_ROWS",
+            "name": "WRITE_PASS_ROWS",
+            "summary": "",
+            "url": "classes/Flow-Parquet-Options.html#constant_WRITE_PASS_ROWS"
         },                {
             "fqsen": "\\Flow\\Parquet\\ParquetEngine",
             "name": "ParquetEngine",
@@ -6561,6 +6561,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-Thrift-CompactProtocol.html#method___construct"
         },                {
+            "fqsen": "\\Flow\\Parquet\\Thrift\\CompactProtocol\u003A\u003AdecrementRecursionDepth\u0028\u0029",
+            "name": "decrementRecursionDepth",
+            "summary": "",
+            "url": "classes/Flow-Parquet-Thrift-CompactProtocol.html#method_decrementRecursionDepth"
+        },                {
             "fqsen": "\\Flow\\Parquet\\Thrift\\CompactProtocol\u003A\u003AfromZigZag\u0028\u0029",
             "name": "fromZigZag",
             "summary": "",
@@ -6580,6 +6585,11 @@ Search.appendIndex(
             "name": "getVarint",
             "summary": "",
             "url": "classes/Flow-Parquet-Thrift-CompactProtocol.html#method_getVarint"
+        },                {
+            "fqsen": "\\Flow\\Parquet\\Thrift\\CompactProtocol\u003A\u003AincrementRecursionDepth\u0028\u0029",
+            "name": "incrementRecursionDepth",
+            "summary": "",
+            "url": "classes/Flow-Parquet-Thrift-CompactProtocol.html#method_incrementRecursionDepth"
         },                {
             "fqsen": "\\Flow\\Parquet\\Thrift\\CompactProtocol\u003A\u003AreadBool\u0028\u0029",
             "name": "readBool",
@@ -7131,10 +7141,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-AesGcmCtrV1.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\AesGcmCtrV1\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\AesGcmCtrV1\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-AesGcmCtrV1.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-AesGcmCtrV1.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\AesGcmCtrV1\u003A\u003A\u0024aad_prefix",
             "name": "aad_prefix",
@@ -7181,10 +7191,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-AesGcmV1.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\AesGcmV1\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\AesGcmV1\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-AesGcmV1.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-AesGcmV1.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\AesGcmV1\u003A\u003A\u0024aad_prefix",
             "name": "aad_prefix",
@@ -7231,10 +7241,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-BloomFilterAlgorithm.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\BloomFilterAlgorithm\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\BloomFilterAlgorithm\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-BloomFilterAlgorithm.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-BloomFilterAlgorithm.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\BloomFilterAlgorithm\u003A\u003A\u0024BLOCK",
             "name": "BLOCK",
@@ -7271,10 +7281,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-BloomFilterCompression.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\BloomFilterCompression\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\BloomFilterCompression\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-BloomFilterCompression.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-BloomFilterCompression.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\BloomFilterCompression\u003A\u003A\u0024UNCOMPRESSED",
             "name": "UNCOMPRESSED",
@@ -7311,10 +7321,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-BloomFilterHash.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\BloomFilterHash\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\BloomFilterHash\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-BloomFilterHash.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-BloomFilterHash.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\BloomFilterHash\u003A\u003A\u0024XXHASH",
             "name": "XXHASH",
@@ -7351,10 +7361,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-BloomFilterHeader.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\BloomFilterHeader\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\BloomFilterHeader\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-BloomFilterHeader.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-BloomFilterHeader.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\BloomFilterHeader\u003A\u003A\u0024numBytes",
             "name": "numBytes",
@@ -7396,10 +7406,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-BoundaryOrder.html#constant_DESCENDING"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\BoundaryOrder\u003A\u003A\u0024__names",
-            "name": "__names",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\BoundaryOrder\u003A\u003A\u0024names",
+            "name": "names",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-BoundaryOrder.html#property___names"
+            "url": "classes/Flow-Parquet-ThriftModel-BoundaryOrder.html#property_names"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\BoundingBox",
             "name": "BoundingBox",
@@ -7431,10 +7441,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-BoundingBox.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\BoundingBox\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\BoundingBox\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-BoundingBox.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-BoundingBox.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\BoundingBox\u003A\u003A\u0024xmin",
             "name": "xmin",
@@ -7506,10 +7516,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-BsonType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\BsonType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\BsonType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-BsonType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-BsonType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\ColumnChunk",
             "name": "ColumnChunk",
@@ -7541,10 +7551,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-ColumnChunk.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\ColumnChunk\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\ColumnChunk\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-ColumnChunk.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-ColumnChunk.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\ColumnChunk\u003A\u003A\u0024file_path",
             "name": "file_path",
@@ -7621,10 +7631,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-ColumnCryptoMetaData.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\ColumnCryptoMetaData\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\ColumnCryptoMetaData\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-ColumnCryptoMetaData.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-ColumnCryptoMetaData.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\ColumnCryptoMetaData\u003A\u003A\u0024ENCRYPTION_WITH_FOOTER_KEY",
             "name": "ENCRYPTION_WITH_FOOTER_KEY",
@@ -7666,10 +7676,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-ColumnIndex.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\ColumnIndex\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\ColumnIndex\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-ColumnIndex.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-ColumnIndex.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\ColumnIndex\u003A\u003A\u0024null_pages",
             "name": "null_pages",
@@ -7741,10 +7751,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-ColumnMetaData.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\ColumnMetaData\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\ColumnMetaData\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-ColumnMetaData.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-ColumnMetaData.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\ColumnMetaData\u003A\u003A\u0024type",
             "name": "type",
@@ -7861,10 +7871,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-ColumnOrder.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\ColumnOrder\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\ColumnOrder\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-ColumnOrder.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-ColumnOrder.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\ColumnOrder\u003A\u003A\u0024TYPE_ORDER",
             "name": "TYPE_ORDER",
@@ -7926,10 +7936,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-CompressionCodec.html#constant_LZ4_RAW"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\CompressionCodec\u003A\u003A\u0024__names",
-            "name": "__names",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\CompressionCodec\u003A\u003A\u0024names",
+            "name": "names",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-CompressionCodec.html#property___names"
+            "url": "classes/Flow-Parquet-ThriftModel-CompressionCodec.html#property_names"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\ConvertedType",
             "name": "ConvertedType",
@@ -8046,10 +8056,10 @@ Search.appendIndex(
             "summary": "An\u0020interval\u0020of\u0020time",
             "url": "classes/Flow-Parquet-ThriftModel-ConvertedType.html#constant_INTERVAL"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\ConvertedType\u003A\u003A\u0024__names",
-            "name": "__names",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\ConvertedType\u003A\u003A\u0024names",
+            "name": "names",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-ConvertedType.html#property___names"
+            "url": "classes/Flow-Parquet-ThriftModel-ConvertedType.html#property_names"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\DataPageHeader",
             "name": "DataPageHeader",
@@ -8081,10 +8091,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-DataPageHeader.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\DataPageHeader\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\DataPageHeader\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-DataPageHeader.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-DataPageHeader.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\DataPageHeader\u003A\u003A\u0024num_values",
             "name": "num_values",
@@ -8141,10 +8151,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-DataPageHeaderV2.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\DataPageHeaderV2\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\DataPageHeaderV2\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-DataPageHeaderV2.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-DataPageHeaderV2.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\DataPageHeaderV2\u003A\u003A\u0024num_values",
             "name": "num_values",
@@ -8216,10 +8226,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-DateType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\DateType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\DateType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-DateType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-DateType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\DecimalType",
             "name": "DecimalType",
@@ -8251,10 +8261,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-DecimalType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\DecimalType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\DecimalType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-DecimalType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-DecimalType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\DecimalType\u003A\u003A\u0024scale",
             "name": "scale",
@@ -8296,10 +8306,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-DictionaryPageHeader.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\DictionaryPageHeader\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\DictionaryPageHeader\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-DictionaryPageHeader.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-DictionaryPageHeader.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\DictionaryPageHeader\u003A\u003A\u0024num_values",
             "name": "num_values",
@@ -8346,10 +8356,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-EdgeInterpolationAlgorithm.html#constant_KARNEY"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\EdgeInterpolationAlgorithm\u003A\u003A\u0024__names",
-            "name": "__names",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\EdgeInterpolationAlgorithm\u003A\u003A\u0024names",
+            "name": "names",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-EdgeInterpolationAlgorithm.html#property___names"
+            "url": "classes/Flow-Parquet-ThriftModel-EdgeInterpolationAlgorithm.html#property_names"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\Encoding",
             "name": "Encoding",
@@ -8406,10 +8416,10 @@ Search.appendIndex(
             "summary": "Adaptive\u0020Lossless\u0020floating\u002DPoint\u0020\u0028ALP\u0029\u0020encoding\u0020for\u0020FLOAT\u0020and\u0020DOUBLE.",
             "url": "classes/Flow-Parquet-ThriftModel-Encoding.html#constant_ALP"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\Encoding\u003A\u003A\u0024__names",
-            "name": "__names",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\Encoding\u003A\u003A\u0024names",
+            "name": "names",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-Encoding.html#property___names"
+            "url": "classes/Flow-Parquet-ThriftModel-Encoding.html#property_names"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\EncryptionAlgorithm",
             "name": "EncryptionAlgorithm",
@@ -8441,10 +8451,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-EncryptionAlgorithm.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\EncryptionAlgorithm\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\EncryptionAlgorithm\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-EncryptionAlgorithm.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-EncryptionAlgorithm.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\EncryptionAlgorithm\u003A\u003A\u0024AES_GCM_V1",
             "name": "AES_GCM_V1",
@@ -8486,10 +8496,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-EncryptionWithColumnKey.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\EncryptionWithColumnKey\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\EncryptionWithColumnKey\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-EncryptionWithColumnKey.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-EncryptionWithColumnKey.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\EncryptionWithColumnKey\u003A\u003A\u0024path_in_schema",
             "name": "path_in_schema",
@@ -8531,10 +8541,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-EncryptionWithFooterKey.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\EncryptionWithFooterKey\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\EncryptionWithFooterKey\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-EncryptionWithFooterKey.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-EncryptionWithFooterKey.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\EnumType",
             "name": "EnumType",
@@ -8566,10 +8576,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-EnumType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\EnumType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\EnumType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-EnumType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-EnumType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\FieldRepetitionType",
             "name": "FieldRepetitionType",
@@ -8591,10 +8601,10 @@ Search.appendIndex(
             "summary": "The\u0020field\u0020is\u0020repeated\u0020and\u0020can\u0020contain\u00200\u0020or\u0020more\u0020values",
             "url": "classes/Flow-Parquet-ThriftModel-FieldRepetitionType.html#constant_REPEATED"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\FieldRepetitionType\u003A\u003A\u0024__names",
-            "name": "__names",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\FieldRepetitionType\u003A\u003A\u0024names",
+            "name": "names",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-FieldRepetitionType.html#property___names"
+            "url": "classes/Flow-Parquet-ThriftModel-FieldRepetitionType.html#property_names"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\FileCryptoMetaData",
             "name": "FileCryptoMetaData",
@@ -8626,10 +8636,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-FileCryptoMetaData.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\FileCryptoMetaData\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\FileCryptoMetaData\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-FileCryptoMetaData.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-FileCryptoMetaData.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\FileCryptoMetaData\u003A\u003A\u0024encryption_algorithm",
             "name": "encryption_algorithm",
@@ -8671,10 +8681,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-FileMetaData.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\FileMetaData\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\FileMetaData\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-FileMetaData.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-FileMetaData.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\FileMetaData\u003A\u003A\u0024version",
             "name": "version",
@@ -8751,10 +8761,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-FileType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\FileType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\FileType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-FileType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-FileType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\Float16Type",
             "name": "Float16Type",
@@ -8786,10 +8796,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-Float16Type.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\Float16Type\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\Float16Type\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-Float16Type.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-Float16Type.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\GeographyType",
             "name": "GeographyType",
@@ -8821,10 +8831,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-GeographyType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\GeographyType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\GeographyType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-GeographyType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-GeographyType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\GeographyType\u003A\u003A\u0024crs",
             "name": "crs",
@@ -8866,10 +8876,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-GeometryType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\GeometryType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\GeometryType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-GeometryType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-GeometryType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\GeometryType\u003A\u003A\u0024crs",
             "name": "crs",
@@ -8906,10 +8916,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-GeospatialStatistics.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\GeospatialStatistics\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\GeospatialStatistics\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-GeospatialStatistics.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-GeospatialStatistics.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\GeospatialStatistics\u003A\u003A\u0024bbox",
             "name": "bbox",
@@ -8951,10 +8961,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-IEEE754TotalOrder.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\IEEE754TotalOrder\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\IEEE754TotalOrder\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-IEEE754TotalOrder.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-IEEE754TotalOrder.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\IndexPageHeader",
             "name": "IndexPageHeader",
@@ -8986,10 +8996,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-IndexPageHeader.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\IndexPageHeader\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\IndexPageHeader\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-IndexPageHeader.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-IndexPageHeader.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\Int96TimestampOrder",
             "name": "Int96TimestampOrder",
@@ -9021,10 +9031,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-Int96TimestampOrder.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\Int96TimestampOrder\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\Int96TimestampOrder\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-Int96TimestampOrder.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-Int96TimestampOrder.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\IntType",
             "name": "IntType",
@@ -9056,10 +9066,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-IntType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\IntType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\IntType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-IntType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-IntType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\IntType\u003A\u003A\u0024bitWidth",
             "name": "bitWidth",
@@ -9101,10 +9111,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-JsonType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\JsonType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\JsonType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-JsonType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-JsonType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\KeyValue",
             "name": "KeyValue",
@@ -9136,10 +9146,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-KeyValue.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\KeyValue\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\KeyValue\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-KeyValue.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-KeyValue.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\KeyValue\u003A\u003A\u0024key",
             "name": "key",
@@ -9181,10 +9191,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-ListType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\ListType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\ListType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-ListType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-ListType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\LogicalType",
             "name": "LogicalType",
@@ -9216,10 +9226,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-LogicalType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\LogicalType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\LogicalType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-LogicalType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-LogicalType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\LogicalType\u003A\u003A\u0024STRING",
             "name": "STRING",
@@ -9341,10 +9351,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-MapType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\MapType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\MapType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-MapType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-MapType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\MicroSeconds",
             "name": "MicroSeconds",
@@ -9376,10 +9386,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-MicroSeconds.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\MicroSeconds\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\MicroSeconds\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-MicroSeconds.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-MicroSeconds.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\MilliSeconds",
             "name": "MilliSeconds",
@@ -9411,10 +9421,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-MilliSeconds.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\MilliSeconds\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\MilliSeconds\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-MilliSeconds.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-MilliSeconds.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\NanoSeconds",
             "name": "NanoSeconds",
@@ -9446,10 +9456,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-NanoSeconds.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\NanoSeconds\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\NanoSeconds\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-NanoSeconds.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-NanoSeconds.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\NullType",
             "name": "NullType",
@@ -9481,10 +9491,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-NullType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\NullType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\NullType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-NullType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-NullType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\OffsetIndex",
             "name": "OffsetIndex",
@@ -9516,10 +9526,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-OffsetIndex.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\OffsetIndex\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\OffsetIndex\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-OffsetIndex.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-OffsetIndex.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\OffsetIndex\u003A\u003A\u0024page_locations",
             "name": "page_locations",
@@ -9561,10 +9571,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-PageEncodingStats.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\PageEncodingStats\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\PageEncodingStats\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-PageEncodingStats.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-PageEncodingStats.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\PageEncodingStats\u003A\u003A\u0024page_type",
             "name": "page_type",
@@ -9611,10 +9621,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-PageHeader.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\PageHeader\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\PageHeader\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-PageHeader.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-PageHeader.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\PageHeader\u003A\u003A\u0024type",
             "name": "type",
@@ -9686,10 +9696,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-PageLocation.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\PageLocation\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\PageLocation\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-PageLocation.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-PageLocation.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\PageLocation\u003A\u003A\u0024offset",
             "name": "offset",
@@ -9731,10 +9741,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-PageType.html#constant_DATA_PAGE_V2"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\PageType\u003A\u003A\u0024__names",
-            "name": "__names",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\PageType\u003A\u003A\u0024names",
+            "name": "names",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-PageType.html#property___names"
+            "url": "classes/Flow-Parquet-ThriftModel-PageType.html#property_names"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\RowGroup",
             "name": "RowGroup",
@@ -9766,10 +9776,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-RowGroup.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\RowGroup\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\RowGroup\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-RowGroup.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-RowGroup.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\RowGroup\u003A\u003A\u0024columns",
             "name": "columns",
@@ -9836,10 +9846,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\SchemaElement\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\SchemaElement\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-SchemaElement.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-SchemaElement.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\SchemaElement\u003A\u003A\u0024type",
             "name": "type",
@@ -9921,10 +9931,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-SizeStatistics.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\SizeStatistics\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\SizeStatistics\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-SizeStatistics.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-SizeStatistics.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\SizeStatistics\u003A\u003A\u0024unencoded_byte_array_data_bytes",
             "name": "unencoded_byte_array_data_bytes",
@@ -9971,10 +9981,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-SortingColumn.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\SortingColumn\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\SortingColumn\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-SortingColumn.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-SortingColumn.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\SortingColumn\u003A\u003A\u0024column_idx",
             "name": "column_idx",
@@ -10021,10 +10031,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-SplitBlockAlgorithm.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\SplitBlockAlgorithm\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\SplitBlockAlgorithm\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-SplitBlockAlgorithm.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-SplitBlockAlgorithm.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\Statistics",
             "name": "Statistics",
@@ -10056,10 +10066,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-Statistics.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\Statistics\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\Statistics\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-Statistics.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-Statistics.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\Statistics\u003A\u003A\u0024max",
             "name": "max",
@@ -10136,10 +10146,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-StringType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\StringType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\StringType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-StringType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-StringType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\TimestampType",
             "name": "TimestampType",
@@ -10171,10 +10181,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-TimestampType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\TimestampType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\TimestampType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-TimestampType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-TimestampType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\TimestampType\u003A\u003A\u0024isAdjustedToUTC",
             "name": "isAdjustedToUTC",
@@ -10216,10 +10226,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-TimeType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\TimeType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\TimeType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-TimeType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-TimeType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\TimeType\u003A\u003A\u0024isAdjustedToUTC",
             "name": "isAdjustedToUTC",
@@ -10261,10 +10271,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-TimeUnit.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\TimeUnit\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\TimeUnit\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-TimeUnit.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-TimeUnit.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\TimeUnit\u003A\u003A\u0024MILLIS",
             "name": "MILLIS",
@@ -10326,10 +10336,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-Type.html#constant_FIXED_LEN_BYTE_ARRAY"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\Type\u003A\u003A\u0024__names",
-            "name": "__names",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\Type\u003A\u003A\u0024names",
+            "name": "names",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-Type.html#property___names"
+            "url": "classes/Flow-Parquet-ThriftModel-Type.html#property_names"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\TypeDefinedOrder",
             "name": "TypeDefinedOrder",
@@ -10361,10 +10371,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-TypeDefinedOrder.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\TypeDefinedOrder\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\TypeDefinedOrder\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-TypeDefinedOrder.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-TypeDefinedOrder.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\Uncompressed",
             "name": "Uncompressed",
@@ -10396,10 +10406,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-Uncompressed.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\Uncompressed\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\Uncompressed\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-Uncompressed.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-Uncompressed.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\UUIDType",
             "name": "UUIDType",
@@ -10431,10 +10441,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-UUIDType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\UUIDType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\UUIDType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-UUIDType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-UUIDType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\VariantType",
             "name": "VariantType",
@@ -10466,10 +10476,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-VariantType.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\VariantType\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\VariantType\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-VariantType.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-VariantType.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\ThriftModel\\VariantType\u003A\u003A\u0024specification_version",
             "name": "specification_version",
@@ -10506,10 +10516,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ThriftModel-XxHash.html#property_isValidate"
         },                {
-            "fqsen": "\\Flow\\Parquet\\ThriftModel\\XxHash\u003A\u003A\u0024_TSPEC",
-            "name": "_TSPEC",
+            "fqsen": "\\Flow\\Parquet\\ThriftModel\\XxHash\u003A\u003A\u0024tspec",
+            "name": "tspec",
             "summary": "",
-            "url": "classes/Flow-Parquet-ThriftModel-XxHash.html#property__TSPEC"
+            "url": "classes/Flow-Parquet-ThriftModel-XxHash.html#property_tspec"
         },                {
             "fqsen": "\\Flow\\Parquet\\Writer\\ColumnChunkBuilder\\FlatColumnChunkBuilder",
             "name": "FlatColumnChunkBuilder",
@@ -10806,60 +10816,20 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-Writer-PageBuilder-Dictionary.html#method___construct"
         },                {
-            "fqsen": "\\Flow\\Parquet\\Writer\\PageBuilder\\Dictionary\u003A\u003A\u0024dictionary",
-            "name": "dictionary",
+            "fqsen": "\\Flow\\Parquet\\Writer\\PageBuilder\\Dictionary\u003A\u003Acount\u0028\u0029",
+            "name": "count",
             "summary": "",
-            "url": "classes/Flow-Parquet-Writer-PageBuilder-Dictionary.html#property_dictionary"
+            "url": "classes/Flow-Parquet-Writer-PageBuilder-Dictionary.html#method_count"
         },                {
-            "fqsen": "\\Flow\\Parquet\\Writer\\PageBuilder\\Dictionary\u003A\u003A\u0024indices",
-            "name": "indices",
+            "fqsen": "\\Flow\\Parquet\\Writer\\PageBuilder\\Dictionary\u003A\u003Aintern\u0028\u0029",
+            "name": "intern",
             "summary": "",
-            "url": "classes/Flow-Parquet-Writer-PageBuilder-Dictionary.html#property_indices"
+            "url": "classes/Flow-Parquet-Writer-PageBuilder-Dictionary.html#method_intern"
         },                {
-            "fqsen": "\\Flow\\Parquet\\Writer\\PageBuilder\\Dictionary\u003A\u003A\u0024keys",
-            "name": "keys",
+            "fqsen": "\\Flow\\Parquet\\Writer\\PageBuilder\\Dictionary\u003A\u003Avalues\u0028\u0029",
+            "name": "values",
             "summary": "",
-            "url": "classes/Flow-Parquet-Writer-PageBuilder-Dictionary.html#property_keys"
-        },                {
-            "fqsen": "\\Flow\\Parquet\\Writer\\PageBuilder\\DictionaryBuilder\\FloatDictionaryBuilder",
-            "name": "FloatDictionaryBuilder",
-            "summary": "",
-            "url": "classes/Flow-Parquet-Writer-PageBuilder-DictionaryBuilder-FloatDictionaryBuilder.html"
-        },                {
-            "fqsen": "\\Flow\\Parquet\\Writer\\PageBuilder\\DictionaryBuilder\\FloatDictionaryBuilder\u003A\u003Abuild\u0028\u0029",
-            "name": "build",
-            "summary": "",
-            "url": "classes/Flow-Parquet-Writer-PageBuilder-DictionaryBuilder-FloatDictionaryBuilder.html#method_build"
-        },                {
-            "fqsen": "\\Flow\\Parquet\\Writer\\PageBuilder\\DictionaryBuilder\\ObjectDictionaryBuilder",
-            "name": "ObjectDictionaryBuilder",
-            "summary": "",
-            "url": "classes/Flow-Parquet-Writer-PageBuilder-DictionaryBuilder-ObjectDictionaryBuilder.html"
-        },                {
-            "fqsen": "\\Flow\\Parquet\\Writer\\PageBuilder\\DictionaryBuilder\\ObjectDictionaryBuilder\u003A\u003Abuild\u0028\u0029",
-            "name": "build",
-            "summary": "",
-            "url": "classes/Flow-Parquet-Writer-PageBuilder-DictionaryBuilder-ObjectDictionaryBuilder.html#method_build"
-        },                {
-            "fqsen": "\\Flow\\Parquet\\Writer\\PageBuilder\\DictionaryBuilder\\ScalarDictionaryBuilder",
-            "name": "ScalarDictionaryBuilder",
-            "summary": "",
-            "url": "classes/Flow-Parquet-Writer-PageBuilder-DictionaryBuilder-ScalarDictionaryBuilder.html"
-        },                {
-            "fqsen": "\\Flow\\Parquet\\Writer\\PageBuilder\\DictionaryBuilder\\ScalarDictionaryBuilder\u003A\u003Abuild\u0028\u0029",
-            "name": "build",
-            "summary": "",
-            "url": "classes/Flow-Parquet-Writer-PageBuilder-DictionaryBuilder-ScalarDictionaryBuilder.html#method_build"
-        },                {
-            "fqsen": "\\Flow\\Parquet\\Writer\\PageBuilder\\DictionaryBuilder",
-            "name": "DictionaryBuilder",
-            "summary": "",
-            "url": "classes/Flow-Parquet-Writer-PageBuilder-DictionaryBuilder.html"
-        },                {
-            "fqsen": "\\Flow\\Parquet\\Writer\\PageBuilder\\DictionaryBuilder\u003A\u003Abuild\u0028\u0029",
-            "name": "build",
-            "summary": "\u0024dictionary\u0020extended\u0020with\u0020the\u0020values\u0020of\u0020\u0024data,\u0020its\u0020indices\u0020those\u0020of\u0020\u0024data\u0027s\u0020values.",
-            "url": "classes/Flow-Parquet-Writer-PageBuilder-DictionaryBuilder.html#method_build"
+            "url": "classes/Flow-Parquet-Writer-PageBuilder-Dictionary.html#method_values"
         },                {
             "fqsen": "\\Flow\\Parquet\\Writer\\PageBuilder\\RLEBitPackedPacker",
             "name": "RLEBitPackedPacker",
@@ -11011,11 +10981,6 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-Writer-RowGroupBuilder.html#method___construct"
         },                {
-            "fqsen": "\\Flow\\Parquet\\Writer\\RowGroupBuilder\u003A\u003AaddRow\u0028\u0029",
-            "name": "addRow",
-            "summary": "",
-            "url": "classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_addRow"
-        },                {
             "fqsen": "\\Flow\\Parquet\\Writer\\RowGroupBuilder\u003A\u003AaddRows\u0028\u0029",
             "name": "addRows",
             "summary": "",
@@ -11040,6 +11005,11 @@ Search.appendIndex(
             "name": "isFull",
             "summary": "",
             "url": "classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_isFull"
+        },                {
+            "fqsen": "\\Flow\\Parquet\\Writer\\RowGroupBuilder\u003A\u003ArowsToAdd\u0028\u0029",
+            "name": "rowsToAdd",
+            "summary": "",
+            "url": "classes/Flow-Parquet-Writer-RowGroupBuilder.html#method_rowsToAdd"
         },                {
             "fqsen": "\\Flow\\Parquet\\Writer\\RowGroupBuilder\u003A\u003ArowsLeft\u0028\u0029",
             "name": "rowsLeft",
@@ -11561,6 +11531,241 @@ Search.appendIndex(
             "summary": "",
             "url": "namespaces/default.html#function_zstd_uncompress"
         },                {
+            "fqsen": "\\Thrift\\Exception\\TProtocolException",
+            "name": "TProtocolException",
+            "summary": "",
+            "url": "classes/Thrift-Exception-TProtocolException.html"
+        },                {
+            "fqsen": "\\Thrift\\Exception\\TProtocolException\u003A\u003AINVALID_DATA",
+            "name": "INVALID_DATA",
+            "summary": "",
+            "url": "classes/Thrift-Exception-TProtocolException.html#constant_INVALID_DATA"
+        },                {
+            "fqsen": "\\Thrift\\Exception\\TProtocolException\u003A\u003ADEPTH_LIMIT",
+            "name": "DEPTH_LIMIT",
+            "summary": "",
+            "url": "classes/Thrift-Exception-TProtocolException.html#constant_DEPTH_LIMIT"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol",
+            "name": "TProtocol",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AincrementRecursionDepth\u0028\u0029",
+            "name": "incrementRecursionDepth",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_incrementRecursionDepth"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AdecrementRecursionDepth\u0028\u0029",
+            "name": "decrementRecursionDepth",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_decrementRecursionDepth"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AreadStructBegin\u0028\u0029",
+            "name": "readStructBegin",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_readStructBegin"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AreadStructEnd\u0028\u0029",
+            "name": "readStructEnd",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_readStructEnd"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AreadFieldBegin\u0028\u0029",
+            "name": "readFieldBegin",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_readFieldBegin"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AreadFieldEnd\u0028\u0029",
+            "name": "readFieldEnd",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_readFieldEnd"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AreadListBegin\u0028\u0029",
+            "name": "readListBegin",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_readListBegin"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AreadListEnd\u0028\u0029",
+            "name": "readListEnd",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_readListEnd"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AreadBool\u0028\u0029",
+            "name": "readBool",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_readBool"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AreadByte\u0028\u0029",
+            "name": "readByte",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_readByte"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AreadI16\u0028\u0029",
+            "name": "readI16",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_readI16"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AreadI32\u0028\u0029",
+            "name": "readI32",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_readI32"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AreadI64\u0028\u0029",
+            "name": "readI64",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_readI64"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AreadDouble\u0028\u0029",
+            "name": "readDouble",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_readDouble"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AreadString\u0028\u0029",
+            "name": "readString",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_readString"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003Askip\u0028\u0029",
+            "name": "skip",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_skip"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AwriteStructBegin\u0028\u0029",
+            "name": "writeStructBegin",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_writeStructBegin"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AwriteStructEnd\u0028\u0029",
+            "name": "writeStructEnd",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_writeStructEnd"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AwriteFieldBegin\u0028\u0029",
+            "name": "writeFieldBegin",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_writeFieldBegin"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AwriteFieldEnd\u0028\u0029",
+            "name": "writeFieldEnd",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_writeFieldEnd"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AwriteFieldStop\u0028\u0029",
+            "name": "writeFieldStop",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_writeFieldStop"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AwriteListBegin\u0028\u0029",
+            "name": "writeListBegin",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_writeListBegin"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AwriteListEnd\u0028\u0029",
+            "name": "writeListEnd",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_writeListEnd"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AwriteBool\u0028\u0029",
+            "name": "writeBool",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_writeBool"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AwriteByte\u0028\u0029",
+            "name": "writeByte",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_writeByte"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AwriteI16\u0028\u0029",
+            "name": "writeI16",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_writeI16"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AwriteI32\u0028\u0029",
+            "name": "writeI32",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_writeI32"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AwriteI64\u0028\u0029",
+            "name": "writeI64",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_writeI64"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AwriteDouble\u0028\u0029",
+            "name": "writeDouble",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_writeDouble"
+        },                {
+            "fqsen": "\\Thrift\\Protocol\\TProtocol\u003A\u003AwriteString\u0028\u0029",
+            "name": "writeString",
+            "summary": "",
+            "url": "classes/Thrift-Protocol-TProtocol.html#method_writeString"
+        },                {
+            "fqsen": "\\Thrift\\Type\\TType",
+            "name": "TType",
+            "summary": "",
+            "url": "classes/Thrift-Type-TType.html"
+        },                {
+            "fqsen": "\\Thrift\\Type\\TType\u003A\u003ASTOP",
+            "name": "STOP",
+            "summary": "",
+            "url": "classes/Thrift-Type-TType.html#constant_STOP"
+        },                {
+            "fqsen": "\\Thrift\\Type\\TType\u003A\u003ABOOL",
+            "name": "BOOL",
+            "summary": "",
+            "url": "classes/Thrift-Type-TType.html#constant_BOOL"
+        },                {
+            "fqsen": "\\Thrift\\Type\\TType\u003A\u003ABYTE",
+            "name": "BYTE",
+            "summary": "",
+            "url": "classes/Thrift-Type-TType.html#constant_BYTE"
+        },                {
+            "fqsen": "\\Thrift\\Type\\TType\u003A\u003ADOUBLE",
+            "name": "DOUBLE",
+            "summary": "",
+            "url": "classes/Thrift-Type-TType.html#constant_DOUBLE"
+        },                {
+            "fqsen": "\\Thrift\\Type\\TType\u003A\u003AI16",
+            "name": "I16",
+            "summary": "",
+            "url": "classes/Thrift-Type-TType.html#constant_I16"
+        },                {
+            "fqsen": "\\Thrift\\Type\\TType\u003A\u003AI32",
+            "name": "I32",
+            "summary": "",
+            "url": "classes/Thrift-Type-TType.html#constant_I32"
+        },                {
+            "fqsen": "\\Thrift\\Type\\TType\u003A\u003AI64",
+            "name": "I64",
+            "summary": "",
+            "url": "classes/Thrift-Type-TType.html#constant_I64"
+        },                {
+            "fqsen": "\\Thrift\\Type\\TType\u003A\u003ASTRING",
+            "name": "STRING",
+            "summary": "",
+            "url": "classes/Thrift-Type-TType.html#constant_STRING"
+        },                {
+            "fqsen": "\\Thrift\\Type\\TType\u003A\u003ASTRUCT",
+            "name": "STRUCT",
+            "summary": "",
+            "url": "classes/Thrift-Type-TType.html#constant_STRUCT"
+        },                {
+            "fqsen": "\\Thrift\\Type\\TType\u003A\u003AMAP",
+            "name": "MAP",
+            "summary": "",
+            "url": "classes/Thrift-Type-TType.html#constant_MAP"
+        },                {
+            "fqsen": "\\Thrift\\Type\\TType\u003A\u003ASET",
+            "name": "SET",
+            "summary": "",
+            "url": "classes/Thrift-Type-TType.html#constant_SET"
+        },                {
+            "fqsen": "\\Thrift\\Type\\TType\u003A\u003ALST",
+            "name": "LST",
+            "summary": "",
+            "url": "classes/Thrift-Type-TType.html#constant_LST"
+        },                {
             "fqsen": "\\",
             "name": "\\",
             "summary": "",
@@ -11741,14 +11946,29 @@ Search.appendIndex(
             "summary": "",
             "url": "namespaces/flow-parquet-writer-pagebuilder.html"
         },                {
-            "fqsen": "\\Flow\\Parquet\\Writer\\PageBuilder\\DictionaryBuilder",
-            "name": "DictionaryBuilder",
-            "summary": "",
-            "url": "namespaces/flow-parquet-writer-pagebuilder-dictionarybuilder.html"
-        },                {
             "fqsen": "\\Flow\\Parquet\\Writer\\ValueStorage",
             "name": "ValueStorage",
             "summary": "",
             "url": "namespaces/flow-parquet-writer-valuestorage.html"
+        },                {
+            "fqsen": "\\Thrift\\Exception",
+            "name": "Exception",
+            "summary": "",
+            "url": "namespaces/thrift-exception.html"
+        },                {
+            "fqsen": "\\Thrift",
+            "name": "Thrift",
+            "summary": "",
+            "url": "namespaces/thrift.html"
+        },                {
+            "fqsen": "\\Thrift\\Protocol",
+            "name": "Protocol",
+            "summary": "",
+            "url": "namespaces/thrift-protocol.html"
+        },                {
+            "fqsen": "\\Thrift\\Type",
+            "name": "Type",
+            "summary": "",
+            "url": "namespaces/thrift-type.html"
         }            ]
 );
