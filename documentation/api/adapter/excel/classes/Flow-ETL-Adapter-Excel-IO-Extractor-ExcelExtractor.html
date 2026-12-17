@@ -127,7 +127,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">51</span>
+    <span class="phpdocumentor-element-found-in__line">50</span>
 
     </aside>
 
@@ -247,9 +247,9 @@ shared-strings cache leaves its temp folder behind until a reader closes.</dd>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/Flow-ETL-Adapter-Excel-IO-Extractor-ExcelExtractor.html#method_source">source()</a>
+    <a class="" href="classes/Flow-ETL-Adapter-Excel-IO-Extractor-ExcelExtractor.html#method_sources">sources()</a>
     <span>
-                                &nbsp;: <abbr title="\Flow\Filesystem\Path">Path</abbr>    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
@@ -349,14 +349,14 @@ read every row of every file: OpenSpout discards the row bound of a sheet&#039;s
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">92</span>
+    <span class="phpdocumentor-element-found-in__line">96</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\Flow\Filesystem\Path">Path</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$path</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Flow\Filesystem\Filesystem">Filesystem</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$filesystem</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">new <abbr title="\Flow\Filesystem\Local\NativeLocalFilesystem">NativeLocalFilesystem</abbr>()</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;int, <abbr title="\Flow\Filesystem\Path">Path</abbr>&gt;|<abbr title="\Flow\Filesystem\Path">Path</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$path</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Flow\Filesystem\Filesystem">Filesystem</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$filesystem</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">new <abbr title="\Flow\Filesystem\Local\NativeLocalFilesystem">NativeLocalFilesystem</abbr>()</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -366,7 +366,7 @@ read every row of every file: OpenSpout discards the row bound of a sheet&#039;s
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$path</span>
-                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Flow\Filesystem\Path">Path</abbr></span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;int, <abbr title="\Flow\Filesystem\Path">Path</abbr>&gt;|<abbr title="\Flow\Filesystem\Path">Path</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -381,6 +381,22 @@ read every row of every file: OpenSpout discards the row bound of a sheet&#039;s
             </dl>
 
     
+    <h5 class="phpdocumentor-tag-list__heading" id="method___construct_tags">
+        Tags
+        <a href="classes/Flow-ETL-Adapter-Excel-IO-Extractor-ExcelExtractor.html#method___construct_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><abbr title="\Flow\ETL\Foundation\Exception\InvalidArgumentException">InvalidArgumentException</abbr></span>
+                                                                                        <section class="phpdocumentor-description"><p>when the list is empty, mixes protocols, or $filesystem does not serve it, or the paths are not local</p>
+</section>
+
+                                    </dd>
+                        </dl>
 
         
     
@@ -400,7 +416,7 @@ read every row of every file: OpenSpout discards the row bound of a sheet&#039;s
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">129</span>
+    <span class="phpdocumentor-element-found-in__line">128</span>
 
     </aside>
 
@@ -436,7 +452,7 @@ shared-strings cache leaves its temp folder behind until a reader closes.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">120</span>
+    <span class="phpdocumentor-element-found-in__line">119</span>
 
     </aside>
 
@@ -474,7 +490,7 @@ shared-strings cache leaves its temp folder behind until a reader closes.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">139</span>
+    <span class="phpdocumentor-element-found-in__line">138</span>
 
     </aside>
 
@@ -512,7 +528,7 @@ shared-strings cache leaves its temp folder behind until a reader closes.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">147</span>
+    <span class="phpdocumentor-element-found-in__line">146</span>
 
     </aside>
 
@@ -567,7 +583,7 @@ shared-strings cache leaves its temp folder behind until a reader closes.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">199</span>
+    <span class="phpdocumentor-element-found-in__line">198</span>
 
     </aside>
 
@@ -615,7 +631,7 @@ shared-strings cache leaves its temp folder behind until a reader closes.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">134</span>
+    <span class="phpdocumentor-element-found-in__line">133</span>
 
     </aside>
 
@@ -653,7 +669,7 @@ shared-strings cache leaves its temp folder behind until a reader closes.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">263</span>
+    <span class="phpdocumentor-element-found-in__line">259</span>
 
     </aside>
 
@@ -691,7 +707,7 @@ shared-strings cache leaves its temp folder behind until a reader closes.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">268</span>
+    <span class="phpdocumentor-element-found-in__line">264</span>
 
     </aside>
 
@@ -739,7 +755,7 @@ shared-strings cache leaves its temp folder behind until a reader closes.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">275</span>
+    <span class="phpdocumentor-element-found-in__line">271</span>
 
     </aside>
 
@@ -787,7 +803,7 @@ shared-strings cache leaves its temp folder behind until a reader closes.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">175</span>
+    <span class="phpdocumentor-element-found-in__line">174</span>
 
     </aside>
 
@@ -825,7 +841,7 @@ shared-strings cache leaves its temp folder behind until a reader closes.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">290</span>
+    <span class="phpdocumentor-element-found-in__line">286</span>
 
     </aside>
 
@@ -859,7 +875,7 @@ shared-strings cache leaves its temp folder behind until a reader closes.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">207</span>
+    <span class="phpdocumentor-element-found-in__line">206</span>
 
     </aside>
 
@@ -903,7 +919,7 @@ shared-strings cache leaves its temp folder behind until a reader closes.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">212</span>
+    <span class="phpdocumentor-element-found-in__line">211</span>
 
     </aside>
 
@@ -933,22 +949,22 @@ shared-strings cache leaves its temp folder behind until a reader closes.</p>
             -public
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_source">
-        source()
-        <a href="classes/Flow-ETL-Adapter-Excel-IO-Extractor-ExcelExtractor.html#method_source" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_sources">
+        sources()
+        <a href="classes/Flow-ETL-Adapter-Excel-IO-Extractor-ExcelExtractor.html#method_sources" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">296</span>
+    <span class="phpdocumentor-element-found-in__line">292</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">source</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\Flow\Filesystem\Path">Path</abbr></span></code>
+                    <span class="phpdocumentor-signature__name">sources</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -961,7 +977,7 @@ shared-strings cache leaves its temp folder behind until a reader closes.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><abbr title="\Flow\Filesystem\Path">Path</abbr></span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -979,7 +995,7 @@ shared-strings cache leaves its temp folder behind until a reader closes.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">285</span>
+    <span class="phpdocumentor-element-found-in__line">281</span>
 
     </aside>
 
@@ -1035,7 +1051,7 @@ shared-strings cache leaves its temp folder behind until a reader closes.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">305</span>
+    <span class="phpdocumentor-element-found-in__line">301</span>
 
     </aside>
 
@@ -1075,7 +1091,7 @@ read every row of every file: OpenSpout discards the row bound of a sheet&#039;s
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">325</span>
+    <span class="phpdocumentor-element-found-in__line">321</span>
 
     </aside>
 
@@ -1123,7 +1139,7 @@ read every row of every file: OpenSpout discards the row bound of a sheet&#039;s
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">332</span>
+    <span class="phpdocumentor-element-found-in__line">328</span>
 
     </aside>
 
@@ -1171,7 +1187,7 @@ read every row of every file: OpenSpout discards the row bound of a sheet&#039;s
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">340</span>
+    <span class="phpdocumentor-element-found-in__line">336</span>
 
     </aside>
 
@@ -1219,7 +1235,7 @@ read every row of every file: OpenSpout discards the row bound of a sheet&#039;s
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">355</span>
+    <span class="phpdocumentor-element-found-in__line">351</span>
 
     </aside>
 
@@ -1267,7 +1283,7 @@ read every row of every file: OpenSpout discards the row bound of a sheet&#039;s
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">363</span>
+    <span class="phpdocumentor-element-found-in__line">359</span>
 
     </aside>
 
@@ -1315,7 +1331,7 @@ read every row of every file: OpenSpout discards the row bound of a sheet&#039;s
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">347</span>
+    <span class="phpdocumentor-element-found-in__line">343</span>
 
     </aside>
 
@@ -1363,7 +1379,7 @@ read every row of every file: OpenSpout discards the row bound of a sheet&#039;s
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">370</span>
+    <span class="phpdocumentor-element-found-in__line">366</span>
 
     </aside>
 
@@ -1411,7 +1427,7 @@ read every row of every file: OpenSpout discards the row bound of a sheet&#039;s
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">378</span>
+    <span class="phpdocumentor-element-found-in__line">374</span>
 
     </aside>
 
@@ -1459,7 +1475,7 @@ read every row of every file: OpenSpout discards the row bound of a sheet&#039;s
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php"><a href="files/src-adapter-etl-adapter-excel-src-flow-etl-adapter-excel-io-extractor-excelextractor.html"><abbr title="src/adapter/etl-adapter-excel/src/Flow/ETL/Adapter/Excel/IO/Extractor/ExcelExtractor.php">ExcelExtractor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">385</span>
+    <span class="phpdocumentor-element-found-in__line">381</span>
 
     </aside>
 
@@ -1529,7 +1545,7 @@ read every row of every file: OpenSpout discards the row bound of a sheet&#039;s
                                             <li class=""><a href="classes/Flow-ETL-Adapter-Excel-IO-Extractor-ExcelExtractor.html#method_refresh">refresh()</a></li>
                                             <li class=""><a href="classes/Flow-ETL-Adapter-Excel-IO-Extractor-ExcelExtractor.html#method_reportInferenceTo">reportInferenceTo()</a></li>
                                             <li class=""><a href="classes/Flow-ETL-Adapter-Excel-IO-Extractor-ExcelExtractor.html#method_schema">schema()</a></li>
-                                            <li class=""><a href="classes/Flow-ETL-Adapter-Excel-IO-Extractor-ExcelExtractor.html#method_source">source()</a></li>
+                                            <li class=""><a href="classes/Flow-ETL-Adapter-Excel-IO-Extractor-ExcelExtractor.html#method_sources">sources()</a></li>
                                             <li class=""><a href="classes/Flow-ETL-Adapter-Excel-IO-Extractor-ExcelExtractor.html#method_splits">splits()</a></li>
                                             <li class=""><a href="classes/Flow-ETL-Adapter-Excel-IO-Extractor-ExcelExtractor.html#method_statistics">statistics()</a></li>
                                             <li class=""><a href="classes/Flow-ETL-Adapter-Excel-IO-Extractor-ExcelExtractor.html#method_withBatchSize">withBatchSize()</a></li>

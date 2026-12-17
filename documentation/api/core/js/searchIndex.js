@@ -3206,6 +3206,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-ETL-Foundation-Exception-InferredSchemaException.html#method_filesDiverge"
         },                {
+            "fqsen": "\\Flow\\ETL\\Foundation\\Exception\\InferredSchemaException\u003A\u003AnoFileCarriesAColumn\u0028\u0029",
+            "name": "noFileCarriesAColumn",
+            "summary": "",
+            "url": "classes/Flow-ETL-Foundation-Exception-InferredSchemaException.html#method_noFileCarriesAColumn"
+        },                {
             "fqsen": "\\Flow\\ETL\\Foundation\\Exception\\InferredSchemaException\u003A\u003AnothingToInferFrom\u0028\u0029",
             "name": "nothingToInferFrom",
             "summary": "",
@@ -3230,6 +3235,16 @@ Search.appendIndex(
             "name": "because",
             "summary": "",
             "url": "classes/Flow-ETL-Foundation-Exception-InvalidArgumentException.html#method_because"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Foundation\\Exception\\InvalidArgumentException\u003A\u003AemptyPathList\u0028\u0029",
+            "name": "emptyPathList",
+            "summary": "",
+            "url": "classes/Flow-ETL-Foundation-Exception-InvalidArgumentException.html#method_emptyPathList"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Foundation\\Exception\\InvalidArgumentException\u003A\u003AmixedProtocols\u0028\u0029",
+            "name": "mixedProtocols",
+            "summary": "",
+            "url": "classes/Flow-ETL-Foundation-Exception-InvalidArgumentException.html#method_mixedProtocols"
         },                {
             "fqsen": "\\Flow\\ETL\\Foundation\\Exception\\InvalidArgumentException\u003A\u003AunsupportedPath\u0028\u0029",
             "name": "unsupportedPath",
@@ -13371,10 +13386,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-ETL-IO-Extractor-File-FileExtractor.html"
         },                {
-            "fqsen": "\\Flow\\ETL\\IO\\Extractor\\File\\FileExtractor\u003A\u003Asource\u0028\u0029",
-            "name": "source",
+            "fqsen": "\\Flow\\ETL\\IO\\Extractor\\File\\FileExtractor\u003A\u003Asources\u0028\u0029",
+            "name": "sources",
             "summary": "",
-            "url": "classes/Flow-ETL-IO-Extractor-File-FileExtractor.html#method_source"
+            "url": "classes/Flow-ETL-IO-Extractor-File-FileExtractor.html#method_sources"
         },                {
             "fqsen": "\\Flow\\ETL\\IO\\Extractor\\File\\FileExtractor\u003A\u003ApartitionSchema\u0028\u0029",
             "name": "partitionSchema",
@@ -13856,6 +13871,16 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-ETL-IO-Extractor-File-SourceFiles.html#method___construct"
         },                {
+            "fqsen": "\\Flow\\ETL\\IO\\Extractor\\File\\SourceFiles\u003A\u003Aat\u0028\u0029",
+            "name": "at",
+            "summary": "",
+            "url": "classes/Flow-ETL-IO-Extractor-File-SourceFiles.html#method_at"
+        },                {
+            "fqsen": "\\Flow\\ETL\\IO\\Extractor\\File\\SourceFiles\u003A\u003Apaths\u0028\u0029",
+            "name": "paths",
+            "summary": "",
+            "url": "classes/Flow-ETL-IO-Extractor-File-SourceFiles.html#method_paths"
+        },                {
             "fqsen": "\\Flow\\ETL\\IO\\Extractor\\File\\SourceFiles\u003A\u003Astatuses\u0028\u0029",
             "name": "statuses",
             "summary": "",
@@ -13901,11 +13926,6 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-ETL-IO-Extractor-File-SourceFiles.html#property_filesystem"
         },                {
-            "fqsen": "\\Flow\\ETL\\IO\\Extractor\\File\\SourceFiles\u003A\u003A\u0024path",
-            "name": "path",
-            "summary": "",
-            "url": "classes/Flow-ETL-IO-Extractor-File-SourceFiles.html#property_path"
-        },                {
             "fqsen": "\\Flow\\ETL\\IO\\Extractor\\FileListingExtractor",
             "name": "FileListingExtractor",
             "summary": "",
@@ -13946,10 +13966,10 @@ Search.appendIndex(
             "summary": "Drops\u0020the\u0020listing\u0020and\u0020everything\u0020derived\u0020from\u0020it,\u0020so\u0020the\u0020next\u0020run\u0020lists\u0020the\u0020source\u0020again.\u0020A\u0020run\u0020calls\u0020it\u0020when\nit\u0020ends\u003B\u0020a\u0020plan\u0020that\u0020does\u0020not\u0020run\u0020\u0028explain\u0028\u0029,\u0020schema\u0028\u0029\u0029\u0020keeps\u0020what\u0020it\u0020listed\u0020for\u0020the\u0020run\u0020that\u0020follows.",
             "url": "classes/Flow-ETL-IO-Extractor-FileListingExtractor.html#method_refresh"
         },                {
-            "fqsen": "\\Flow\\ETL\\IO\\Extractor\\FileListingExtractor\u003A\u003Asource\u0028\u0029",
-            "name": "source",
+            "fqsen": "\\Flow\\ETL\\IO\\Extractor\\FileListingExtractor\u003A\u003Asources\u0028\u0029",
+            "name": "sources",
             "summary": "",
-            "url": "classes/Flow-ETL-IO-Extractor-FileListingExtractor.html#method_source"
+            "url": "classes/Flow-ETL-IO-Extractor-FileListingExtractor.html#method_sources"
         },                {
             "fqsen": "\\Flow\\ETL\\IO\\Extractor\\FileListingExtractor\u003A\u003Aschema\u0028\u0029",
             "name": "schema",
@@ -14591,10 +14611,10 @@ Search.appendIndex(
             "summary": "Drops\u0020the\u0020listing\u0020and\u0020everything\u0020derived\u0020from\u0020it,\u0020so\u0020the\u0020next\u0020run\u0020lists\u0020the\u0020source\u0020again.\u0020A\u0020run\u0020calls\u0020it\u0020when\nit\u0020ends\u003B\u0020a\u0020plan\u0020that\u0020does\u0020not\u0020run\u0020\u0028explain\u0028\u0029,\u0020schema\u0028\u0029\u0029\u0020keeps\u0020what\u0020it\u0020listed\u0020for\u0020the\u0020run\u0020that\u0020follows.",
             "url": "classes/Flow-ETL-IO-Floe-FloeExtractor.html#method_refresh"
         },                {
-            "fqsen": "\\Flow\\ETL\\IO\\Floe\\FloeExtractor\u003A\u003Asource\u0028\u0029",
-            "name": "source",
+            "fqsen": "\\Flow\\ETL\\IO\\Floe\\FloeExtractor\u003A\u003Asources\u0028\u0029",
+            "name": "sources",
             "summary": "",
-            "url": "classes/Flow-ETL-IO-Floe-FloeExtractor.html#method_source"
+            "url": "classes/Flow-ETL-IO-Floe-FloeExtractor.html#method_sources"
         },                {
             "fqsen": "\\Flow\\ETL\\IO\\Floe\\FloeExtractor\u003A\u003AwithBatchSize\u0028\u0029",
             "name": "withBatchSize",

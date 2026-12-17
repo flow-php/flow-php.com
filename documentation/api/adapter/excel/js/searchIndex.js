@@ -161,10 +161,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-ETL-Adapter-Excel-IO-Extractor-ExcelExtractor.html#method_refresh"
         },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\Excel\\IO\\Extractor\\ExcelExtractor\u003A\u003Asource\u0028\u0029",
-            "name": "source",
+            "fqsen": "\\Flow\\ETL\\Adapter\\Excel\\IO\\Extractor\\ExcelExtractor\u003A\u003Asources\u0028\u0029",
+            "name": "sources",
             "summary": "",
-            "url": "classes/Flow-ETL-Adapter-Excel-IO-Extractor-ExcelExtractor.html#method_source"
+            "url": "classes/Flow-ETL-Adapter-Excel-IO-Extractor-ExcelExtractor.html#method_sources"
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\Excel\\IO\\Extractor\\ExcelExtractor\u003A\u003Astatistics\u0028\u0029",
             "name": "statistics",

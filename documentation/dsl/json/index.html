@@ -171,7 +171,7 @@
         "@lezer/common": "/assets/vendor/@lezer/common/common.index-4xSiebt.js",
         "@codemirror/lang-html": "/assets/vendor/@codemirror/lang-html/lang-html.index-q_nVh46.js",
         "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js",
-        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-muI9KPT.js",
+        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-NmfqiUc.js",
         "/assets/codemirror/php_analysis.js": "/assets/codemirror/php_analysis-0U8i7yV.js",
         "/assets/wasm/mago/mago_wasm_bg.js": "/assets/wasm/mago/mago_wasm_bg-bZbVWFl.js",
         "@lezer/json": "/assets/vendor/@lezer/json/json.index-0kPU1-G.js",
@@ -280,7 +280,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/vendor/@lezer/common/common.index-4xSiebt.js">
 <link rel="modulepreload" href="/assets/vendor/@codemirror/lang-html/lang-html.index-q_nVh46.js">
 <link rel="modulepreload" href="/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js">
-<link rel="modulepreload" href="/assets/codemirror/completions/flow-api-muI9KPT.js">
+<link rel="modulepreload" href="/assets/codemirror/completions/flow-api-NmfqiUc.js">
 <link rel="modulepreload" href="/assets/codemirror/php_analysis-0U8i7yV.js">
 <link rel="modulepreload" href="/assets/wasm/mago/mago_wasm_bg-bZbVWFl.js">
 <link rel="modulepreload" href="/assets/vendor/@lezer/json/json.index-0kPU1-G.js">
@@ -1616,18 +1616,18 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                             </a>
                                         </h3>
                                         <a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85"
-                                           href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/functions.php#L32" target="_blank" rel="noopener" data-dsl-source-link>
+                                           href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/functions.php#L35" target="_blank" rel="noopener" data-dsl-source-link>
                                             View
                                             <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert">
                                         </a>
                                     </div>
                                     <pre class="!m-0 !rounded-none !border-0 !bg-transparent overflow-auto language-php text-sm leading-6 px-5 py-4"
                                          data-controller="syntax-highlight" data-prismjs-no-auto-linker><code>/**
- * @param Path|string $path - string is internally turned into stream
+ * @param list&lt;Path|string&gt;|Path|string $path - string is internally turned into stream
  * @param ?string $pointer - if you want to iterate only results of a subtree, use a pointer, read more at https://github.com/halaxa/json-machine#parsing-a-subtree - @deprecate use withPointer method instead
  * @param null|Schema $schema - enforce schema on the extracted data - @deprecate use withSchema method instead
  */
-from_json(string|Path $path, ?string $pointer, ?Schema $schema, Filesystem $filesystem) : JsonExtractor</code></pre>                                </article>
+from_json(string|Path|array $path, ?string $pointer, ?Schema $schema, Filesystem $filesystem) : JsonExtractor</code></pre>                                </article>
                                                             <article data-dsl-function class="card !p-0 overflow-hidden">
                                     <div class="flex items-center justify-between gap-3 px-5 py-3 border-b border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.02]">
                                         <h3 class="m-0 font-mono text-sm font-medium" id="dsl-from_json_lines">
@@ -1638,7 +1638,7 @@ from_json(string|Path $path, ?string $pointer, ?Schema $schema, Filesystem $file
                                             </a>
                                         </h3>
                                         <a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85"
-                                           href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/functions.php#L58" target="_blank" rel="noopener" data-dsl-source-link>
+                                           href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/functions.php#L67" target="_blank" rel="noopener" data-dsl-source-link>
                                             View
                                             <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert">
                                         </a>
@@ -1647,9 +1647,9 @@ from_json(string|Path $path, ?string $pointer, ?Schema $schema, Filesystem $file
                                          data-controller="syntax-highlight" data-prismjs-no-auto-linker><code>/**
  * Used to read from a JSON lines https://jsonlines.org/ formatted file.
  *
- * @param Path|string $path - string is internally turned into stream
+ * @param list&lt;Path|string&gt;|Path|string $path - string is internally turned into stream
  */
-from_json_lines(string|Path $path, Filesystem $filesystem) : JsonExtractor</code></pre>                                </article>
+from_json_lines(string|Path|array $path, Filesystem $filesystem) : JsonExtractor</code></pre>                                </article>
                                                     </div>
                     </section>
                                                                                                                                                                                                             <section class="mb-10">
@@ -1672,7 +1672,7 @@ from_json_lines(string|Path $path, Filesystem $filesystem) : JsonExtractor</code
                                             </a>
                                         </h3>
                                         <a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85"
-                                           href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/functions.php#L108" target="_blank" rel="noopener" data-dsl-source-link>
+                                           href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/functions.php#L124" target="_blank" rel="noopener" data-dsl-source-link>
                                             View
                                             <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert">
                                         </a>
@@ -1697,7 +1697,7 @@ schema_from_json_schema(string|array|Path $json_schema, ?ClientInterface $client
                                             </a>
                                         </h3>
                                         <a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85"
-                                           href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/functions.php#L125" target="_blank" rel="noopener" data-dsl-source-link>
+                                           href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/functions.php#L141" target="_blank" rel="noopener" data-dsl-source-link>
                                             View
                                             <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert">
                                         </a>
@@ -1731,7 +1731,7 @@ schema_to_json_schema(Schema $schema) : array</code></pre>                      
                                             </a>
                                         </h3>
                                         <a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85"
-                                           href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/functions.php#L73" target="_blank" rel="noopener" data-dsl-source-link>
+                                           href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/functions.php#L89" target="_blank" rel="noopener" data-dsl-source-link>
                                             View
                                             <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert">
                                         </a>
@@ -1756,7 +1756,7 @@ to_json(string|Path $path, int $flags, string $date_time_format, bool $put_rows_
                                             </a>
                                         </h3>
                                         <a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85"
-                                           href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/functions.php#L94" target="_blank" rel="noopener" data-dsl-source-link>
+                                           href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/functions.php#L110" target="_blank" rel="noopener" data-dsl-source-link>
                                             View
                                             <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert">
                                         </a>

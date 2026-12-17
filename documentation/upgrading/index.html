@@ -168,7 +168,7 @@
         "@lezer/common": "/assets/vendor/@lezer/common/common.index-4xSiebt.js",
         "@codemirror/lang-html": "/assets/vendor/@codemirror/lang-html/lang-html.index-q_nVh46.js",
         "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js",
-        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-muI9KPT.js",
+        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-NmfqiUc.js",
         "/assets/codemirror/php_analysis.js": "/assets/codemirror/php_analysis-0U8i7yV.js",
         "/assets/wasm/mago/mago_wasm_bg.js": "/assets/wasm/mago/mago_wasm_bg-bZbVWFl.js",
         "@lezer/json": "/assets/vendor/@lezer/json/json.index-0kPU1-G.js",
@@ -277,7 +277,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/vendor/@lezer/common/common.index-4xSiebt.js">
 <link rel="modulepreload" href="/assets/vendor/@codemirror/lang-html/lang-html.index-q_nVh46.js">
 <link rel="modulepreload" href="/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js">
-<link rel="modulepreload" href="/assets/codemirror/completions/flow-api-muI9KPT.js">
+<link rel="modulepreload" href="/assets/codemirror/completions/flow-api-NmfqiUc.js">
 <link rel="modulepreload" href="/assets/codemirror/php_analysis-0U8i7yV.js">
 <link rel="modulepreload" href="/assets/wasm/mago/mago_wasm_bg-bZbVWFl.js">
 <link rel="modulepreload" href="/assets/vendor/@lezer/json/json.index-0kPU1-G.js">
@@ -1640,6 +1640,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <li><a href="#27-flow-phpetl---brickmath-012-013-and-0140-to-0141-are-no-longer-supported">27) flow-php/etl - brick/math 0.12, 0.13 and 0.14.0 to 0.14.1 are no longer supported</a></li>
 <li><a href="#28-flow-phpetl-adapter-postgresql-flow-phpetl-adapter-doctrine---numeric-and-decimal-columns-read-as-a-numeric-string">28) flow-php/etl-adapter-postgresql, flow-php/etl-adapter-doctrine - numeric and decimal columns read as a numeric string</a></li>
 <li><a href="#29-flow-phpparquet---optionrowgroupsizecheckinterval-and-optionarrowwritebatchsize-are-removed">29) flow-php/parquet - Option::ROW_GROUP_SIZE_CHECK_INTERVAL and Option::ARROW_WRITE_BATCH_SIZE are removed</a></li>
+<li><a href="#30-flow-phpetl---fileextractorsource-path-is-replaced-by-sources-array-and-sourcefiles-holds-a-list-of-paths">30) flow-php/etl - FileExtractor::source(): Path is replaced by sources(): array, and SourceFiles holds a list of paths</a></li>
 </ul>
 </li>
 <li><a href="#upgrading-from-047x-to-048x">Upgrading from 0.47.x to 0.48.x</a>
@@ -2667,6 +2668,58 @@ writes such a value in that raw form. Write the file again with this version to 
 </tr>
 </tbody>
 </table>
+<h3><a id="30-flow-phpetl---fileextractorsource-path-is-replaced-by-sources-array-and-sourcefiles-holds-a-list-of-paths" href="#30-flow-phpetl---fileextractorsource-path-is-replaced-by-sources-array-and-sourcefiles-holds-a-list-of-paths" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>30) <code>flow-php/etl</code> - <code>FileExtractor::source(): Path</code> is replaced by <code>sources(): array</code>, and <code>SourceFiles</code> holds a list of paths</h3>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FileExtractor::source(): Path</code></td>
+<td><code>FileExtractor::sources(): array</code>, a <code>non-empty-list&lt;Path&gt;</code> with one entry per path</td>
+</tr>
+<tr>
+<td><code>$extractor-&gt;source()-&gt;uri()</code></td>
+<td><code>$extractor-&gt;sources()[0]-&gt;uri()</code> for one path, or a loop over <code>sources()</code></td>
+</tr>
+<tr>
+<td>a custom <code>FileExtractor</code> returns one <code>Path</code></td>
+<td>it returns every path that it reads, in the order that it reads them</td>
+</tr>
+<tr>
+<td><code>new SourceFiles($filesystem, $path)</code> in a custom extractor</td>
+<td><code>SourceFiles::at($filesystem, $path, 'from_x')</code>, which takes a <code>Path</code> or a list</td>
+</tr>
+<tr>
+<td><code>$files-&gt;path</code></td>
+<td><code>$files-&gt;paths()</code>, a <code>non-empty-list&lt;Path&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Before:</p>
+<div class="relative"><button class="absolute top-3 right-3 inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 [&amp;.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:border-white/10 dark:bg-black/60 dark:hover:bg-black/80 dark:text-white" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-target="#code-989e35a914d6" aria-label="Copy code"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="dark:invert-0 invert" /></button><pre class="language-php" id="code-989e35a914d6" data-controller="syntax-highlight"><code class="language-php">final class MyExtractor implements FileExtractor
+{
+    public function source(): Path
+    {
+        return $this-&gt;path;
+    }
+}
+</code></pre></div>
+<p>After:</p>
+<div class="relative"><button class="absolute top-3 right-3 inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 [&amp;.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:border-white/10 dark:bg-black/60 dark:hover:bg-black/80 dark:text-white" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-target="#code-a6ee724cacb9" aria-label="Copy code"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="dark:invert-0 invert" /></button><pre class="language-php" id="code-a6ee724cacb9" data-controller="syntax-highlight"><code class="language-php">final class MyExtractor implements FileExtractor
+{
+    /**
+     * @return non-empty-list&lt;Path&gt;
+     */
+    public function sources(): array
+    {
+        return [$this-&gt;path];
+    }
+}
+</code></pre></div>
 <hr />
 <h2><a id="upgrading-from-047x-to-048x" href="#upgrading-from-047x-to-048x" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Upgrading from 0.47.x to 0.48.x</h2>
 <h3><a id="1-flow-phpetl---transformation-is-invokable-and-every-dataframe-method-has-a-pipe-step-printrows-and-withcolumn-changed" href="#1-flow-phpetl---transformation-is-invokable-and-every-dataframe-method-has-a-pipe-step-printrows-and-withcolumn-changed" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>1) <code>flow-php/etl</code> - <code>Transformation</code> is invokable and every DataFrame method has a pipe step; <code>print_rows()</code> and <code>WithColumn</code> changed</h3>

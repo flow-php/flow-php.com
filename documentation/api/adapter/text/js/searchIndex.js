@@ -71,10 +71,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-ETL-Adapter-Text-IO-Extractor-TextExtractor.html#method_refresh"
         },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\Text\\IO\\Extractor\\TextExtractor\u003A\u003Asource\u0028\u0029",
-            "name": "source",
+            "fqsen": "\\Flow\\ETL\\Adapter\\Text\\IO\\Extractor\\TextExtractor\u003A\u003Asources\u0028\u0029",
+            "name": "sources",
             "summary": "",
-            "url": "classes/Flow-ETL-Adapter-Text-IO-Extractor-TextExtractor.html#method_source"
+            "url": "classes/Flow-ETL-Adapter-Text-IO-Extractor-TextExtractor.html#method_sources"
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\Text\\IO\\Extractor\\TextExtractor\u003A\u003Astatistics\u0028\u0029",
             "name": "statistics",

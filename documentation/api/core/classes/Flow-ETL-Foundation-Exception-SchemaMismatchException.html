@@ -193,6 +193,18 @@ only the batch knows it.</p>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Flow-ETL-Foundation-Exception-InvalidArgumentException.html#method_emptyPathList">emptyPathList()</a>
+    <span>
+                                &nbsp;: self    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Flow-ETL-Foundation-Exception-InvalidArgumentException.html#method_mixedProtocols">mixedProtocols()</a>
+    <span>
+                                &nbsp;: self    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Flow-ETL-Foundation-Exception-InvalidArgumentException.html#method_unsupportedPath">unsupportedPath()</a>
     <span>
                                 &nbsp;: self    </span>
@@ -358,7 +370,7 @@ only the batch knows it.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Foundation/Exception/InvalidArgumentException.php"><a href="files/src-core-etl-src-flow-etl-foundation-exception-invalidargumentexception.html"><abbr title="src/core/etl/src/Flow/ETL/Foundation/Exception/InvalidArgumentException.php">InvalidArgumentException.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">14</span>
+    <span class="phpdocumentor-element-found-in__line">17</span>
 
     </aside>
 
@@ -405,6 +417,113 @@ only the batch knows it.</p>
             -public
                                     -static                    "
 >
+    <h4 class="phpdocumentor-element__name" id="method_emptyPathList">
+        emptyPathList()
+        <a href="classes/Flow-ETL-Foundation-Exception-InvalidArgumentException.html#method_emptyPathList" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Foundation/Exception/InvalidArgumentException.php"><a href="files/src-core-etl-src-flow-etl-foundation-exception-invalidargumentexception.html"><abbr title="src/core/etl/src/Flow/ETL/Foundation/Exception/InvalidArgumentException.php">InvalidArgumentException.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">25</span>
+
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">emptyPathList</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">non-empty-string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dsl</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">self</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$dsl</span>
+                : <span class="phpdocumentor-argument-list__argument__type">non-empty-string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>the function or method the caller passes the paths to</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">self</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_mixedProtocols">
+        mixedProtocols()
+        <a href="classes/Flow-ETL-Foundation-Exception-InvalidArgumentException.html#method_mixedProtocols" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Foundation/Exception/InvalidArgumentException.php"><a href="files/src-core-etl-src-flow-etl-foundation-exception-invalidargumentexception.html"><abbr title="src/core/etl/src/Flow/ETL/Foundation/Exception/InvalidArgumentException.php">InvalidArgumentException.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">34</span>
+
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">mixedProtocols</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">non-empty-string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dsl</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;int, <abbr title="\Flow\Filesystem\Path">Path</abbr>&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$paths</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">self</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$dsl</span>
+                : <span class="phpdocumentor-argument-list__argument__type">non-empty-string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>the function or method the caller passes the paths to</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$paths</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;int, <abbr title="\Flow\Filesystem\Path">Path</abbr>&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">self</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                    -static                    "
+>
     <h4 class="phpdocumentor-element__name" id="method_unsupportedPath">
         unsupportedPath()
         <a href="classes/Flow-ETL-Foundation-Exception-InvalidArgumentException.html#method_unsupportedPath" class="headerlink"><i class="fas fa-link"></i></a>
@@ -413,7 +532,7 @@ only the batch knows it.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Foundation/Exception/InvalidArgumentException.php"><a href="files/src-core-etl-src-flow-etl-foundation-exception-invalidargumentexception.html"><abbr title="src/core/etl/src/Flow/ETL/Foundation/Exception/InvalidArgumentException.php">InvalidArgumentException.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">22</span>
+    <span class="phpdocumentor-element-found-in__line">50</span>
 
     </aside>
 
@@ -495,6 +614,8 @@ only the batch knows it.</p>
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/Flow-ETL-Foundation-Exception-SchemaMismatchException.html#method___construct">__construct()</a></li>
                                             <li class=""><a href="classes/Flow-ETL-Foundation-Exception-InvalidArgumentException.html#method_because">because()</a></li>
+                                            <li class=""><a href="classes/Flow-ETL-Foundation-Exception-InvalidArgumentException.html#method_emptyPathList">emptyPathList()</a></li>
+                                            <li class=""><a href="classes/Flow-ETL-Foundation-Exception-InvalidArgumentException.html#method_mixedProtocols">mixedProtocols()</a></li>
                                             <li class=""><a href="classes/Flow-ETL-Foundation-Exception-InvalidArgumentException.html#method_unsupportedPath">unsupportedPath()</a></li>
                                     </ul>
             </li>

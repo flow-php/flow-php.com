@@ -136,10 +136,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-ETL-Adapter-Parquet-IO-Extractor-ParquetExtractor.html#method_refresh"
         },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\Parquet\\IO\\Extractor\\ParquetExtractor\u003A\u003Asource\u0028\u0029",
-            "name": "source",
+            "fqsen": "\\Flow\\ETL\\Adapter\\Parquet\\IO\\Extractor\\ParquetExtractor\u003A\u003Asources\u0028\u0029",
+            "name": "sources",
             "summary": "",
-            "url": "classes/Flow-ETL-Adapter-Parquet-IO-Extractor-ParquetExtractor.html#method_source"
+            "url": "classes/Flow-ETL-Adapter-Parquet-IO-Extractor-ParquetExtractor.html#method_sources"
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\Parquet\\IO\\Extractor\\ParquetExtractor\u003A\u003AwithBatchSize\u0028\u0029",
             "name": "withBatchSize",
