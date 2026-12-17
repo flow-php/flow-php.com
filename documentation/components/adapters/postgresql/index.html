@@ -168,7 +168,7 @@
         "@lezer/common": "/assets/vendor/@lezer/common/common.index-4xSiebt.js",
         "@codemirror/lang-html": "/assets/vendor/@codemirror/lang-html/lang-html.index-q_nVh46.js",
         "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js",
-        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-e__w21W.js",
+        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-muI9KPT.js",
         "/assets/codemirror/php_analysis.js": "/assets/codemirror/php_analysis-0U8i7yV.js",
         "/assets/wasm/mago/mago_wasm_bg.js": "/assets/wasm/mago/mago_wasm_bg-bZbVWFl.js",
         "@lezer/json": "/assets/vendor/@lezer/json/json.index-0kPU1-G.js",
@@ -277,7 +277,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/vendor/@lezer/common/common.index-4xSiebt.js">
 <link rel="modulepreload" href="/assets/vendor/@codemirror/lang-html/lang-html.index-q_nVh46.js">
 <link rel="modulepreload" href="/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js">
-<link rel="modulepreload" href="/assets/codemirror/completions/flow-api-e__w21W.js">
+<link rel="modulepreload" href="/assets/codemirror/completions/flow-api-muI9KPT.js">
 <link rel="modulepreload" href="/assets/codemirror/php_analysis-0U8i7yV.js">
 <link rel="modulepreload" href="/assets/wasm/mago/mago_wasm_bg-bZbVWFl.js">
 <link rel="modulepreload" href="/assets/vendor/@lezer/json/json.index-0kPU1-G.js">
@@ -1626,6 +1626,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <li><a href="#when-to-use-each-extractor">When to Use Each Extractor</a></li>
 </ul>
 </li>
+<li><a href="#extractor---stream">Extractor - Stream</a></li>
 <li><a href="#extractor---limitoffset-pagination">Extractor - LIMIT/OFFSET Pagination</a>
 <ul>
 <li><a href="#basic-usage-1">Basic Usage</a></li>
@@ -1688,9 +1689,10 @@ the <a href="/documentation/components/libs/postgresql/client-connection/">Postg
 <h2><a id="description" href="#description" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Description</h2>
 <p>This adapter has:</p>
 <h3><a id="extractors" href="#extractors" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Extractors</h3>
-<p>Three extraction strategies for different use cases:</p>
+<p>Four extraction strategies for different use cases:</p>
 <ul>
-<li>Server-Side Cursor: true streaming extraction with PostgreSQL DECLARE CURSOR, for the lowest memory usage</li>
+<li>Stream: the plain query with the plan of a plain <code>SELECT</code> (parallel included), received in chunks of 1,000 rows</li>
+<li>Server-Side Cursor: streaming extraction with PostgreSQL DECLARE CURSOR</li>
 <li>LIMIT/OFFSET Pagination: simple pagination for smaller datasets</li>
 <li>Keyset (Cursor) Pagination: efficient pagination for large datasets, with the same performance on each page</li>
 </ul>
@@ -1714,12 +1716,16 @@ the <a href="/documentation/components/libs/postgresql/client-connection/">Postg
 </ul>
 <h2><a id="extractor---server-side-cursor" href="#extractor---server-side-cursor" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Extractor - Server-Side Cursor</h2>
 <p>The <code>from_pgsql_cursor</code> extractor uses the native server-side cursors of PostgreSQL through <code>DECLARE CURSOR</code> + <code>FETCH</code>.
-This is the only way to get true low-memory streaming with the ext-pgsql of PHP, because the extension
-has no unbuffered query mode.</p>
+To read with the plan of the plain query, use <a href="#extractor---stream">from_pgsql_stream</a>.</p>
 <blockquote>
 <p>Note: This extractor manages transactions automatically. Cursors need a transaction context. Without an open
 transaction, the extractor starts one. A failed read rolls back the transaction that the extractor started.
 Inside a transaction that you opened, the rollback is your task.</p>
+</blockquote>
+<blockquote>
+<p>Note: PostgreSQL never uses a parallel plan for a cursor. A query that is fast as a plain <code>SELECT</code> can get a much
+slower serial plan through <code>from_pgsql_cursor</code>, especially when the planner underestimates the number of rows. Run
+<code>EXPLAIN DECLARE c CURSOR FOR &lt;your query&gt;</code> inside a transaction to see the plan that the cursor gets.</p>
 </blockquote>
 <h3><a id="basic-usage" href="#basic-usage" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Basic Usage</h3>
 <div class="relative"><button class="absolute top-3 right-3 inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 [&amp;.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:border-white/10 dark:bg-black/60 dark:hover:bg-black/80 dark:text-white" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-target="#code-e96b849a3396" aria-label="Copy code"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="dark:invert-0 invert" /></button><pre class="language-php" id="code-e96b849a3396" data-controller="syntax-highlight"><code class="language-php">use function Flow\ETL\Adapter\PostgreSql\from_pgsql_cursor;
@@ -1771,9 +1777,15 @@ data_frame()
 </thead>
 <tbody>
 <tr>
+<td><code>from_pgsql_stream</code></td>
+<td>Very large datasets, the plain plan</td>
+<td>One chunk (1,000 rows)</td>
+<td>No</td>
+</tr>
+<tr>
 <td><code>from_pgsql_cursor</code></td>
-<td>Very large datasets, true streaming</td>
-<td>Lowest (server-side)</td>
+<td>Very large datasets, any libpq</td>
+<td>One FETCH (batch size)</td>
 <td>No</td>
 </tr>
 <tr>
@@ -1790,6 +1802,29 @@ data_frame()
 </tr>
 </tbody>
 </table>
+<h2><a id="extractor---stream" href="#extractor---stream" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Extractor - Stream</h2>
+<p>The <code>from_pgsql_stream</code> extractor sends the plain query and receives the rows in chunks of 1,000. The query gets the
+same plan as a plain <code>SELECT</code>, parallel included. It needs ext-pgsql built against libpq 17 or later.</p>
+<div class="relative"><button class="absolute top-3 right-3 inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 [&amp;.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:border-white/10 dark:bg-black/60 dark:hover:bg-black/80 dark:text-white" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-target="#code-de9d9c01667e" aria-label="Copy code"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="dark:invert-0 invert" /></button><pre class="language-php" id="code-de9d9c01667e" data-controller="syntax-highlight"><code class="language-php">&lt;?php 
+
+use function Flow\ETL\Adapter\PostgreSql\{from_pgsql_stream, to_pgsql_table};
+use function Flow\PostgreSql\DSL\{pgsql_client, pgsql_connection_dsn};
+
+$source = pgsql_client(pgsql_connection_dsn('pgsql://user:pass@localhost:5432/database'));
+$target = pgsql_client(pgsql_connection_dsn('pgsql://user:pass@localhost:5432/database'));
+
+data_frame()
+    -&gt;read(from_pgsql_stream($source, 'SELECT * FROM orders WHERE status = $1', ['pending']))
+    -&gt;write(to_pgsql_table($target, 'orders_archive'))
+    -&gt;run();
+</code></pre></div>
+<blockquote>
+<p>Note: The stream holds its client; give loaders a second client. A loader on the same client throws
+<code>ConnectionException</code>.</p>
+</blockquote>
+<blockquote>
+<p>Note: If the query fails mid-stream, the rows yielded before the error are already delivered.</p>
+</blockquote>
 <h2><a id="extractor---limitoffset-pagination" href="#extractor---limitoffset-pagination" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Extractor - LIMIT/OFFSET Pagination</h2>
 <p>The <code>from_pgsql_limit_offset</code> extractor uses traditional LIMIT/OFFSET pagination. It is simple to use, but it can
 become slow on very large datasets with high offsets.</p>
@@ -1919,6 +1954,10 @@ data_frame()
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>from_pgsql_stream($client, $query, $parameters)</code></td>
+<td>Extract by streaming the plain query</td>
+</tr>
 <tr>
 <td><code>from_pgsql_cursor($client, $query, $parameters)</code></td>
 <td>Extract using server-side cursor</td>

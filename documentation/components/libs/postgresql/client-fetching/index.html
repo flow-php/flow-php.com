@@ -168,7 +168,7 @@
         "@lezer/common": "/assets/vendor/@lezer/common/common.index-4xSiebt.js",
         "@codemirror/lang-html": "/assets/vendor/@codemirror/lang-html/lang-html.index-q_nVh46.js",
         "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js",
-        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-e__w21W.js",
+        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-muI9KPT.js",
         "/assets/codemirror/php_analysis.js": "/assets/codemirror/php_analysis-0U8i7yV.js",
         "/assets/wasm/mago/mago_wasm_bg.js": "/assets/wasm/mago/mago_wasm_bg-bZbVWFl.js",
         "@lezer/json": "/assets/vendor/@lezer/json/json.index-0kPU1-G.js",
@@ -277,7 +277,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/vendor/@lezer/common/common.index-4xSiebt.js">
 <link rel="modulepreload" href="/assets/vendor/@codemirror/lang-html/lang-html.index-q_nVh46.js">
 <link rel="modulepreload" href="/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js">
-<link rel="modulepreload" href="/assets/codemirror/completions/flow-api-e__w21W.js">
+<link rel="modulepreload" href="/assets/codemirror/completions/flow-api-muI9KPT.js">
 <link rel="modulepreload" href="/assets/codemirror/php_analysis-0U8i7yV.js">
 <link rel="modulepreload" href="/assets/wasm/mago/mago_wasm_bg-bZbVWFl.js">
 <link rel="modulepreload" href="/assets/vendor/@lezer/json/json.index-0kPU1-G.js">
@@ -1613,6 +1613,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <div class="toc-wrapper" data-controller="toc"><div class="toc-header" data-action="click-&gt;toc#toggle"><span>Table of Contents</span><svg class="toc-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg></div><div class="toc-content"><ul class="table-of-contents"><li><a href="#fetch---first-row-or-null">fetch() - First Row or Null</a></li>
 <li><a href="#fetchone---exactly-one-row">fetchOne() - Exactly One Row</a></li>
 <li><a href="#fetchall---all-rows">fetchAll() - All Rows</a></li>
+<li><a href="#stream---large-results">stream() - Large Results</a></li>
 <li><a href="#fetchscalar---single-value">fetchScalar() - Single Value</a></li>
 <li><a href="#typed-scalar-methods">Typed Scalar Methods</a></li>
 <li><a href="#execute---data-modification">execute() - Data Modification</a></li>
@@ -1680,9 +1681,29 @@ $recentUsers = $client-&gt;fetchAll(
 );
 </code></pre></div>
 <blockquote>
-<p>Note: For large result sets, use <a href="/documentation/components/libs/postgresql/client-cursor/">cursors</a>
-instead, so that not all rows load into memory.</p>
+<p>Note: For large result sets, use <a href="#stream---large-results">stream()</a>, so that client memory holds one chunk of
+rows.</p>
 </blockquote>
+<h2><a id="stream---large-results" href="#stream---large-results" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>stream() - Large Results</h2>
+<p>Yields the rows while PostgreSQL still runs the query. Rows are converted like <code>fetchAll()</code> rows:</p>
+<div class="relative"><button class="absolute top-3 right-3 inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 [&amp;.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:border-white/10 dark:bg-black/60 dark:hover:bg-black/80 dark:text-white" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-target="#code-f55000cadfab" aria-label="Copy code"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="dark:invert-0 invert" /></button><pre class="language-php" id="code-f55000cadfab" data-controller="syntax-highlight"><code class="language-php">&lt;?php
+
+function processEvent(array $row): void { /* your code */ }
+
+foreach ($client-&gt;stream('SELECT * FROM events WHERE created_at &gt; $1', [$since]) as $row) {
+    processEvent($row);
+}
+</code></pre></div>
+<ul>
+<li>Client memory holds one chunk of 1,000 rows.</li>
+<li>The stream holds the connection. Any other query on this client throws <code>ConnectionException</code> until the loop ends,
+or until you stop the loop and release the variable that holds the stream. Use a second client for other queries.</li>
+<li><code>rollBack()</code> cancels an open stream.</li>
+<li>If the query fails mid-stream, <code>stream()</code> throws <code>QueryException</code>. The rows yielded before the error are already
+delivered.</li>
+<li>An early stop sends a cancel request. libpq does not encrypt it, also with <code>sslmode=require</code>.</li>
+<li><code>stream()</code> needs ext-pgsql built against libpq 17 or later. Without it, <code>stream()</code> throws <code>ConnectionException</code>.</li>
+</ul>
 <h2><a id="fetchscalar---single-value" href="#fetchscalar---single-value" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>fetchScalar() - Single Value</h2>
 <p>Returns one value from the first column of the first row. Use it for aggregates:</p>
 <div class="relative"><button class="absolute top-3 right-3 inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 [&amp;.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:border-white/10 dark:bg-black/60 dark:hover:bg-black/80 dark:text-white" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-target="#code-24040feec18e" aria-label="Copy code"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="dark:invert-0 invert" /></button><pre class="language-php" id="code-24040feec18e" data-controller="syntax-highlight"><code class="language-php">&lt;?php

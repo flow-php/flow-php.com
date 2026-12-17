@@ -3,7 +3,7 @@
     "@symfony\/stimulus-bundle\/loader.js": "\/assets\/@symfony\/stimulus-bundle\/loader-IOzBDLu.js",
     "app.js": "\/assets\/app-OW6xsoC.js",
     "bootstrap.js": "\/assets\/bootstrap-E-22B6j.js",
-    "codemirror\/completions\/flow-api.js": "\/assets\/codemirror\/completions\/flow-api-e__w21W.js",
+    "codemirror\/completions\/flow-api.js": "\/assets\/codemirror\/completions\/flow-api-muI9KPT.js",
     "codemirror\/flow_completion.js": "\/assets\/codemirror\/flow_completion-YpFMlGQ.js",
     "codemirror\/flow_tooltips.js": "\/assets\/codemirror\/flow_tooltips-JPQxU1x.js",
     "codemirror\/php_analysis.js": "\/assets\/codemirror\/php_analysis-0U8i7yV.js",
@@ -212,6 +212,6 @@
     "wasm\/mago\/mago_wasm_bg.wasm": "\/assets\/wasm\/mago\/mago_wasm_bg-7jFOr-1.wasm",
     "wasm\/php.js": "\/assets\/wasm\/php-hf-N67k.js",
     "wasm\/php.wasm": "\/assets\/wasm\/php-r6Jld0r.wasm",
-    "wasm\/tools\/flow.phar": "\/assets\/wasm\/tools\/flow-tpEBDPH.phar",
+    "wasm\/tools\/flow.phar": "\/assets\/wasm\/tools\/flow-DEwM00f.phar",
     "wasm\/vendor\/autoload.php.wasm": "\/assets\/wasm\/vendor\/autoload.php-kB93FO5.wasm"
 }

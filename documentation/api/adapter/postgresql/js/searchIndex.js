@@ -26,6 +26,11 @@ Search.appendIndex(
             "summary": "Create\u0020a\u0020PostgreSQL\u0020cursor\u0020extractor\u0020using\u0020server\u002Dside\u0020cursors\u0020for\u0020memory\u002Defficient\u0020extraction.",
             "url": "namespaces/flow-etl-adapter-postgresql.html#function_from_pgsql_cursor"
         },                {
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\from_pgsql_stream\u0028\u0029",
+            "name": "from_pgsql_stream",
+            "summary": "Create\u0020a\u0020PostgreSQL\u0020extractor\u0020that\u0020streams\u0020the\u0020plain\u0020query\u0020in\u0020chunks.",
+            "url": "namespaces/flow-etl-adapter-postgresql.html#function_from_pgsql_stream"
+        },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\from_pgsql_limit_offset\u0028\u0029",
             "name": "from_pgsql_limit_offset",
             "summary": "Create\u0020a\u0020PostgreSQL\u0020extractor\u0020using\u0020LIMIT\/OFFSET\u0020pagination.",
@@ -390,6 +395,56 @@ Search.appendIndex(
             "name": "withSchema",
             "summary": "",
             "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Extractor-PostgreSqlLimitOffsetExtractor.html#method_withSchema"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Extractor\\PostgreSqlStreamExtractor",
+            "name": "PostgreSqlStreamExtractor",
+            "summary": "",
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Extractor-PostgreSqlStreamExtractor.html"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Extractor\\PostgreSqlStreamExtractor\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Extractor-PostgreSqlStreamExtractor.html#method___construct"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Extractor\\PostgreSqlStreamExtractor\u003A\u003AbatchSize\u0028\u0029",
+            "name": "batchSize",
+            "summary": "",
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Extractor-PostgreSqlStreamExtractor.html#method_batchSize"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Extractor\\PostgreSqlStreamExtractor\u003A\u003Aextract\u0028\u0029",
+            "name": "extract",
+            "summary": "",
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Extractor-PostgreSqlStreamExtractor.html#method_extract"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Extractor\\PostgreSqlStreamExtractor\u003A\u003AisRepeatable\u0028\u0029",
+            "name": "isRepeatable",
+            "summary": "",
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Extractor-PostgreSqlStreamExtractor.html#method_isRepeatable"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Extractor\\PostgreSqlStreamExtractor\u003A\u003Aschema\u0028\u0029",
+            "name": "schema",
+            "summary": "",
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Extractor-PostgreSqlStreamExtractor.html#method_schema"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Extractor\\PostgreSqlStreamExtractor\u003A\u003Astatistics\u0028\u0029",
+            "name": "statistics",
+            "summary": "",
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Extractor-PostgreSqlStreamExtractor.html#method_statistics"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Extractor\\PostgreSqlStreamExtractor\u003A\u003AwithBatchSize\u0028\u0029",
+            "name": "withBatchSize",
+            "summary": "",
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Extractor-PostgreSqlStreamExtractor.html#method_withBatchSize"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Extractor\\PostgreSqlStreamExtractor\u003A\u003AwithMaximum\u0028\u0029",
+            "name": "withMaximum",
+            "summary": "",
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Extractor-PostgreSqlStreamExtractor.html#method_withMaximum"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Extractor\\PostgreSqlStreamExtractor\u003A\u003AwithSchema\u0028\u0029",
+            "name": "withSchema",
+            "summary": "",
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Extractor-PostgreSqlStreamExtractor.html#method_withSchema"
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Extractor\\ReadQuery",
             "name": "ReadQuery",

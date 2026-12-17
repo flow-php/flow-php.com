@@ -168,7 +168,7 @@
         "@lezer/common": "/assets/vendor/@lezer/common/common.index-4xSiebt.js",
         "@codemirror/lang-html": "/assets/vendor/@codemirror/lang-html/lang-html.index-q_nVh46.js",
         "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js",
-        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-e__w21W.js",
+        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-muI9KPT.js",
         "/assets/codemirror/php_analysis.js": "/assets/codemirror/php_analysis-0U8i7yV.js",
         "/assets/wasm/mago/mago_wasm_bg.js": "/assets/wasm/mago/mago_wasm_bg-bZbVWFl.js",
         "@lezer/json": "/assets/vendor/@lezer/json/json.index-0kPU1-G.js",
@@ -277,7 +277,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/vendor/@lezer/common/common.index-4xSiebt.js">
 <link rel="modulepreload" href="/assets/vendor/@codemirror/lang-html/lang-html.index-q_nVh46.js">
 <link rel="modulepreload" href="/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js">
-<link rel="modulepreload" href="/assets/codemirror/completions/flow-api-e__w21W.js">
+<link rel="modulepreload" href="/assets/codemirror/completions/flow-api-muI9KPT.js">
 <link rel="modulepreload" href="/assets/codemirror/php_analysis-0U8i7yV.js">
 <link rel="modulepreload" href="/assets/wasm/mago/mago_wasm_bg-bZbVWFl.js">
 <link rel="modulepreload" href="/assets/vendor/@lezer/json/json.index-0kPU1-G.js">
@@ -1619,12 +1619,12 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 </li>
 <li><a href="#row-by-row-with-next">Row-by-Row with next()</a></li>
 <li><a href="#counting-rows">Counting Rows</a></li>
-<li><a href="#memory-efficiency">Memory Efficiency</a></li>
+<li><a href="#memory">Memory</a></li>
 <li><a href="#resource-cleanup">Resource Cleanup</a></li>
 <li><a href="#batched-processing">Batched Processing</a></li>
-<li><a href="#cursor-vs-fetchall">Cursor vs fetchAll</a></li></ul></div></div>
-<p>Cursors provide memory-efficient iteration over large result sets. Instead of loading all rows into memory, cursors
-fetch rows one at a time using PostgreSQL's server-side cursor mechanism.</p>
+<li><a href="#cursor-vs-fetchall-vs-stream">Cursor vs fetchAll vs stream</a></li></ul></div></div>
+<p>A cursor holds the full result of a query in client memory and converts each row when you read it. For large results,
+use <a href="/documentation/components/libs/postgresql/client-fetching/#stream---large-results">stream()</a>.</p>
 <h2><a id="creating-a-cursor" href="#creating-a-cursor" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Creating a Cursor</h2>
 <div class="relative"><button class="absolute top-3 right-3 inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 [&amp;.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:border-white/10 dark:bg-black/60 dark:hover:bg-black/80 dark:text-white" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-target="#code-3b7a0e001cb3" aria-label="Copy code"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="dark:invert-0 invert" /></button><pre class="language-php" id="code-3b7a0e001cb3" data-controller="syntax-highlight"><code class="language-php">&lt;?php
 
@@ -1636,7 +1636,7 @@ $client = pgsql_client(pgsql_connection('host=localhost dbname=mydb'));
 $cursor = $client-&gt;cursor('SELECT * FROM large_table WHERE active = $1', [true]);
 </code></pre></div>
 <h2><a id="iterating-with-iterate" href="#iterating-with-iterate" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Iterating with iterate()</h2>
-<p>The <code>iterate()</code> method returns a generator that yields rows one at a time:</p>
+<p>The <code>iterate()</code> method returns a generator that yields the rows of the cursor:</p>
 <div class="relative"><button class="absolute top-3 right-3 inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 [&amp;.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:border-white/10 dark:bg-black/60 dark:hover:bg-black/80 dark:text-white" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-target="#code-a2827fd1241d" aria-label="Copy code"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="dark:invert-0 invert" /></button><pre class="language-php" id="code-a2827fd1241d" data-controller="syntax-highlight"><code class="language-php">&lt;?php
 
 function processEvent(array $row): void { /* your code */ }
@@ -1704,14 +1704,14 @@ foreach ($cursor-&gt;map(Event::class, new EventMapper()) as $event) {
 </code></pre></div>
 <h2><a id="row-by-row-with-next" href="#row-by-row-with-next" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Row-by-Row with next()</h2>
 <p>Fetch rows manually with <code>next()</code>:</p>
-<div class="relative"><button class="absolute top-3 right-3 inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 [&amp;.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:border-white/10 dark:bg-black/60 dark:hover:bg-black/80 dark:text-white" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-target="#code-51be2cfc48cd" aria-label="Copy code"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="dark:invert-0 invert" /></button><pre class="language-php" id="code-51be2cfc48cd" data-controller="syntax-highlight"><code class="language-php">&lt;?php
+<div class="relative"><button class="absolute top-3 right-3 inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 [&amp;.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:border-white/10 dark:bg-black/60 dark:hover:bg-black/80 dark:text-white" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-target="#code-bd0eec7a502c" aria-label="Copy code"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="dark:invert-0 invert" /></button><pre class="language-php" id="code-bd0eec7a502c" data-controller="syntax-highlight"><code class="language-php">&lt;?php
 
 $cursor = $client-&gt;cursor('SELECT * FROM users');
 
 while (($row = $cursor-&gt;next()) !== null) {
     echo $row['name'] . "\n";
 
-    // Can break early without fetching remaining rows
+    // the full result is already in client memory: free() releases it
     if ($row['id'] &gt; 1000) {
         break;
     }
@@ -1729,33 +1729,35 @@ foreach ($cursor-&gt;iterate() as $row) {
     // Process rows
 }
 </code></pre></div>
-<h2><a id="memory-efficiency" href="#memory-efficiency" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Memory Efficiency</h2>
-<p>Cursors are essential for processing large datasets:</p>
-<div class="relative"><button class="absolute top-3 right-3 inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 [&amp;.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:border-white/10 dark:bg-black/60 dark:hover:bg-black/80 dark:text-white" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-target="#code-645c6465eb60" aria-label="Copy code"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="dark:invert-0 invert" /></button><pre class="language-php" id="code-645c6465eb60" data-controller="syntax-highlight"><code class="language-php">&lt;?php
+<h2><a id="memory" href="#memory" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Memory</h2>
+<div class="relative"><button class="absolute top-3 right-3 inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 [&amp;.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:border-white/10 dark:bg-black/60 dark:hover:bg-black/80 dark:text-white" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-target="#code-dd3699e1e937" aria-label="Copy code"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="dark:invert-0 invert" /></button><pre class="language-php" id="code-dd3699e1e937" data-controller="syntax-highlight"><code class="language-php">&lt;?php
 
 function processAuditEntry(array $row): void { /* your code */ }
 
-// BAD: Loads all 1 million rows into memory
-$rows = $client-&gt;fetchAll('SELECT * FROM audit_log');
-foreach ($rows as $row) {
+// all rows in client memory, all converted at once
+foreach ($client-&gt;fetchAll('SELECT * FROM audit_log') as $row) {
     processAuditEntry($row);
 }
 
-// GOOD: Processes one row at a time
-$cursor = $client-&gt;cursor('SELECT * FROM audit_log');
-foreach ($cursor-&gt;iterate() as $row) {
+// all rows in client memory, each row converted when you read it
+foreach ($client-&gt;cursor('SELECT * FROM audit_log') as $row) {
+    processAuditEntry($row);
+}
+
+// one chunk of 1,000 rows in client memory
+foreach ($client-&gt;stream('SELECT * FROM audit_log') as $row) {
     processAuditEntry($row);
 }
 </code></pre></div>
 <h2><a id="resource-cleanup" href="#resource-cleanup" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Resource Cleanup</h2>
-<p>Cursors automatically clean up their server-side resources when:</p>
+<p>A cursor frees its result when:</p>
 <ol>
 <li>Iteration completes (all rows consumed)</li>
 <li>The cursor object is garbage collected</li>
 <li>You explicitly call <code>free()</code></li>
 </ol>
 <p>For early termination, call <code>free()</code> to release resources immediately:</p>
-<div class="relative"><button class="absolute top-3 right-3 inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 [&amp;.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:border-white/10 dark:bg-black/60 dark:hover:bg-black/80 dark:text-white" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-target="#code-bfc8136311d4" aria-label="Copy code"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="dark:invert-0 invert" /></button><pre class="language-php" id="code-bfc8136311d4" data-controller="syntax-highlight"><code class="language-php">&lt;?php
+<div class="relative"><button class="absolute top-3 right-3 inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 [&amp;.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:border-white/10 dark:bg-black/60 dark:hover:bg-black/80 dark:text-white" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-target="#code-4b4c590caa85" aria-label="Copy code"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="dark:invert-0 invert" /></button><pre class="language-php" id="code-4b4c590caa85" data-controller="syntax-highlight"><code class="language-php">&lt;?php
 
 $cursor = $client-&gt;cursor('SELECT * FROM large_table');
 
@@ -1763,7 +1765,7 @@ function foundWhat(array $row): bool { /* your code */ return true; }
 
 foreach ($cursor-&gt;iterate() as $row) {
     if (foundWhat($row)) {
-        $cursor-&gt;free();  // Release server resources now
+        $cursor-&gt;free();  // release the result now
         break;
     }
 }
@@ -1793,35 +1795,33 @@ if (count($batch) &gt; 0) {
     processBatch($batch);
 }
 </code></pre></div>
-<h2><a id="cursor-vs-fetchall" href="#cursor-vs-fetchall" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Cursor vs fetchAll</h2>
+<h2><a id="cursor-vs-fetchall-vs-stream" href="#cursor-vs-fetchall-vs-stream" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Cursor vs fetchAll vs stream</h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Memory Usage</th>
-<th>Best For</th>
+<th>Client memory</th>
+<th>Best for</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>fetchAll()</code></td>
-<td>Loads all rows</td>
-<td>Small result sets (&lt; 10k rows)</td>
+<td>All rows, converted at once</td>
+<td>Small results</td>
 </tr>
 <tr>
 <td><code>cursor()</code></td>
-<td>One row at a time</td>
-<td>Large result sets, streaming</td>
+<td>All rows, each converted when read</td>
+<td>Small results, <code>count()</code>, <code>map()</code></td>
+</tr>
+<tr>
+<td><code>stream()</code></td>
+<td>One chunk of 1,000 rows</td>
+<td>Large results, and any result of unknown size</td>
 </tr>
 </tbody>
 </table>
-<p>Use cursors when:</p>
-<ul>
-<li>Processing millions of rows</li>
-<li>Result set size is unpredictable</li>
-<li>Memory constraints are tight</li>
-<li>You can process rows independently</li>
-</ul>
 
 
             <p class="!mt-12 !mb-8 text-sm text-slate-500 dark:text-white/55" data-pagefind-ignore>

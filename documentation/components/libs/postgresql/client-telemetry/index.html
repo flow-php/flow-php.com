@@ -168,7 +168,7 @@
         "@lezer/common": "/assets/vendor/@lezer/common/common.index-4xSiebt.js",
         "@codemirror/lang-html": "/assets/vendor/@codemirror/lang-html/lang-html.index-q_nVh46.js",
         "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js",
-        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-e__w21W.js",
+        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-muI9KPT.js",
         "/assets/codemirror/php_analysis.js": "/assets/codemirror/php_analysis-0U8i7yV.js",
         "/assets/wasm/mago/mago_wasm_bg.js": "/assets/wasm/mago/mago_wasm_bg-bZbVWFl.js",
         "@lezer/json": "/assets/vendor/@lezer/json/json.index-0kPU1-G.js",
@@ -277,7 +277,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/vendor/@lezer/common/common.index-4xSiebt.js">
 <link rel="modulepreload" href="/assets/vendor/@codemirror/lang-html/lang-html.index-q_nVh46.js">
 <link rel="modulepreload" href="/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js">
-<link rel="modulepreload" href="/assets/codemirror/completions/flow-api-e__w21W.js">
+<link rel="modulepreload" href="/assets/codemirror/completions/flow-api-muI9KPT.js">
 <link rel="modulepreload" href="/assets/codemirror/php_analysis-0U8i7yV.js">
 <link rel="modulepreload" href="/assets/wasm/mago/mago_wasm_bg-bZbVWFl.js">
 <link rel="modulepreload" href="/assets/vendor/@lezer/json/json.index-0kPU1-G.js">
@@ -1622,6 +1622,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <li><a href="#query-operations">Query Operations</a></li>
 <li><a href="#transaction-lifecycle">Transaction Lifecycle</a></li>
 <li><a href="#cursor-iteration">Cursor Iteration</a></li>
+<li><a href="#stream-iteration">Stream Iteration</a></li>
 </ul>
 </li>
 <li><a href="#collected-attributes">Collected Attributes</a>
@@ -1812,6 +1813,17 @@ foreach ($cursor-&gt;iterate() as $row) {
     processRow($row);
 }
 // Span completed with row count
+</code></pre></div>
+<h3><a id="stream-iteration" href="#stream-iteration" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Stream Iteration</h3>
+<div class="relative"><button class="absolute top-3 right-3 inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 [&amp;.copied]:before:content-['Copied!'] before:absolute before:-translate-x-20 dark:border-white/10 dark:bg-black/60 dark:hover:bg-black/80 dark:text-white" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-target="#code-8166bad430a9" aria-label="Copy code"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="dark:invert-0 invert" /></button><pre class="language-php" id="code-8166bad430a9" data-controller="syntax-highlight"><code class="language-php">&lt;?php
+
+function processRow(array $row): void { /* your code */ }
+
+foreach ($client-&gt;stream('SELECT * FROM large_table') as $row) {
+    // Span: SELECT large_table (stream), opened on the first row
+    processRow($row);
+}
+// Span completed with row count, also on an early stop or an error
 </code></pre></div>
 <h2><a id="collected-attributes" href="#collected-attributes" class="mr-2" aria-hidden="true" tabindex="-1" title="Permalink">#</a>Collected Attributes</h2>
 <p>Spans include attributes following <a rel="noopener noreferrer" target="_blank" href="https://opentelemetry.io/docs/specs/semconv/database/">OpenTelemetry database semantic conventions</a>:</p>

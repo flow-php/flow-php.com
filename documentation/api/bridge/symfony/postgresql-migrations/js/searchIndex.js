@@ -576,6 +576,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Bridge-Symfony-PostgreSqlBundle-Profiler-ProfilerClient.html#method_setAutoCommit"
         },                {
+            "fqsen": "\\Flow\\Bridge\\Symfony\\PostgreSqlBundle\\Profiler\\ProfilerClient\u003A\u003Astream\u0028\u0029",
+            "name": "stream",
+            "summary": "",
+            "url": "classes/Flow-Bridge-Symfony-PostgreSqlBundle-Profiler-ProfilerClient.html#method_stream"
+        },                {
             "fqsen": "\\Flow\\Bridge\\Symfony\\PostgreSqlBundle\\Profiler\\ProfilerClient\u003A\u003Atransaction\u0028\u0029",
             "name": "transaction",
             "summary": "",
