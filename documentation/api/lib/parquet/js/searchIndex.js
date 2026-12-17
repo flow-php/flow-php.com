@@ -136,6 +136,11 @@ Search.appendIndex(
             "summary": "",
             "url": "namespaces/flow-parquet-binary.html#function_decode_decimal"
         },                {
+            "fqsen": "\\Flow\\Parquet\\Binary\\unpack_bits\u0028\u0029",
+            "name": "unpack_bits",
+            "summary": "",
+            "url": "namespaces/flow-parquet-binary.html#function_unpack_bits"
+        },                {
             "fqsen": "\\Flow\\Parquet\\BinaryReader\\BinaryBufferReader",
             "name": "BinaryBufferReader",
             "summary": "",
@@ -420,6 +425,16 @@ Search.appendIndex(
             "name": "PHP_INT64_MAX",
             "summary": "",
             "url": "classes/Flow-Parquet-Consts.html#constant_PHP_INT64_MAX"
+        },                {
+            "fqsen": "\\Flow\\Parquet\\Data\\AlpDecoder",
+            "name": "AlpDecoder",
+            "summary": "",
+            "url": "classes/Flow-Parquet-Data-AlpDecoder.html"
+        },                {
+            "fqsen": "\\Flow\\Parquet\\Data\\AlpDecoder\u003A\u003Adecode\u0028\u0029",
+            "name": "decode",
+            "summary": "",
+            "url": "classes/Flow-Parquet-Data-AlpDecoder.html#method_decode"
         },                {
             "fqsen": "\\Flow\\Parquet\\Data\\BitWidth",
             "name": "BitWidth",
@@ -3276,6 +3291,26 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Parquet-ParquetFile-Data-Converter-DecimalConverter.html#method_toParquetType"
         },                {
+            "fqsen": "\\Flow\\Parquet\\ParquetFile\\Data\\Converter\\Float16Converter",
+            "name": "Float16Converter",
+            "summary": "",
+            "url": "classes/Flow-Parquet-ParquetFile-Data-Converter-Float16Converter.html"
+        },                {
+            "fqsen": "\\Flow\\Parquet\\ParquetFile\\Data\\Converter\\Float16Converter\u003A\u003AforColumn\u0028\u0029",
+            "name": "forColumn",
+            "summary": "",
+            "url": "classes/Flow-Parquet-ParquetFile-Data-Converter-Float16Converter.html#method_forColumn"
+        },                {
+            "fqsen": "\\Flow\\Parquet\\ParquetFile\\Data\\Converter\\Float16Converter\u003A\u003AfromParquetType\u0028\u0029",
+            "name": "fromParquetType",
+            "summary": "",
+            "url": "classes/Flow-Parquet-ParquetFile-Data-Converter-Float16Converter.html#method_fromParquetType"
+        },                {
+            "fqsen": "\\Flow\\Parquet\\ParquetFile\\Data\\Converter\\Float16Converter\u003A\u003AtoParquetType\u0028\u0029",
+            "name": "toParquetType",
+            "summary": "",
+            "url": "classes/Flow-Parquet-ParquetFile-Data-Converter-Float16Converter.html#method_toParquetType"
+        },                {
             "fqsen": "\\Flow\\Parquet\\ParquetFile\\Data\\Converter\\Int32DateConverter",
             "name": "Int32DateConverter",
             "summary": "",
@@ -3565,6 +3600,16 @@ Search.appendIndex(
             "name": "Encodings",
             "summary": "",
             "url": "classes/Flow-Parquet-ParquetFile-Encodings.html"
+        },                {
+            "fqsen": "\\Flow\\Parquet\\ParquetFile\\Encodings\u003A\u003AfromThrift\u0028\u0029",
+            "name": "fromThrift",
+            "summary": "",
+            "url": "classes/Flow-Parquet-ParquetFile-Encodings.html#method_fromThrift"
+        },                {
+            "fqsen": "\\Flow\\Parquet\\ParquetFile\\Encodings\u003A\u003AALP",
+            "name": "ALP",
+            "summary": "",
+            "url": "classes/Flow-Parquet-ParquetFile-Encodings.html#enumcase_ALP"
         },                {
             "fqsen": "\\Flow\\Parquet\\ParquetFile\\Encodings\u003A\u003ABIT_PACKED",
             "name": "BIT_PACKED",
@@ -4003,7 +4048,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\Parquet\\ParquetFile\\Page\\PageHeader\u003A\u003Aread\u0028\u0029",
             "name": "read",
-            "summary": "The\u0020header\u0020at\u0020the\u0020stream\u0027s\u0020position,\u0020which\u0020is\u0020left\u0020after\u0020it\u003B\u0020null,\u0020the\u0020position\u0020kept,\u0020when\u0020none\u0020is\u0020there.",
+            "summary": "The\u0020header\u0020at\u0020the\u0020stream\u0027s\u0020position,\u0020which\u0020is\u0020left\u0020after\u0020it\u003B\u0020null\u0020at\u0020the\u0020end\u0020of\u0020the\u0020stream.",
             "url": "classes/Flow-Parquet-ParquetFile-Page-PageHeader.html#method_read"
         },                {
             "fqsen": "\\Flow\\Parquet\\ParquetFile\\Page\\PageHeader\u003A\u003AfromThrift\u0028\u0029",
@@ -11520,6 +11565,16 @@ Search.appendIndex(
             "name": "lz4_uncompress",
             "summary": "",
             "url": "namespaces/default.html#function_lz4_uncompress"
+        },                {
+            "fqsen": "\\lz4_compress_frame\u0028\u0029",
+            "name": "lz4_compress_frame",
+            "summary": "",
+            "url": "namespaces/default.html#function_lz4_compress_frame"
+        },                {
+            "fqsen": "\\lz4_uncompress_frame\u0028\u0029",
+            "name": "lz4_uncompress_frame",
+            "summary": "",
+            "url": "namespaces/default.html#function_lz4_uncompress_frame"
         },                {
             "fqsen": "\\zstd_compress\u0028\u0029",
             "name": "zstd_compress",
