@@ -132,7 +132,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Runtime/Executor/AdoptedBatches.php"><a href="files/src-core-etl-src-flow-etl-runtime-executor-adoptedbatches.html"><abbr title="src/core/etl/src/Flow/ETL/Runtime/Executor/AdoptedBatches.php">AdoptedBatches.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">13</span>
+    <span class="phpdocumentor-element-found-in__line">20</span>
 
     </aside>
 
@@ -169,7 +169,8 @@
     <span>
                                 &nbsp;: <abbr title="\Generator">Generator</abbr>&lt;null|<a href="classes/Flow-ETL-IO-Extractor-Signal.html"><abbr title="\Flow\ETL\IO\Extractor\Signal">Signal</abbr></a>, void&gt;    </span>
 </dt>
-<dd>Every batch of $batches in the backend&#039;s storage, a corrupted record as it is; a stop ends $batches.</dd>
+<dd>Every batch of $batches in the backend&#039;s storage with the columns the pushed conjuncts prove not null, a
+corrupted record as it is; a stop ends $batches.</dd>
 
     </dl>
 
@@ -199,14 +200,14 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Runtime/Executor/AdoptedBatches.php"><a href="files/src-core-etl-src-flow-etl-runtime-executor-adoptedbatches.html"><abbr title="src/core/etl/src/Flow/ETL/Runtime/Executor/AdoptedBatches.php">AdoptedBatches.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">15</span>
+    <span class="phpdocumentor-element-found-in__line">22</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-ETL-Values-Column-Backend.html"><abbr title="\Flow\ETL\Values\Column\Backend">Backend</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$backend</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-ETL-Values-Column-Backend.html"><abbr title="\Flow\ETL\Values\Column\Backend">Backend</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$backend</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-ETL-IO-Extractor-Criteria.html"><abbr title="\Flow\ETL\IO\Extractor\Criteria">Criteria</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criteria</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -217,6 +218,13 @@
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$backend</span>
                 : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Flow-ETL-Values-Column-Backend.html"><abbr title="\Flow\ETL\Values\Column\Backend">Backend</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$criteria</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Flow-ETL-IO-Extractor-Criteria.html"><abbr title="\Flow\ETL\IO\Extractor\Criteria">Criteria</abbr></a></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -243,11 +251,12 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Runtime/Executor/AdoptedBatches.php"><a href="files/src-core-etl-src-flow-etl-runtime-executor-adoptedbatches.html"><abbr title="src/core/etl/src/Flow/ETL/Runtime/Executor/AdoptedBatches.php">AdoptedBatches.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">28</span>
+    <span class="phpdocumentor-element-found-in__line">37</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Every batch of $batches in the backend&#039;s storage, a corrupted record as it is; a stop ends $batches.</p>
+        <p class="phpdocumentor-summary">Every batch of $batches in the backend&#039;s storage with the columns the pushed conjuncts prove not null, a
+corrupted record as it is; a stop ends $batches.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>

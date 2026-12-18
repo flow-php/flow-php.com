@@ -135,7 +135,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Operators/Transformer/ScalarFunctionFilterTransformer.php"><a href="files/src-core-etl-src-flow-etl-operators-transformer-scalarfunctionfiltertransformer.html"><abbr title="src/core/etl/src/Flow/ETL/Operators/Transformer/ScalarFunctionFilterTransformer.php">ScalarFunctionFilterTransformer.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">19</span>
+    <span class="phpdocumentor-element-found-in__line">21</span>
 
     </aside>
 
@@ -241,7 +241,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Operators/Transformer/ScalarFunctionFilterTransformer.php"><a href="files/src-core-etl-src-flow-etl-operators-transformer-scalarfunctionfiltertransformer.html"><abbr title="src/core/etl/src/Flow/ETL/Operators/Transformer/ScalarFunctionFilterTransformer.php">ScalarFunctionFilterTransformer.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">25</span>
+    <span class="phpdocumentor-element-found-in__line">28</span>
 
     </aside>
 
@@ -283,14 +283,14 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Operators/Transformer/ScalarFunctionFilterTransformer.php"><a href="files/src-core-etl-src-flow-etl-operators-transformer-scalarfunctionfiltertransformer.html"><abbr title="src/core/etl/src/Flow/ETL/Operators/Transformer/ScalarFunctionFilterTransformer.php">ScalarFunctionFilterTransformer.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">24</span>
+    <span class="phpdocumentor-element-found-in__line">27</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-ETL-Functions-ScalarFunction.html"><abbr title="\Flow\ETL\Functions\ScalarFunction">ScalarFunction</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$function</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|<a href="classes/Flow-ETL-Functions-Evaluation-Filter.html"><abbr title="\Flow\ETL\Functions\Evaluation\Filter">Filter</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$filter</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-ETL-Functions-ScalarFunction.html"><abbr title="\Flow\ETL\Functions\ScalarFunction">ScalarFunction</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$function</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|<a href="classes/Flow-ETL-Functions-Evaluation-Filter.html"><abbr title="\Flow\ETL\Functions\Evaluation\Filter">Filter</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$filter</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|<a href="classes/Flow-ETL-Values-Schema.html"><abbr title="\Flow\ETL\Values\Schema">Schema</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$output</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -311,6 +311,15 @@
                  = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>the predicate bound to the input schema; only bind() sets it</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$output</span>
+                : <span class="phpdocumentor-argument-list__argument__type">null|<a href="classes/Flow-ETL-Values-Schema.html"><abbr title="\Flow\ETL\Values\Schema">Schema</abbr></a></span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>the input schema with the columns the predicate proves not null; null when none</p>
 </section>
 
             </dd>
@@ -336,7 +345,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Operators/Transformer/ScalarFunctionFilterTransformer.php"><a href="files/src-core-etl-src-flow-etl-operators-transformer-scalarfunctionfiltertransformer.html"><abbr title="src/core/etl/src/Flow/ETL/Operators/Transformer/ScalarFunctionFilterTransformer.php">ScalarFunctionFilterTransformer.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">32</span>
+    <span class="phpdocumentor-element-found-in__line">36</span>
 
     </aside>
 
@@ -398,7 +407,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Operators/Transformer/ScalarFunctionFilterTransformer.php"><a href="files/src-core-etl-src-flow-etl-operators-transformer-scalarfunctionfiltertransformer.html"><abbr title="src/core/etl/src/Flow/ETL/Operators/Transformer/ScalarFunctionFilterTransformer.php">ScalarFunctionFilterTransformer.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">45</span>
+    <span class="phpdocumentor-element-found-in__line">56</span>
 
     </aside>
 
@@ -440,7 +449,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Operators/Transformer/ScalarFunctionFilterTransformer.php"><a href="files/src-core-etl-src-flow-etl-operators-transformer-scalarfunctionfiltertransformer.html"><abbr title="src/core/etl/src/Flow/ETL/Operators/Transformer/ScalarFunctionFilterTransformer.php">ScalarFunctionFilterTransformer.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">37</span>
+    <span class="phpdocumentor-element-found-in__line">47</span>
 
     </aside>
 
@@ -495,7 +504,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Operators/Transformer/ScalarFunctionFilterTransformer.php"><a href="files/src-core-etl-src-flow-etl-operators-transformer-scalarfunctionfiltertransformer.html"><abbr title="src/core/etl/src/Flow/ETL/Operators/Transformer/ScalarFunctionFilterTransformer.php">ScalarFunctionFilterTransformer.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">50</span>
+    <span class="phpdocumentor-element-found-in__line">65</span>
 
     </aside>
 

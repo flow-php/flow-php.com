@@ -6636,6 +6636,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-ETL-Functions-Evaluation-Filter.html#method_describe"
         },                {
+            "fqsen": "\\Flow\\ETL\\Functions\\Evaluation\\Filter\u003A\u003Anarrow\u0028\u0029",
+            "name": "narrow",
+            "summary": "\u0024input\u0020with\u0020each\u0020column\u0020made\u0020not\u0020nullable\u0020when\u0020a\u0020predicate\u0020cannot\u0020be\u0020TRUE\u0020for\u0020a\u0020null\u0020in\u0020it.",
+            "url": "classes/Flow-ETL-Functions-Evaluation-Filter.html#method_narrow"
+        },                {
             "fqsen": "\\Flow\\ETL\\Functions\\Evaluation\\Filter\u003A\u003Afilter\u0028\u0029",
             "name": "filter",
             "summary": "The\u0020rows\u0020every\u0020predicate\u0020is\u0020TRUE\u0020for,\u0020in\u0020order\u003B\u0020a\u0020source\u0020may\u0020have\u0020applied\u0020the\u0020ones\u0020it\u0020answers\u0020before.",
@@ -22478,7 +22483,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\ETL\\Runtime\\Executor\\AdoptedBatches\u003A\u003Aof\u0028\u0029",
             "name": "of",
-            "summary": "Every\u0020batch\u0020of\u0020\u0024batches\u0020in\u0020the\u0020backend\u0027s\u0020storage,\u0020a\u0020corrupted\u0020record\u0020as\u0020it\u0020is\u003B\u0020a\u0020stop\u0020ends\u0020\u0024batches.",
+            "summary": "Every\u0020batch\u0020of\u0020\u0024batches\u0020in\u0020the\u0020backend\u0027s\u0020storage\u0020with\u0020the\u0020columns\u0020the\u0020pushed\u0020conjuncts\u0020prove\u0020not\u0020null,\u0020a\ncorrupted\u0020record\u0020as\u0020it\u0020is\u003B\u0020a\u0020stop\u0020ends\u0020\u0024batches.",
             "url": "classes/Flow-ETL-Runtime-Executor-AdoptedBatches.html#method_of"
         },                {
             "fqsen": "\\Flow\\ETL\\Runtime\\Executor\\BranchFiber",
