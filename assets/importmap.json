@@ -8,7 +8,7 @@
         "type": "js"
     },
     "\/assets\/@symfony\/stimulus-bundle\/controllers.js": {
-        "path": "\/assets\/@symfony\/stimulus-bundle\/controllers-ogolhUu.js",
+        "path": "\/assets\/@symfony\/stimulus-bundle\/controllers-__tYvPD.js",
         "type": "js"
     },
     "\/assets\/controllers\/mermaid_controller.js": {
@@ -19,72 +19,12 @@
         "path": "\/assets\/services\/mermaid-OLeE9CY.js",
         "type": "js"
     },
-    "\/assets\/controllers\/playground_share_controller.js": {
-        "path": "\/assets\/controllers\/playground_share_controller-tGR33Jq.js",
-        "type": "js"
-    },
-    "\/assets\/services\/snippet-fingerprint.js": {
-        "path": "\/assets\/services\/snippet-fingerprint-7Nyp-G3.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/playground_run_controller.js": {
-        "path": "\/assets\/controllers\/playground_run_controller-eqoGGPz.js",
-        "type": "js"
-    },
     "\/assets\/controllers\/tag_filter_controller.js": {
         "path": "\/assets\/controllers\/tag_filter_controller-ICm1cj8.js",
         "type": "js"
     },
-    "\/assets\/controllers\/code_editor_controller.js": {
-        "path": "\/assets\/controllers\/code_editor_controller-atodT9O.js",
-        "type": "js"
-    },
-    "\/assets\/codemirror\/themes\/theme-flow.js": {
-        "path": "\/assets\/codemirror\/themes\/theme-flow-QZhyWcU.js",
-        "type": "js"
-    },
-    "\/assets\/codemirror\/flow_completion.js": {
-        "path": "\/assets\/codemirror\/flow_completion-YpFMlGQ.js",
-        "type": "js"
-    },
-    "\/assets\/codemirror\/completions\/flow-api.js": {
-        "path": "\/assets\/codemirror\/completions\/flow-api-NmfqiUc.js",
-        "type": "js"
-    },
-    "\/assets\/codemirror\/php_analysis.js": {
-        "path": "\/assets\/codemirror\/php_analysis-0U8i7yV.js",
-        "type": "js"
-    },
-    "\/assets\/codemirror\/flow_tooltips.js": {
-        "path": "\/assets\/codemirror\/flow_tooltips-JPQxU1x.js",
-        "type": "js"
-    },
-    "\/assets\/prismjs\/themes\/prism-flow.css": {
-        "path": "\/assets\/prismjs\/themes\/prism-flow-tGsR9_e.css",
-        "type": "css"
-    },
-    "\/assets\/models\/Violation.js": {
-        "path": "\/assets\/models\/Violation-TJaHAyc.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/playground_format_controller.js": {
-        "path": "\/assets\/controllers\/playground_format_controller-33OJubh.js",
-        "type": "js"
-    },
-    "\/assets\/services\/mago.js": {
-        "path": "\/assets\/services\/mago-mLgYHu5.js",
-        "type": "js"
-    },
-    "\/assets\/wasm\/mago\/mago_wasm_bg.js": {
-        "path": "\/assets\/wasm\/mago\/mago_wasm_bg-bZbVWFl.js",
-        "type": "js"
-    },
     "\/assets\/controllers\/work_shop_confetti_controller.js": {
         "path": "\/assets\/controllers\/work_shop_confetti_controller-luccA3W.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/playground_tabs_controller.js": {
-        "path": "\/assets\/controllers\/playground_tabs_controller--ZxW_DT.js",
         "type": "js"
     },
     "\/assets\/controllers\/clipboard_controller.js": {
@@ -119,24 +59,8 @@
         "path": "\/assets\/controllers\/menu_close_controller-B-U7vPt.js",
         "type": "js"
     },
-    "\/assets\/controllers\/playground_reset_controller.js": {
-        "path": "\/assets\/controllers\/playground_reset_controller-eJhdHTc.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/wasm_controller.js": {
-        "path": "\/assets\/controllers\/wasm_controller-UvsFQfg.js",
-        "type": "js"
-    },
     "\/assets\/controllers\/image_swap_controller.js": {
         "path": "\/assets\/controllers\/image_swap_controller-wiRF4vT.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/syntax_highlight_controller.js": {
-        "path": "\/assets\/controllers\/syntax_highlight_controller-CjrPSS-.js",
-        "type": "js"
-    },
-    "\/assets\/prismjs\/plugins\/autolinker\/autolinker.js": {
-        "path": "\/assets\/prismjs\/plugins\/autolinker\/autolinker-76U5XKY.js",
         "type": "js"
     },
     "\/assets\/controllers\/playground_help_controller.js": {
@@ -147,20 +71,8 @@
         "path": "\/assets\/controllers\/playground_output_controller-KfeAqVJ.js",
         "type": "js"
     },
-    "\/assets\/controllers\/playground_controller.js": {
-        "path": "\/assets\/controllers\/playground_controller-vHptp0w.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/playground_upload_controller.js": {
-        "path": "\/assets\/controllers\/playground_upload_controller-v4lPhbf.js",
-        "type": "js"
-    },
     "\/assets\/controllers\/work_shop_checkout_controller.js": {
         "path": "\/assets\/controllers\/work_shop_checkout_controller-RhJAlMy.js",
-        "type": "js"
-    },
-    "\/assets\/controllers\/playground_workspace_controller.js": {
-        "path": "\/assets\/controllers\/playground_workspace_controller-PC-T5JT.js",
         "type": "js"
     },
     "\/assets\/controllers\/code_tabs_controller.js": {
@@ -179,16 +91,108 @@
         "path": "\/assets\/controllers\/work_shop_carousel_controller-DpTzOo0.js",
         "type": "js"
     },
-    "\/assets\/controllers\/playground_storage_controller.js": {
-        "path": "\/assets\/controllers\/playground_storage_controller-RvOGjdt.js",
-        "type": "js"
-    },
     "\/assets\/controllers\/work_shop_order_controller.js": {
         "path": "\/assets\/controllers\/work_shop_order_controller-8cPpFkx.js",
         "type": "js"
     },
     "\/assets\/controllers\/outbound_link_controller.js": {
         "path": "\/assets\/controllers\/outbound_link_controller-VZYR5g6.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/code_viewer_controller.js": {
+        "path": "\/assets\/controllers\/code_viewer_controller-ipRdNLB.js",
+        "type": "js"
+    },
+    "\/assets\/codemirror\/themes\/theme-flow.js": {
+        "path": "\/assets\/codemirror\/themes\/theme-flow-KlIPhra.js",
+        "type": "js"
+    },
+    "\/assets\/codemirror\/use_imports_fold.js": {
+        "path": "\/assets\/codemirror\/use_imports_fold-387dBv2.js",
+        "type": "js"
+    },
+    "\/assets\/codemirror\/languages.js": {
+        "path": "\/assets\/codemirror\/languages-C0HO4ND.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_share_controller.js": {
+        "path": "\/assets\/controllers\/playground_share_controller-wCHNWWO.js",
+        "type": "js"
+    },
+    "\/assets\/services\/snippet-fingerprint.js": {
+        "path": "\/assets\/services\/snippet-fingerprint-7Nyp-G3.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_run_controller.js": {
+        "path": "\/assets\/controllers\/playground_run_controller-DLWxHL9.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/code_editor_controller.js": {
+        "path": "\/assets\/controllers\/code_editor_controller-IzazzOQ.js",
+        "type": "js"
+    },
+    "\/assets\/codemirror\/editor_setup.js": {
+        "path": "\/assets\/codemirror\/editor_setup-2hPJ6qN.js",
+        "type": "js"
+    },
+    "\/assets\/codemirror\/flow_completion.js": {
+        "path": "\/assets\/codemirror\/flow_completion-YpFMlGQ.js",
+        "type": "js"
+    },
+    "\/assets\/codemirror\/completions\/flow-api.js": {
+        "path": "\/assets\/codemirror\/completions\/flow-api-NmfqiUc.js",
+        "type": "js"
+    },
+    "\/assets\/codemirror\/php_analysis.js": {
+        "path": "\/assets\/codemirror\/php_analysis-0U8i7yV.js",
+        "type": "js"
+    },
+    "\/assets\/codemirror\/flow_tooltips.js": {
+        "path": "\/assets\/codemirror\/flow_tooltips-WPbKKLW.js",
+        "type": "js"
+    },
+    "\/assets\/models\/Violation.js": {
+        "path": "\/assets\/models\/Violation-TJaHAyc.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_format_controller.js": {
+        "path": "\/assets\/controllers\/playground_format_controller-C9Rbr8I.js",
+        "type": "js"
+    },
+    "\/assets\/services\/mago.js": {
+        "path": "\/assets\/services\/mago-mLgYHu5.js",
+        "type": "js"
+    },
+    "\/assets\/wasm\/mago\/mago_wasm_bg.js": {
+        "path": "\/assets\/wasm\/mago\/mago_wasm_bg-bZbVWFl.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_tabs_controller.js": {
+        "path": "\/assets\/controllers\/playground_tabs_controller-jpsFVng.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_reset_controller.js": {
+        "path": "\/assets\/controllers\/playground_reset_controller-kG4KSM4.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/wasm_controller.js": {
+        "path": "\/assets\/controllers\/wasm_controller-tGMwZDm.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_controller.js": {
+        "path": "\/assets\/controllers\/playground_controller-nxcL8is.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_upload_controller.js": {
+        "path": "\/assets\/controllers\/playground_upload_controller-2e60EfU.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_workspace_controller.js": {
+        "path": "\/assets\/controllers\/playground_workspace_controller-tRuIj8P.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/playground_storage_controller.js": {
+        "path": "\/assets\/controllers\/playground_storage_controller-KvGUDIW.js",
         "type": "js"
     },
     "@symfony\/stimulus-bundle": {
@@ -211,38 +215,6 @@
         "path": "\/assets\/vendor\/clipboard\/clipboard.index-vq49f2q.js",
         "type": "js"
     },
-    "prismjs": {
-        "path": "\/assets\/vendor\/prismjs\/prismjs.index-Eyghh27.js",
-        "type": "js"
-    },
-    "prismjs\/themes\/prism.min.css": {
-        "path": "\/assets\/vendor\/prismjs\/themes\/prism.min-FpjheNG.css",
-        "type": "css"
-    },
-    "prismjs\/themes\/prism-okaidia.min.css": {
-        "path": "\/assets\/vendor\/prismjs\/themes\/prism-okaidia.min-CAabYWE.css",
-        "type": "css"
-    },
-    "prismjs\/plugins\/autoloader\/prism-autoloader.js": {
-        "path": "\/assets\/vendor\/prismjs\/plugins\/autoloader\/prism-autoloader-OKm2jGV.js",
-        "type": "js"
-    },
-    "prismjs\/components\/prism-bash.min.js": {
-        "path": "\/assets\/vendor\/prismjs\/components\/prism-bash.min-Il0Tvks.js",
-        "type": "js"
-    },
-    "prismjs\/components\/prism-markup-templating.min.js": {
-        "path": "\/assets\/vendor\/prismjs\/components\/prism-markup-templating.min-tpVAO3j.js",
-        "type": "js"
-    },
-    "prismjs\/components\/prism-php.min.js": {
-        "path": "\/assets\/vendor\/prismjs\/components\/prism-php.min-VHTiR_P.js",
-        "type": "js"
-    },
-    "prismjs\/components\/prism-json.min.js": {
-        "path": "\/assets\/vendor\/prismjs\/components\/prism-json.min-z4spwdI.js",
-        "type": "js"
-    },
     "flowbite": {
         "path": "\/assets\/vendor\/flowbite\/flowbite.index-LVSetA2.js",
         "type": "js"
@@ -258,14 +230,6 @@
     "flowbite\/dist\/flowbite.min.css": {
         "path": "\/assets\/vendor\/flowbite\/dist\/flowbite.min-jce53wr.css",
         "type": "css"
-    },
-    "prismjs\/components\/prism-csv.min.js": {
-        "path": "\/assets\/vendor\/prismjs\/components\/prism-csv.min-h2C1rZS.js",
-        "type": "js"
-    },
-    "prismjs\/components\/prism-yaml.min.js": {
-        "path": "\/assets\/vendor\/prismjs\/components\/prism-yaml.min-dd0af8T.js",
-        "type": "js"
     },
     "@panzoom\/panzoom": {
         "path": "\/assets\/vendor\/@panzoom\/panzoom\/panzoom.index-zYuQtrl.js",
@@ -391,8 +355,24 @@
         "path": "\/assets\/vendor\/@polar-sh\/checkout\/embed-u3lR-su.js",
         "type": "js"
     },
-    "prismjs\/components\/prism-sql.min.js": {
-        "path": "\/assets\/vendor\/prismjs\/components\/prism-sql.min-2tg5YMO.js",
+    "@codemirror\/legacy-modes\/mode\/shell": {
+        "path": "\/assets\/vendor\/@codemirror\/legacy-modes\/mode\/shell-o3ADpMs.js",
+        "type": "js"
+    },
+    "@codemirror\/legacy-modes\/mode\/yaml": {
+        "path": "\/assets\/vendor\/@codemirror\/legacy-modes\/mode\/yaml-r6GKbeB.js",
+        "type": "js"
+    },
+    "@codemirror\/legacy-modes\/mode\/toml": {
+        "path": "\/assets\/vendor\/@codemirror\/legacy-modes\/mode\/toml-RFrsNaj.js",
+        "type": "js"
+    },
+    "@codemirror\/legacy-modes\/mode\/properties": {
+        "path": "\/assets\/vendor\/@codemirror\/legacy-modes\/mode\/properties-qURUpTY.js",
+        "type": "js"
+    },
+    "@codemirror\/legacy-modes\/mode\/sql": {
+        "path": "\/assets\/vendor\/@codemirror\/legacy-modes\/mode\/sql-3ORRWt6.js",
         "type": "js"
     }
 }
