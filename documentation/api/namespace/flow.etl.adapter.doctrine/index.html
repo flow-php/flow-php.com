@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, minimum-scale=1.0">
+
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('theme');
+                var resolved = stored === 'light' || stored === 'dark'
+                    ? stored
+                    : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                if (resolved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                } else {
+                    document.documentElement.removeAttribute('data-theme');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <title>Flow\ETL\Adapter\Doctrine - API - Flow PHP</title>
+    <meta property="og:title" content="Flow\ETL\Adapter\Doctrine - API - Flow PHP" />
+    <meta name="twitter:title" content="Flow\ETL\Adapter\Doctrine - API - Flow PHP" >
+
+    <meta name="description" content="Flow\ETL\Adapter\Doctrine - API documentation - Documentation - API">
+    <meta property="og:description" content="Flow\ETL\Adapter\Doctrine - API documentation - Documentation - API">
+    <meta name="twitter:description" content="Flow\ETL\Adapter\Doctrine - API documentation - Documentation - API">
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://flow-php.com/documentation/api/namespace/flow.etl.adapter.doctrine/" />
+    <link rel="canonical" href="https://flow-php.com/documentation/api/namespace/flow.etl.adapter.doctrine/" />
+            <meta property="og:image" content="https://flow-php.com/assets/images/banner-h9UIkAV.png" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:alt" content="Flow PHP - Unified data processing framework" />
+        <meta name="twitter:image" content="https://flow-php.com/assets/images/banner-h9UIkAV.png">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://flow-php.com/documentation/api/namespace/flow.etl.adapter.doctrine/" />
+    <meta name="twitter:site" content="@norbert_tech" />
+    <meta name="twitter:creator" content="@norbert_tech" />
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-touch-icon-GQU6Z-D.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32-A1HCG8D.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicons/favicon-16x16-URwVEjp.png">
+    <link rel="shortcut icon" href="/assets/images/favicons/favicon-20CYhd9.ico">
+
+    <link rel="alternate" type="application/rss+xml" title="Flow PHP Blog" href="https://flow-php.com/rss.xml">
+
+    <link rel="preload" fetchpriority="high" href="/assets/vendor/@fontsource-variable/geist/files/geist-latin-wght-normal-fE8Pnk7.woff2" as="font" crossorigin>
+
+            <style>@font-face{font-family:'Geist Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url("/assets/vendor/@fontsource-variable/geist/files/geist-vietnamese-wght-normal-JqyVZCE.woff2") format('woff2-variations');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Geist Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url("/assets/vendor/@fontsource-variable/geist/files/geist-latin-ext-wght-normal-yUJG_9Z.woff2") format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Geist Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url("/assets/vendor/@fontsource-variable/geist/files/geist-latin-wght-normal-fE8Pnk7.woff2") format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Paper Mono Variable';font-style:normal;font-display:swap;font-weight:100 800;src:url("/assets/vendor/@fontsource-variable/paper-mono/files/paper-mono-latin-wght-normal-VrJqMUX.woff2") format('woff2-variations')}</style>
+        <link rel="stylesheet" href="/assets/styles/app-B5leKZQ.css">
+    
+            <script src="/posthog.js"></script>
+    
+            <script>
+            (function () {
+                function resolvedTheme() {
+                    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+                }
+
+                function pushGiscusTheme(theme) {
+                    document.querySelectorAll('iframe.giscus-frame').forEach(function (iframe) {
+                        iframe.contentWindow.postMessage(
+                            { giscus: { setConfig: { theme: theme } } },
+                            'https://giscus.app'
+                        );
+                    });
+                }
+
+                window.addEventListener('message', function (event) {
+                    if (event.origin !== 'https://giscus.app') return;
+                    if (!event.data || !event.data.giscus) return;
+                    pushGiscusTheme(resolvedTheme());
+                });
+
+                document.addEventListener('theme:changed', function (event) {
+                    pushGiscusTheme((event.detail && event.detail.resolved) || resolvedTheme());
+                });
+            })();
+        </script>
+        
+<script type="importmap">
+{
+    "imports": {
+        "app": "/assets/app-OW6xsoC.js",
+        "/assets/bootstrap.js": "/assets/bootstrap-E-22B6j.js",
+        "htmx.org": "/assets/vendor/htmx.org/htmx.org.index-MMJ-Lx2.js",
+        "flowbite": "/assets/vendor/flowbite/flowbite.index-LVSetA2.js",
+        "@symfony/stimulus-bundle": "/assets/@symfony/stimulus-bundle/loader-IOzBDLu.js",
+        "@popperjs/core": "/assets/vendor/@popperjs/core/core.index-u58qDur.js",
+        "flowbite-datepicker": "/assets/vendor/flowbite-datepicker/flowbite-datepicker.index-Rg3Zc7m.js",
+        "@hotwired/stimulus": "/assets/vendor/@hotwired/stimulus/stimulus.index-ryewcoo.js",
+        "/assets/@symfony/stimulus-bundle/controllers.js": "/assets/@symfony/stimulus-bundle/controllers-5ngduMF.js",
+        "/assets/controllers/mermaid_controller.js": "/assets/controllers/mermaid_controller-mjKuVpm.js",
+        "/assets/controllers/list_filter_controller.js": "/assets/controllers/list_filter_controller-viOoUU7.js",
+        "/assets/controllers/tag_filter_controller.js": "/assets/controllers/tag_filter_controller-ICm1cj8.js",
+        "/assets/controllers/work_shop_confetti_controller.js": "/assets/controllers/work_shop_confetti_controller-luccA3W.js",
+        "/assets/controllers/clipboard_controller.js": "/assets/controllers/clipboard_controller-qHX2xQO.js",
+        "/assets/controllers/work_shop_nav_controller.js": "/assets/controllers/work_shop_nav_controller-P4NNV_l.js",
+        "/assets/controllers/scroll_to_top_controller.js": "/assets/controllers/scroll_to_top_controller-V_-K1x8.js",
+        "/assets/controllers/all_links_external_controller.js": "/assets/controllers/all_links_external_controller-KBSwIQX.js",
+        "/assets/controllers/type_tooltip_controller.js": "/assets/controllers/type_tooltip_controller-BgXvTKE.js",
+        "/assets/controllers/toc_controller.js": "/assets/controllers/toc_controller-GneqUZk.js",
+        "/assets/controllers/site_search_controller.js": "/assets/controllers/site_search_controller-tKw4g0n.js",
+        "/assets/controllers/theme_switch_controller.js": "/assets/controllers/theme_switch_controller-Kt1ch0D.js",
+        "/assets/controllers/menu_close_controller.js": "/assets/controllers/menu_close_controller-B-U7vPt.js",
+        "/assets/controllers/image_swap_controller.js": "/assets/controllers/image_swap_controller-wiRF4vT.js",
+        "/assets/controllers/playground_help_controller.js": "/assets/controllers/playground_help_controller-PfBKhCd.js",
+        "/assets/controllers/playground_output_controller.js": "/assets/controllers/playground_output_controller-KfeAqVJ.js",
+        "/assets/controllers/function_filter_controller.js": "/assets/controllers/function_filter_controller-7dYMSLk.js",
+        "/assets/controllers/work_shop_checkout_controller.js": "/assets/controllers/work_shop_checkout_controller-RhJAlMy.js",
+        "/assets/controllers/code_tabs_controller.js": "/assets/controllers/code_tabs_controller-CuusSoc.js",
+        "/assets/controllers/reading_progress_controller.js": "/assets/controllers/reading_progress_controller-oYQVjqF.js",
+        "/assets/controllers/turnstile_controller.js": "/assets/controllers/turnstile_controller-84rwXmY.js",
+        "/assets/controllers/work_shop_carousel_controller.js": "/assets/controllers/work_shop_carousel_controller-DpTzOo0.js",
+        "/assets/controllers/work_shop_order_controller.js": "/assets/controllers/work_shop_order_controller-8cPpFkx.js",
+        "/assets/controllers/outbound_link_controller.js": "/assets/controllers/outbound_link_controller-VZYR5g6.js",
+        "/assets/controllers/code_viewer_controller.js": "/assets/controllers/code_viewer_controller-CchM1dn.js",
+        "@panzoom/panzoom": "/assets/vendor/@panzoom/panzoom/panzoom.index-zYuQtrl.js",
+        "/assets/services/mermaid.js": "/assets/services/mermaid-OLeE9CY.js",
+        "clipboard": "/assets/vendor/clipboard/clipboard.index-vq49f2q.js",
+        "@polar-sh/checkout/embed": "/assets/vendor/@polar-sh/checkout/embed-u3lR-su.js",
+        "@codemirror/view": "/assets/vendor/@codemirror/view/view.index-v0s2S_k.js",
+        "@codemirror/state": "/assets/vendor/@codemirror/state/state.index-fE7iA2B.js",
+        "@codemirror/language": "/assets/vendor/@codemirror/language/language.index-XZYiYLy.js",
+        "/assets/codemirror/themes/theme-flow.js": "/assets/codemirror/themes/theme-flow-tPalhJO.js",
+        "/assets/codemirror/use_imports_fold.js": "/assets/codemirror/use_imports_fold-387dBv2.js",
+        "/assets/codemirror/languages.js": "/assets/codemirror/languages-C0HO4ND.js",
+        "style-mod": "/assets/vendor/style-mod/style-mod.index-WI5q8X8.js",
+        "w3c-keyname": "/assets/vendor/w3c-keyname/w3c-keyname.index-VgEic4Z.js",
+        "crelt": "/assets/vendor/crelt/crelt.index-ACeKD_4.js",
+        "@marijn/find-cluster-break": "/assets/vendor/@marijn/find-cluster-break/find-cluster-break.index-Zd8pHJN.js",
+        "@lezer/common": "/assets/vendor/@lezer/common/common.index-4xSiebt.js",
+        "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js",
+        "/assets/search/symbol_scorer.js": "/assets/search/symbol_scorer-L97BZ8L.js",
+        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-SwDSDWn.js",
+        "/assets/codemirror/php_signature.js": "/assets/codemirror/php_signature-KNtTUyU.js",
+        "/assets/codemirror/flow_tooltips.js": "/assets/codemirror/flow_tooltips-AUXBIMo.js",
+        "/assets/codemirror/php_analysis.js": "/assets/codemirror/php_analysis-DEHbeMv.js",
+        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-6OVql33.js",
+        "/assets/controllers/playground_share_controller.js": "/assets/controllers/playground_share_controller-wCHNWWO.js",
+        "/assets/services/snippet-fingerprint.js": "/assets/services/snippet-fingerprint-7Nyp-G3.js",
+        "/assets/controllers/playground_run_controller.js": "/assets/controllers/playground_run_controller-DLWxHL9.js",
+        "/assets/controllers/code_editor_controller.js": "/assets/controllers/code_editor_controller-IzazzOQ.js",
+        "/assets/codemirror/editor_setup.js": "/assets/codemirror/editor_setup-2hPJ6qN.js",
+        "/assets/codemirror/flow_completion.js": "/assets/codemirror/flow_completion-FDHnMH7.js",
+        "/assets/models/Violation.js": "/assets/models/Violation-TJaHAyc.js",
+        "/assets/controllers/playground_format_controller.js": "/assets/controllers/playground_format_controller-C9Rbr8I.js",
+        "/assets/services/mago.js": "/assets/services/mago-mLgYHu5.js",
+        "/assets/wasm/mago/mago_wasm_bg.js": "/assets/wasm/mago/mago_wasm_bg-bZbVWFl.js",
+        "/assets/controllers/playground_tabs_controller.js": "/assets/controllers/playground_tabs_controller-jpsFVng.js",
+        "/assets/controllers/playground_reset_controller.js": "/assets/controllers/playground_reset_controller-kG4KSM4.js",
+        "/assets/controllers/wasm_controller.js": "/assets/controllers/wasm_controller-tGMwZDm.js",
+        "/assets/controllers/playground_controller.js": "/assets/controllers/playground_controller-nxcL8is.js",
+        "/assets/controllers/playground_upload_controller.js": "/assets/controllers/playground_upload_controller-2e60EfU.js",
+        "/assets/controllers/playground_workspace_controller.js": "/assets/controllers/playground_workspace_controller-tRuIj8P.js",
+        "/assets/controllers/playground_storage_controller.js": "/assets/controllers/playground_storage_controller-KvGUDIW.js",
+        "@fontsource-variable/cabin/index.min.css": "data:application/javascript,document.head.appendChild(Object.assign(document.createElement(`link`),{rel:`stylesheet`,href:`/assets/vendor/@fontsource-variable/cabin/index.min-HUx63Ml.css`}))",
+        "flowbite/dist/flowbite.min.css": "data:application/javascript,document.head.appendChild(Object.assign(document.createElement(`link`),{rel:`stylesheet`,href:`/assets/vendor/flowbite/dist/flowbite.min-jce53wr.css`}))",
+        "lz-string": "/assets/vendor/lz-string/lz-string.index-QQqkOQQ.js",
+        "codemirror": "/assets/vendor/codemirror/codemirror.index-i5gN7NY.js",
+        "@codemirror/commands": "/assets/vendor/@codemirror/commands/commands.index-ux6qkyg.js",
+        "@codemirror/search": "/assets/vendor/@codemirror/search/search.index-7wUoYdp.js",
+        "@codemirror/autocomplete": "/assets/vendor/@codemirror/autocomplete/autocomplete.index-u3mfrBv.js",
+        "@codemirror/lint": "/assets/vendor/@codemirror/lint/lint.index-MYEdyqJ.js",
+        "@codemirror/lang-php": "/assets/vendor/@codemirror/lang-php/lang-php.index-X60qOsp.js",
+        "@lezer/php": "/assets/vendor/@lezer/php/php.index-Uj2wJas.js",
+        "@codemirror/lang-html": "/assets/vendor/@codemirror/lang-html/lang-html.index-q_nVh46.js",
+        "@lezer/lr": "/assets/vendor/@lezer/lr/lr.index-eI80HMN.js",
+        "@lezer/html": "/assets/vendor/@lezer/html/html.index-BIF4BAL.js",
+        "@codemirror/lang-css": "/assets/vendor/@codemirror/lang-css/lang-css.index-uUbbvXB.js",
+        "@codemirror/lang-javascript": "/assets/vendor/@codemirror/lang-javascript/lang-javascript.index-eMTCw5f.js",
+        "@lezer/css": "/assets/vendor/@lezer/css/css.index-ryPFqnN.js",
+        "@lezer/javascript": "/assets/vendor/@lezer/javascript/javascript.index-pJPn2D_.js",
+        "@codemirror/theme-one-dark": "/assets/vendor/@codemirror/theme-one-dark/theme-one-dark.index-M3Q0t8h.js",
+        "@codemirror/lang-json": "/assets/vendor/@codemirror/lang-json/lang-json.index--4APutc.js",
+        "@lezer/json": "/assets/vendor/@lezer/json/json.index-0kPU1-G.js",
+        "@codemirror/lang-xml": "/assets/vendor/@codemirror/lang-xml/lang-xml.index-1uh06um.js",
+        "@lezer/xml": "/assets/vendor/@lezer/xml/xml.index-mrqaff9.js",
+        "@codemirror/legacy-modes/mode/shell": "/assets/vendor/@codemirror/legacy-modes/mode/shell-o3ADpMs.js",
+        "@codemirror/legacy-modes/mode/yaml": "/assets/vendor/@codemirror/legacy-modes/mode/yaml-r6GKbeB.js",
+        "@codemirror/legacy-modes/mode/toml": "/assets/vendor/@codemirror/legacy-modes/mode/toml-RFrsNaj.js",
+        "@codemirror/legacy-modes/mode/properties": "/assets/vendor/@codemirror/legacy-modes/mode/properties-qURUpTY.js",
+        "@codemirror/legacy-modes/mode/sql": "/assets/vendor/@codemirror/legacy-modes/mode/sql-3ORRWt6.js",
+        "@fontsource-variable/geist/index.min.css": "data:application/javascript,document.head.appendChild(Object.assign(document.createElement(`link`),{rel:`stylesheet`,href:`/assets/vendor/@fontsource-variable/geist/index.min-_V-pCOX.css`}))",
+        "@fontsource-variable/paper-mono/index.min.css": "data:application/javascript,document.head.appendChild(Object.assign(document.createElement(`link`),{rel:`stylesheet`,href:`/assets/vendor/@fontsource-variable/paper-mono/index.min-QtIzsR7.css`}))"
+    }
+}
+</script><script>
+if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (function () {
+    const script = document.createElement('script');
+    script.src = 'https://ga.jspm.io/npm:es-module-shims@1.10.0/dist/es-module-shims.js';
+    if (document.currentScript?.nonce) script.nonce = document.currentScript.nonce;
+    script.setAttribute('crossorigin', 'anonymous');
+    script.setAttribute('integrity', 'sha384-ie1x72Xck445i0j4SlNJ5W5iGeL3Dpa0zD48MZopgWsjNB/lt60SuG1iduZGNnJn');
+    document.head.appendChild(script);
+})();
+</script>
+<link rel="modulepreload" href="/assets/app-OW6xsoC.js">
+<link rel="modulepreload" href="/assets/bootstrap-E-22B6j.js">
+<link rel="modulepreload" href="/assets/vendor/htmx.org/htmx.org.index-MMJ-Lx2.js">
+<link rel="modulepreload" href="/assets/vendor/flowbite/flowbite.index-LVSetA2.js">
+<link rel="modulepreload" href="/assets/@symfony/stimulus-bundle/loader-IOzBDLu.js">
+<link rel="modulepreload" href="/assets/vendor/@popperjs/core/core.index-u58qDur.js">
+<link rel="modulepreload" href="/assets/vendor/flowbite-datepicker/flowbite-datepicker.index-Rg3Zc7m.js">
+<link rel="modulepreload" href="/assets/vendor/@hotwired/stimulus/stimulus.index-ryewcoo.js">
+<link rel="modulepreload" href="/assets/@symfony/stimulus-bundle/controllers-5ngduMF.js">
+<link rel="modulepreload" href="/assets/controllers/mermaid_controller-mjKuVpm.js">
+<link rel="modulepreload" href="/assets/controllers/list_filter_controller-viOoUU7.js">
+<link rel="modulepreload" href="/assets/controllers/tag_filter_controller-ICm1cj8.js">
+<link rel="modulepreload" href="/assets/controllers/work_shop_confetti_controller-luccA3W.js">
+<link rel="modulepreload" href="/assets/controllers/clipboard_controller-qHX2xQO.js">
+<link rel="modulepreload" href="/assets/controllers/work_shop_nav_controller-P4NNV_l.js">
+<link rel="modulepreload" href="/assets/controllers/scroll_to_top_controller-V_-K1x8.js">
+<link rel="modulepreload" href="/assets/controllers/all_links_external_controller-KBSwIQX.js">
+<link rel="modulepreload" href="/assets/controllers/type_tooltip_controller-BgXvTKE.js">
+<link rel="modulepreload" href="/assets/controllers/toc_controller-GneqUZk.js">
+<link rel="modulepreload" href="/assets/controllers/site_search_controller-tKw4g0n.js">
+<link rel="modulepreload" href="/assets/controllers/theme_switch_controller-Kt1ch0D.js">
+<link rel="modulepreload" href="/assets/controllers/menu_close_controller-B-U7vPt.js">
+<link rel="modulepreload" href="/assets/controllers/image_swap_controller-wiRF4vT.js">
+<link rel="modulepreload" href="/assets/controllers/playground_help_controller-PfBKhCd.js">
+<link rel="modulepreload" href="/assets/controllers/playground_output_controller-KfeAqVJ.js">
+<link rel="modulepreload" href="/assets/controllers/function_filter_controller-7dYMSLk.js">
+<link rel="modulepreload" href="/assets/controllers/work_shop_checkout_controller-RhJAlMy.js">
+<link rel="modulepreload" href="/assets/controllers/code_tabs_controller-CuusSoc.js">
+<link rel="modulepreload" href="/assets/controllers/reading_progress_controller-oYQVjqF.js">
+<link rel="modulepreload" href="/assets/controllers/turnstile_controller-84rwXmY.js">
+<link rel="modulepreload" href="/assets/controllers/work_shop_carousel_controller-DpTzOo0.js">
+<link rel="modulepreload" href="/assets/controllers/work_shop_order_controller-8cPpFkx.js">
+<link rel="modulepreload" href="/assets/controllers/outbound_link_controller-VZYR5g6.js">
+<link rel="modulepreload" href="/assets/controllers/code_viewer_controller-CchM1dn.js">
+<link rel="modulepreload" href="/assets/vendor/@panzoom/panzoom/panzoom.index-zYuQtrl.js">
+<link rel="modulepreload" href="/assets/services/mermaid-OLeE9CY.js">
+<link rel="modulepreload" href="/assets/vendor/clipboard/clipboard.index-vq49f2q.js">
+<link rel="modulepreload" href="/assets/vendor/@polar-sh/checkout/embed-u3lR-su.js">
+<link rel="modulepreload" href="/assets/vendor/@codemirror/view/view.index-v0s2S_k.js">
+<link rel="modulepreload" href="/assets/vendor/@codemirror/state/state.index-fE7iA2B.js">
+<link rel="modulepreload" href="/assets/vendor/@codemirror/language/language.index-XZYiYLy.js">
+<link rel="modulepreload" href="/assets/codemirror/themes/theme-flow-tPalhJO.js">
+<link rel="modulepreload" href="/assets/codemirror/use_imports_fold-387dBv2.js">
+<link rel="modulepreload" href="/assets/codemirror/languages-C0HO4ND.js">
+<link rel="modulepreload" href="/assets/vendor/style-mod/style-mod.index-WI5q8X8.js">
+<link rel="modulepreload" href="/assets/vendor/w3c-keyname/w3c-keyname.index-VgEic4Z.js">
+<link rel="modulepreload" href="/assets/vendor/crelt/crelt.index-ACeKD_4.js">
+<link rel="modulepreload" href="/assets/vendor/@marijn/find-cluster-break/find-cluster-break.index-Zd8pHJN.js">
+<link rel="modulepreload" href="/assets/vendor/@lezer/common/common.index-4xSiebt.js">
+<link rel="modulepreload" href="/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js">
+<script type="module">import 'app';</script>
+    </head>
+<body class="scroll-smooth bg-[#e8eef7] text-slate-900 dark:bg-black dark:text-white" data-environment="prod"
+      data-controller="outbound-link" data-action="click->outbound-link#report auxclick->outbound-link#report">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-orange-100 focus:px-3 focus:py-2 focus:text-white">
+        Skip to content
+    </a>
+
+        <header data-ph-capture-attribute-link-location="header" class="sticky top-0 z-50 border-b border-slate-200 bg-[#e8eef7]/80 backdrop-blur-md supports-[backdrop-filter]:bg-[#e8eef7]/65 dark:border-white/10 dark:bg-black/70 dark:supports-[backdrop-filter]:bg-black/55">
+    <div class="px-4 lg:px-8 xl:px-12 flex h-16 items-center justify-between gap-4">
+        <a href="/" class="shrink-0 inline-flex items-center" aria-label="Flow PHP - home">
+            <img src="/assets/images/logo-PtSB5V-.svg" alt="" width="146" height="40" class="h-7 w-auto lg:h-9 dark:invert-0 invert">
+        </a>
+
+        <button type="button" popovertarget="search-modal" popovertargetaction="show" data-search-trigger="button"
+                class="hidden lg:inline-flex shrink-0 items-center gap-3 rounded-lg border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-3 py-2 text-sm text-slate-500 hover:text-slate-700 transition-colors xl:min-w-[10rem] 2xl:min-w-[18rem] dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/60 dark:hover:text-white/85"
+                aria-label="Search">
+            <img src="/assets/images/icons/search-wMOXTM_.svg" alt="" width="16" height="16" class="opacity-70 dark:invert-0 invert">
+            <span class="hidden xl:block flex-1 text-left">Search</span>
+            <kbd data-search-shortcut class="hidden 2xl:inline-flex h-5 items-center rounded border border-slate-300 bg-white/60 px-1.5 text-[10px] font-mono text-slate-500 dark:border-white/15 dark:bg-black/40 dark:text-white/55">Ctrl K</kbd>
+        </button>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-sm">
+                                                        <a href="/documentation/"
+                   class="rounded-md px-2 2xl:px-3 py-2 whitespace-nowrap font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06] transition-colors no-underline !text-slate-900 bg-slate-100 dark:!text-white dark:bg-white/[0.08] "
+                   aria-current="page">
+                    Docs
+                </a>
+                                            <a href="/guides/"
+                   class="rounded-md px-2 2xl:px-3 py-2 whitespace-nowrap font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06] transition-colors no-underline  "
+                   >
+                    Guides
+                </a>
+                                            <a href="/playground/"
+                   class="rounded-md px-2 2xl:px-3 py-2 whitespace-nowrap font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06] transition-colors no-underline  "
+                   >
+                    Playground
+                </a>
+                                            <a href="/examples/"
+                   class="rounded-md px-2 2xl:px-3 py-2 whitespace-nowrap font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06] transition-colors no-underline  "
+                   >
+                    Examples
+                </a>
+                                            <a href="/work-shop/"
+                   class="rounded-md px-2 2xl:px-3 py-2 whitespace-nowrap font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06] transition-colors no-underline  nav-glow"
+                   >
+                    Work-Shop
+                </a>
+                                            <a href="/blog/"
+                   class="rounded-md px-2 2xl:px-3 py-2 whitespace-nowrap font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06] transition-colors no-underline  "
+                   >
+                    Blog
+                </a>
+                    </nav>
+
+        <div class="hidden lg:flex items-center gap-2">
+            <a href="/sponsor/"
+               class="hidden xl:inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06] no-underline">
+                <img src="/assets/images/icons/heart-clWdHKy.svg" alt="" width="16" height="16" class="shrink-0">
+                Sponsor
+            </a>
+            <a href="https://discord.gg/5dNXfQyACW" target="_blank" rel="noopener"
+               aria-label="Discord (opens in new tab)"
+               class="inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06] no-underline">
+                <img src="/assets/images/icons/discord-zE3tvkn.svg" alt="" width="18" height="18" class="dark:invert-0 invert">
+            </a>
+            <a href="https://github.com/flow-php/flow" target="_blank" rel="noopener"
+               aria-label="Repository on GitHub (opens in new tab)"
+               class="inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06] no-underline">
+                <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="18" height="18" class="dark:invert-0 invert">
+            </a>
+
+            
+    <div class="relative" data-controller="theme-switch">
+        <button type="button"
+                aria-label="Theme"
+                aria-haspopup="menu"
+                data-action="click->theme-switch#toggle"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/75 dark:hover:text-white dark:hover:bg-white/[0.06] no-underline transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="hidden" data-theme-switch-target="currentIcon" data-theme-icon="light" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="hidden" data-theme-switch-target="currentIcon" data-theme-icon="dark" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="hidden" data-theme-switch-target="currentIcon" data-theme-icon="system" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <path d="M8 21h8M12 17v4"/>
+            </svg>
+        </button>
+
+        <div data-theme-switch-target="menu"
+             role="menu"
+             class="hidden absolute right-0 top-full mt-2 z-50 min-w-[10rem] rounded-lg border border-slate-200 bg-white shadow-lg p-1 text-sm dark:border-white/10 dark:bg-[#1b1925] dark:shadow-2xl">
+                            <button type="button"
+                        role="menuitemradio"
+                        aria-checked="false"
+                        data-theme-switch-target="option"
+                        data-theme-option="light"
+                        data-action="click->theme-switch#select"
+                        class="group flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-slate-700 hover:bg-slate-100 hover:text-slate-900 data-[active=true]:bg-slate-100 data-[active=true]:text-slate-900 dark:text-white/80 dark:hover:bg-white/[0.06] dark:hover:text-white dark:data-[active=true]:bg-white/[0.08] dark:data-[active=true]:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500 group-hover:text-slate-700 group-data-[active=true]:text-orange-200 dark:text-white/65 dark:group-hover:text-white dark:group-data-[active=true]:text-orange-100" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                    </svg>
+                    <span class="flex-1">Light</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="hidden group-data-[active=true]:block text-orange-200 dark:text-orange-100" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                </button>
+                            <button type="button"
+                        role="menuitemradio"
+                        aria-checked="false"
+                        data-theme-switch-target="option"
+                        data-theme-option="dark"
+                        data-action="click->theme-switch#select"
+                        class="group flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-slate-700 hover:bg-slate-100 hover:text-slate-900 data-[active=true]:bg-slate-100 data-[active=true]:text-slate-900 dark:text-white/80 dark:hover:bg-white/[0.06] dark:hover:text-white dark:data-[active=true]:bg-white/[0.08] dark:data-[active=true]:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500 group-hover:text-slate-700 group-data-[active=true]:text-orange-200 dark:text-white/65 dark:group-hover:text-white dark:group-data-[active=true]:text-orange-100" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                    <span class="flex-1">Dark</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="hidden group-data-[active=true]:block text-orange-200 dark:text-orange-100" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                </button>
+                            <button type="button"
+                        role="menuitemradio"
+                        aria-checked="false"
+                        data-theme-switch-target="option"
+                        data-theme-option="system"
+                        data-action="click->theme-switch#select"
+                        class="group flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-slate-700 hover:bg-slate-100 hover:text-slate-900 data-[active=true]:bg-slate-100 data-[active=true]:text-slate-900 dark:text-white/80 dark:hover:bg-white/[0.06] dark:hover:text-white dark:data-[active=true]:bg-white/[0.08] dark:data-[active=true]:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500 group-hover:text-slate-700 group-data-[active=true]:text-orange-200 dark:text-white/65 dark:group-hover:text-white dark:group-data-[active=true]:text-orange-100" aria-hidden="true">
+                        <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+                    </svg>
+                    <span class="flex-1">System</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="hidden group-data-[active=true]:block text-orange-200 dark:text-orange-100" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                </button>
+                    </div>
+    </div>
+        </div>
+
+        <div class="lg:hidden flex items-center gap-1">
+            <button type="button" popovertarget="search-modal" popovertargetaction="show" data-search-trigger="mobile_button"
+                    aria-label="Search"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 dark:text-white dark:hover:bg-white/[0.06]">
+                <img src="/assets/images/icons/search-wMOXTM_.svg" alt="" width="20" height="20" class="dark:invert-0 invert">
+            </button>
+            <button popovertarget="mobile-nav" popovertargetaction="show"
+                    aria-label="Open menu"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 dark:text-white dark:hover:bg-white/[0.06]">
+                <img src="/assets/images/icons/menu-d_5Fv3q.svg" alt="" width="24" height="24" class="dark:invert-0 invert">
+            </button>
+        </div>
+
+        <nav popover id="mobile-nav" data-ph-capture-attribute-link-location="header" aria-label="Mobile" class="lg:hidden fixed inset-0 m-0 w-screen h-[100dvh] max-h-none max-w-none overflow-y-auto overscroll-contain bg-[#e8eef7] text-slate-900 dark:bg-black dark:text-white">
+            <div class="flex h-16 items-center justify-between px-4 sm:px-6 border-b border-slate-200 dark:border-white/10">
+                <span class="font-semibold tracking-wide">Menu</span>
+                <button popovertarget="mobile-nav" popovertargetaction="hide"
+                        aria-label="Close menu"
+                        class="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 dark:text-white dark:hover:bg-white/[0.06]">
+                    <img src="/assets/images/icons/close-HX7Ery8.svg" alt="" width="24" height="24" class="dark:invert-0 invert">
+                </button>
+            </div>
+            <div class="px-4 sm:px-6 py-6 space-y-6">
+                <ul class="space-y-1 text-base">
+                                                                <li>
+                            <a href="/documentation/"
+                               class="flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-slate-900 hover:bg-slate-100 dark:text-white dark:hover:bg-white/[0.06] no-underline ">
+                                <img src="/assets/images/icons/checklist-SrzUQHL.svg" alt="" width="20" height="20" class="opacity-75 dark:invert-0 invert">
+                                Docs
+                            </a>
+                        </li>
+                                            <li>
+                            <a href="/guides/"
+                               class="flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-slate-900 hover:bg-slate-100 dark:text-white dark:hover:bg-white/[0.06] no-underline ">
+                                <img src="/assets/images/icons/file-Ao4r6Yy.svg" alt="" width="20" height="20" class="opacity-75 dark:invert-0 invert">
+                                Guides
+                            </a>
+                        </li>
+                                            <li>
+                            <a href="/playground/"
+                               class="flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-slate-900 hover:bg-slate-100 dark:text-white dark:hover:bg-white/[0.06] no-underline ">
+                                <img src="/assets/images/icons/play-s9i7uvr.svg" alt="" width="20" height="20" class="opacity-75 dark:invert-0 invert">
+                                Playground
+                            </a>
+                        </li>
+                                            <li>
+                            <a href="/examples/"
+                               class="flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-slate-900 hover:bg-slate-100 dark:text-white dark:hover:bg-white/[0.06] no-underline ">
+                                <img src="/assets/images/icons/code-XZ8i28N.svg" alt="" width="20" height="20" class="opacity-75 dark:invert-0 invert">
+                                Examples
+                            </a>
+                        </li>
+                                            <li>
+                            <a href="/work-shop/"
+                               class="flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-slate-900 hover:bg-slate-100 dark:text-white dark:hover:bg-white/[0.06] no-underline nav-glow">
+                                <img src="/assets/images/icons/cart-KLfF-tC.svg" alt="" width="20" height="20" class="opacity-75 dark:invert-0 invert">
+                                Work-Shop
+                            </a>
+                        </li>
+                                            <li>
+                            <a href="/blog/"
+                               class="flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-slate-900 hover:bg-slate-100 dark:text-white dark:hover:bg-white/[0.06] no-underline ">
+                                <img src="/assets/images/icons/pencil-IDmnCyX.svg" alt="" width="20" height="20" class="opacity-75 dark:invert-0 invert">
+                                Blog
+                            </a>
+                        </li>
+                                            <li>
+                            <a href="/sponsor/"
+                               class="flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-slate-900 hover:bg-slate-100 dark:text-white dark:hover:bg-white/[0.06] no-underline ">
+                                <img src="/assets/images/icons/heart-clWdHKy.svg" alt="" width="20" height="20" class="opacity-75 ">
+                                Sponsor
+                            </a>
+                        </li>
+                                    </ul>
+
+                <div class="pt-6 border-t border-slate-200 dark:border-white/10 space-y-1">
+                    <p class="px-3 mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-white/50">Theme</p>
+                    <div class="px-3">
+                        
+    <div data-controller="theme-switch"
+         role="radiogroup"
+         aria-label="Theme"
+         class="grid grid-cols-3 gap-1 rounded-lg border border-slate-200 bg-white p-1 dark:border-white/10 dark:bg-white/[0.04]">
+                    <button type="button"
+                    role="radio"
+                    aria-checked="false"
+                    data-theme-switch-target="option"
+                    data-theme-option="light"
+                    data-action="click->theme-switch#select"
+                    class="group inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 data-[active=true]:bg-orange-100 data-[active=true]:text-white data-[active=true]:hover:bg-orange-200 dark:text-white/80 dark:hover:bg-white/[0.06] dark:hover:text-white dark:data-[active=true]:bg-orange-100 dark:data-[active=true]:text-white dark:data-[active=true]:hover:bg-orange-200 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                </svg>
+                Light
+            </button>
+                    <button type="button"
+                    role="radio"
+                    aria-checked="false"
+                    data-theme-switch-target="option"
+                    data-theme-option="dark"
+                    data-action="click->theme-switch#select"
+                    class="group inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 data-[active=true]:bg-orange-100 data-[active=true]:text-white data-[active=true]:hover:bg-orange-200 dark:text-white/80 dark:hover:bg-white/[0.06] dark:hover:text-white dark:data-[active=true]:bg-orange-100 dark:data-[active=true]:text-white dark:data-[active=true]:hover:bg-orange-200 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                Dark
+            </button>
+                    <button type="button"
+                    role="radio"
+                    aria-checked="false"
+                    data-theme-switch-target="option"
+                    data-theme-option="system"
+                    data-action="click->theme-switch#select"
+                    class="group inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 data-[active=true]:bg-orange-100 data-[active=true]:text-white data-[active=true]:hover:bg-orange-200 dark:text-white/80 dark:hover:bg-white/[0.06] dark:hover:text-white dark:data-[active=true]:bg-orange-100 dark:data-[active=true]:text-white dark:data-[active=true]:hover:bg-orange-200 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+                </svg>
+                System
+            </button>
+            </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-slate-200 dark:border-white/10 space-y-1">
+                    <p class="px-3 mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-white/50">Community</p>
+                    <a href="https://github.com/flow-php/flow" target="_blank" rel="noopener"
+                       class="flex items-center gap-3 rounded-lg px-3 py-3 text-slate-700 hover:bg-slate-100 dark:text-white/85 dark:hover:bg-white/[0.06] no-underline">
+                        <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="20" height="20" class="opacity-75 dark:invert-0 invert">
+                        Repository
+                    </a>
+                    <a href="https://github.com/orgs/flow-php/projects/1" target="_blank" rel="noopener"
+                       class="flex items-center gap-3 rounded-lg px-3 py-3 text-slate-700 hover:bg-slate-100 dark:text-white/85 dark:hover:bg-white/[0.06] no-underline">
+                        <img src="/assets/images/icons/date-Y5U_QuI.svg" alt="" width="20" height="20" class="opacity-75 dark:invert-0 invert">
+                        Roadmap
+                    </a>
+                    <a href="https://discord.gg/5dNXfQyACW" target="_blank" rel="noopener"
+                       class="flex items-center gap-3 rounded-lg px-3 py-3 text-slate-700 hover:bg-slate-100 dark:text-white/85 dark:hover:bg-white/[0.06] no-underline">
+                        <img src="/assets/images/icons/discord-zE3tvkn.svg" alt="" width="20" height="20" class="opacity-75 dark:invert-0 invert">
+                        Discord
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<div popover id="search-modal"
+     class="search-overlay"
+     data-controller="site-search"
+     data-site-search-bundle-path-value="/pagefind/"
+     data-site-search-issue-url-value="https://github.com/flow-php/flow/issues/new">
+    <div class="search-panel" role="dialog" aria-label="Search">
+        <div class="search-input-row">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" class="search-input" placeholder="Search functions, classes, docs, guides..."
+                   aria-label="Search" aria-controls="search-results" autocomplete="off" spellcheck="false"
+                   data-site-search-target="input"
+                   data-action="input->site-search#search keydown->site-search#navigate">
+            <button type="button" popovertarget="search-modal" popovertargetaction="hide" class="search-esc" aria-label="Close search"><kbd class="search-kbd hidden sm:inline">Esc</kbd><svg class="sm:hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div class="search-tabs" role="tablist" aria-label="Search scope" data-site-search-target="tabs">
+            <button type="button" role="tab" class="search-tab" aria-selected="true" data-scope="All" data-action="site-search#selectScope">All<span class="search-tab-count" data-count></span></button>
+            <button type="button" role="tab" class="search-tab" aria-selected="false" data-scope="DSL" data-action="site-search#selectScope">DSL<span class="search-tab-count" data-count></span></button>
+            <button type="button" role="tab" class="search-tab" aria-selected="false" data-scope="API" data-action="site-search#selectScope">API<span class="search-tab-count" data-count></span></button>
+            <button type="button" role="tab" class="search-tab" aria-selected="false" data-scope="Docs" data-action="site-search#selectScope">Docs<span class="search-tab-count" data-count></span></button>
+            <button type="button" role="tab" class="search-tab" aria-selected="false" data-scope="Guides" data-action="site-search#selectScope">Guides<span class="search-tab-count" data-count></span></button>
+            <button type="button" role="tab" class="search-tab" aria-selected="false" data-scope="Examples" data-action="site-search#selectScope">Examples<span class="search-tab-count" data-count></span></button>
+            <button type="button" role="tab" class="search-tab" aria-selected="false" data-scope="Blog" data-action="site-search#selectScope">Blog<span class="search-tab-count" data-count></span></button>
+        </div>
+        <div id="search-results" class="search-results" role="listbox" aria-label="Search results"
+             data-site-search-target="results"
+             data-action="click->site-search#open scroll->site-search#loadMore"></div>
+        <div class="search-footer" data-site-search-target="footer">
+            <span><kbd class="search-kbd">&uarr;</kbd><kbd class="search-kbd">&darr;</kbd> move</span>
+            <span><kbd class="search-kbd">Enter</kbd> open</span>
+            <span><kbd class="search-kbd">Tab</kbd> next scope</span>
+            <span class="search-summary" data-site-search-target="summary"></span>
+        </div>
+    </div>
+
+    <template data-site-search-target="groupTemplate">
+        <div class="search-group" role="presentation">
+            <span data-label></span>
+            <button type="button" class="search-show-all" data-show-all hidden></button>
+        </div>
+    </template>
+    <template data-site-search-target="pageTemplate">
+        <a class="search-row" role="option" aria-selected="false" data-row>
+            <span class="search-row-main">
+                <span class="search-row-title" data-title></span>
+                <span class="search-row-excerpt" data-excerpt></span>
+            </span>
+            <span class="search-row-where" data-where></span>
+            <span class="search-row-enter">Enter</span>
+        </a>
+    </template>
+    <template data-site-search-target="symbolTemplate">
+        <a class="search-row" role="option" aria-selected="false" data-row data-result data-kind="symbol">
+            <span class="search-badge" data-badge></span>
+            <span class="search-row-main">
+                <span class="search-row-title search-signature font-mono font-normal" data-title></span>
+                <span class="search-row-sub font-mono" data-namespace></span>
+            </span>
+            <span class="search-row-where" data-where></span>
+            <span class="search-row-enter">Enter</span>
+        </a>
+    </template>
+    <template data-site-search-target="recentTemplate">
+        <button type="button" class="search-row search-recent" role="option" aria-selected="false" data-row data-recent>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span data-term></span>
+        </button>
+    </template>
+    <template data-site-search-target="jumpTemplate">
+        <div class="search-group" role="presentation"><span>Jump to</span></div>
+        <a class="search-row" role="option" aria-selected="false" data-row href="/documentation/quick-start/"><span class="search-row-main"><span class="search-row-title">Quick start</span></span><span class="search-row-where">Docs</span><span class="search-row-enter">Enter</span></a>
+        <a class="search-row" role="option" aria-selected="false" data-row href="/documentation/api/namespace/flow.etl.dsl/"><span class="search-row-main"><span class="search-row-title">DSL reference</span></span><span class="search-row-where">API</span><span class="search-row-enter">Enter</span></a>
+        <a class="search-row" role="option" aria-selected="false" data-row href="/guides/"><span class="search-row-main"><span class="search-row-title">All guides</span></span><span class="search-row-where">Guides</span><span class="search-row-enter">Enter</span></a>
+    </template>
+    <template data-site-search-target="zeroTemplate">
+        <div class="search-zero">
+            <h3 class="search-zero-title" data-title></h3>
+            <p>Try fewer words, or a function name such as <span class="font-mono">from_csv</span>.</p>
+            <p>Is a page missing? <a data-issue target="_blank" rel="noopener">Open an issue</a></p>
+        </div>
+    </template>
+    <template data-site-search-target="errorTemplate">
+        <p class="search-error">Search could not load. Reload the page to try again.</p>
+    </template>
+</div>
+
+    <main id="main">
+        
+        <svg class="hidden" aria-hidden="true"><symbol id="api-tree-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol></svg>
+
+<div data-controller="function-filter" data-action="hashchange@window->function-filter#reveal">
+<nav popover id="docs-mobile-nav" aria-label="Reference"
+     class="lg:hidden fixed inset-0 m-0 w-screen h-[100dvh] max-h-none max-w-none overflow-y-auto overscroll-contain bg-[#e8eef7] text-slate-900 dark:bg-black dark:text-white">
+    <div class="sticky top-0 z-10 flex h-16 items-center justify-between px-4 sm:px-6 border-b border-slate-200 bg-[#e8eef7]/90 backdrop-blur dark:border-white/10 dark:bg-black/90">
+        <span class="font-semibold tracking-wide">Reference</span>
+        <button type="button" popovertarget="docs-mobile-nav" popovertargetaction="hide"
+                aria-label="Close documentation menu"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 dark:text-white dark:hover:bg-white/[0.06]">
+            <img src="/assets/images/icons/close-HX7Ery8.svg" alt="" width="24" height="24" class="dark:invert-0 invert">
+        </button>
+    </div>
+    <div class="px-4 sm:px-6 py-6 space-y-10">
+
+<div class="api-tree" data-api-tree>
+        <a href="/documentation/api/package/flow-php/etl-adapter-doctrine/" class="api-tree-package" data-api-nav-package>flow-<wbr>php/<wbr>etl-<wbr>adapter-<wbr>doctrine</a><div class="api-tree-tabs" data-api-nav-tabs>
+            <a href="/documentation/api/package/flow-php/etl-adapter-doctrine/" class="api-tree-tab" data-api-nav-tab="types">API <small>47</small></a>
+            <a href="/documentation/api/namespace/flow.etl.adapter.doctrine/" class="api-tree-tab" aria-current="true" data-api-nav-tab="functions">DSL <small>21</small></a>
+        </div><ul class="space-y-0.5 mb-2" data-api-nav-function-namespaces><li><a href="/documentation/api/namespace/flow.etl.adapter.doctrine/" class="api-tree-row" aria-current="page"><span class="truncate font-mono text-xs">Flow\ETL\Adapter\Doctrine</span><small>21</small></a></li></ul><p class="api-tree-title" title="Flow\ETL\Adapter\Doctrine" data-api-nav-heading>Doctrine</p><p class="api-tree-label">Groups</p>
+        <ul class="space-y-0.5" data-api-nav-function-groups><li><a href="?group=extractors#group_extractors" class="api-tree-row" data-hx-boost="false" data-action="function-filter#select" data-function-filter-group-param="extractors" data-function-filter-target="link"><span class="truncate">Extractors</span><small>7</small></a></li><li><a href="?group=helpers#group_helpers" class="api-tree-row" data-hx-boost="false" data-action="function-filter#select" data-function-filter-group-param="helpers" data-function-filter-target="link"><span class="truncate">Helpers</span><small>10</small></a></li><li><a href="?group=loaders#group_loaders" class="api-tree-row" data-hx-boost="false" data-action="function-filter#select" data-function-filter-group-param="loaders" data-function-filter-target="link"><span class="truncate">Loaders</span><small>4</small></a></li></ul><p class="api-tree-label">Namespaces</p>
+        <ul class="space-y-0.5" data-api-nav-children><li><a href="/documentation/api/namespace/flow.etl.adapter.doctrine.foundation/" class="api-tree-row"><span class="truncate">Foundation</span><small>1</small><svg class="tag-filter-chevron -rotate-90"><use href="#api-tree-chevron"/></svg></a></li><li><a href="/documentation/api/namespace/flow.etl.adapter.doctrine.io/" class="api-tree-row"><span class="truncate">IO</span><small>43</small><svg class="tag-filter-chevron -rotate-90"><use href="#api-tree-chevron"/></svg></a></li><li><a href="/documentation/api/namespace/flow.etl.adapter.doctrine.values/" class="api-tree-row"><span class="truncate">Values</span><small>3</small><svg class="tag-filter-chevron -rotate-90"><use href="#api-tree-chevron"/></svg></a></li></ul></div>
+    </div>
+</nav>
+
+<section class="px-4 sm:px-6 lg:px-8 xl:px-12 mt-6 mb-12" data-hx-boost="true">
+    <div class="grid grid-cols-1 lg:grid-cols-[16rem_minmax(0,1fr)_14rem] xl:grid-cols-[18rem_minmax(0,1fr)_16rem] gap-8 lg:gap-10">
+
+        <aside class="hidden lg:block lg:order-1">
+            <nav aria-label="flow-php/etl-adapter-doctrine namespaces" class="api-tree-sticky">
+                <h2 class="px-2.5 mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-white/50">
+                    Reference
+                </h2>
+                
+<div class="api-tree" data-api-tree>
+        <a href="/documentation/api/package/flow-php/etl-adapter-doctrine/" class="api-tree-package" data-api-nav-package>flow-<wbr>php/<wbr>etl-<wbr>adapter-<wbr>doctrine</a><div class="api-tree-tabs" data-api-nav-tabs>
+            <a href="/documentation/api/package/flow-php/etl-adapter-doctrine/" class="api-tree-tab" data-api-nav-tab="types">API <small>47</small></a>
+            <a href="/documentation/api/namespace/flow.etl.adapter.doctrine/" class="api-tree-tab" aria-current="true" data-api-nav-tab="functions">DSL <small>21</small></a>
+        </div><ul class="space-y-0.5 mb-2" data-api-nav-function-namespaces><li><a href="/documentation/api/namespace/flow.etl.adapter.doctrine/" class="api-tree-row" aria-current="page"><span class="truncate font-mono text-xs">Flow\ETL\Adapter\Doctrine</span><small>21</small></a></li></ul><p class="api-tree-title" title="Flow\ETL\Adapter\Doctrine" data-api-nav-heading>Doctrine</p><p class="api-tree-label">Groups</p>
+        <ul class="space-y-0.5" data-api-nav-function-groups><li><a href="?group=extractors#group_extractors" class="api-tree-row" data-hx-boost="false" data-action="function-filter#select" data-function-filter-group-param="extractors" data-function-filter-target="link"><span class="truncate">Extractors</span><small>7</small></a></li><li><a href="?group=helpers#group_helpers" class="api-tree-row" data-hx-boost="false" data-action="function-filter#select" data-function-filter-group-param="helpers" data-function-filter-target="link"><span class="truncate">Helpers</span><small>10</small></a></li><li><a href="?group=loaders#group_loaders" class="api-tree-row" data-hx-boost="false" data-action="function-filter#select" data-function-filter-group-param="loaders" data-function-filter-target="link"><span class="truncate">Loaders</span><small>4</small></a></li></ul><p class="api-tree-label">Namespaces</p>
+        <ul class="space-y-0.5" data-api-nav-children><li><a href="/documentation/api/namespace/flow.etl.adapter.doctrine.foundation/" class="api-tree-row"><span class="truncate">Foundation</span><small>1</small><svg class="tag-filter-chevron -rotate-90"><use href="#api-tree-chevron"/></svg></a></li><li><a href="/documentation/api/namespace/flow.etl.adapter.doctrine.io/" class="api-tree-row"><span class="truncate">IO</span><small>43</small><svg class="tag-filter-chevron -rotate-90"><use href="#api-tree-chevron"/></svg></a></li><li><a href="/documentation/api/namespace/flow.etl.adapter.doctrine.values/" class="api-tree-row"><span class="truncate">Values</span><small>3</small><svg class="tag-filter-chevron -rotate-90"><use href="#api-tree-chevron"/></svg></a></li></ul></div>
+            </nav>
+        </aside>
+
+        <article class="order-1 lg:order-2 min-w-0">
+            <div class="lg:hidden mb-6" data-pagefind-ignore>
+    <button type="button" popovertarget="docs-mobile-nav" popovertargetaction="show"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85">
+        <img src="/assets/images/icons/menu-d_5Fv3q.svg" alt="" width="16" height="16" class="opacity-80 dark:invert-0 invert">
+        Browse reference
+    </button>
+</div>
+
+            <nav aria-label="Breadcrumb" class="mb-3" data-api-breadcrumb>
+    <ol class="api-breadcrumb"><li><a href="/documentation/api/">Reference</a></li><li><a href="/documentation/api/package/flow-php/etl-adapter-doctrine/">flow-php/etl-adapter-doctrine</a></li><li><span>Flow</span></li><li><a href="/documentation/api/namespace/flow.etl/">ETL</a></li><li><span>Adapter</span></li><li><span aria-current="page">Doctrine</span></li><li class="api-breadcrumb-copy"><button type="button" class="[&.copied]:after:content-['Copied!'] after:absolute after:translate-x-2 select-none" title="Copy Flow\ETL\Adapter\Doctrine" aria-label="Copy Flow\ETL\Adapter\Doctrine" data-clipboard-text="Flow\ETL\Adapter\Doctrine" data-api-breadcrumb-copy data-controller="clipboard" data-clipboard-kind-value="api_name"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="14" height="14" class="inline dark:invert-0 invert opacity-60 hover:opacity-100"></button></li>    </ol>
+</nav>
+                        <h1 id="api-namespace" class="text-3xl font-bold tracking-tight mb-6 break-words">
+                <span class="font-mono" data-api-namespace-title>Flow\ETL\Adapter\Doctrine</span>
+            </h1>
+
+            
+            
+            
+                            <h2 id="functions" class="text-xl font-semibold tracking-tight mt-8 mb-3">Functions</h2>
+                                    <section class="mb-10" data-function-group="extractors" data-function-filter-target="group">
+                        <h3 id="group_extractors" class="font-bold text-lg tracking-tight mb-4 scroll-mt-24">
+                            <a href="?group=extractors#group_extractors" class="text-slate-900 no-underline hover:text-orange-300 dark:text-white dark:hover:text-orange-100" data-hx-boost="false" data-action="function-filter#select" data-function-filter-group-param="extractors">Extractors</a>
+                        </h3>
+                        <div class="space-y-4">
+                                                            <article id="function_dbal_from_queries" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;DbalQueryExtractor&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.dbalqueryextractor\/&quot;,&quot;ParametersSet&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.parametersset\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_dbal_from_queries" title="Permalink"></a><span class="break-all">dbal_from_queries</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L149" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="dbal_from_queries(
+    Connection $connection,
+    string $query,
+    ?ParametersSet $parameters_set = null,
+    array $types = [],
+) : DbalQueryExtractor"></span></div></div><div class="api-card-intro" data-signature-intro><p class="my-3 flex flex-wrap gap-2" data-api-badges><span class="search-badge !w-auto px-2" data-badge="method" title="use from_dbal_queries() instead">deprecated</span></p><p class="api-deprecated">Deprecated: use from_dbal_queries() instead</p><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$parameters_set</code>&#32;
+                        <code class="api-param-type">null|<a href="/documentation/api/type/flow.etl.adapter.doctrine.io.extractor.parametersset/" class="api-type-link" data-type-fqn="Flow\ETL\Adapter\Doctrine\IO\Extractor\ParametersSet" data-controller="type-tooltip" data-action="mouseenter->type-tooltip#show mouseleave->type-tooltip#hide">ParametersSet</a></code></dt><dd class="api-param-description">- each one parameters array will be evaluated as new query</dd></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$types</code>&#32;
+                        <code class="api-param-type">array&lt;int&lt;0, max&gt;, DbalArrayType|DbalParameterType|DbalType|string&gt;|array&lt;string, DbalArrayType|DbalParameterType|DbalType|string&gt;</code></dt></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5
+6</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">dbal_from_queries(
+    Connection $connection,
+    string $query,
+    ?ParametersSet $parameters_set = null,
+    array $types = [],
+) : DbalQueryExtractor</span></pre></div></article>                                                            <article id="function_dbal_from_query" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;DbalQueryExtractor&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.dbalqueryextractor\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_dbal_from_query" title="Permalink"></a><span class="break-all">dbal_from_query</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L179" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="dbal_from_query(
+    Connection $connection,
+    string $query,
+    array $parameters = [],
+    array $types = [],
+) : DbalQueryExtractor"></span></div></div><div class="api-card-intro" data-signature-intro><p class="my-3 flex flex-wrap gap-2" data-api-badges><span class="search-badge !w-auto px-2" data-badge="method" title="use from_dbal_query() instead">deprecated</span></p><p class="api-deprecated">Deprecated: use from_dbal_query() instead</p><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$parameters</code>&#32;
+                        <code class="api-param-type">array&lt;string, mixed&gt;|list&lt;mixed&gt;</code></dt><dd class="api-param-description">- @deprecated use <a href="/documentation/api/type/flow.etl.adapter.doctrine.io.extractor.dbalqueryextractor/#method_withparameters" class="api-type-link" data-type-fqn="Flow\ETL\Adapter\Doctrine\IO\Extractor\DbalQueryExtractor" data-controller="type-tooltip" data-action="mouseenter->type-tooltip#show mouseleave->type-tooltip#hide">DbalQueryExtractor::withParameters()</a> instead</dd></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$types</code>&#32;
+                        <code class="api-param-type">array&lt;int&lt;0, max&gt;, DbalArrayType|DbalParameterType|DbalType|string&gt;|array&lt;string, DbalArrayType|DbalParameterType|DbalType|string&gt;</code></dt><dd class="api-param-description">- @deprecated use <a href="/documentation/api/type/flow.etl.adapter.doctrine.io.extractor.dbalqueryextractor/#method_withtypes" class="api-type-link" data-type-fqn="Flow\ETL\Adapter\Doctrine\IO\Extractor\DbalQueryExtractor" data-controller="type-tooltip" data-action="mouseenter->type-tooltip#show mouseleave->type-tooltip#hide">DbalQueryExtractor::withTypes()</a> instead</dd></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5
+6</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">dbal_from_query(
+    Connection $connection,
+    string $query,
+    array $parameters = [],
+    array $types = [],
+) : DbalQueryExtractor</span></pre></div></article>                                                            <article id="function_from_dbal_key_set_qb" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;DbalKeySetExtractor&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.dbalkeysetextractor\/&quot;,&quot;KeySet&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.pagination.keyset\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_from_dbal_key_set_qb" title="Permalink"></a><span class="break-all">from_dbal_key_set_qb</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L113" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="from_dbal_key_set_qb(
+    Connection $connection,
+    QueryBuilder $queryBuilder,
+    KeySet $key_set,
+) : DbalKeySetExtractor"></span></div></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">from_dbal_key_set_qb(
+    Connection $connection,
+    QueryBuilder $queryBuilder,
+    KeySet $key_set,
+) : DbalKeySetExtractor</span></pre></div></article>                                                            <article id="function_from_dbal_limit_offset" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;DbalLimitOffsetExtractor&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.dballimitoffsetextractor\/&quot;,&quot;Table&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.table\/&quot;,&quot;OrderBy&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.orderby\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_from_dbal_limit_offset" title="Permalink"></a><span class="break-all">from_dbal_limit_offset</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L71" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="from_dbal_limit_offset(
+    Connection $connection,
+    string|Table $table,
+    array|OrderBy $order_by,
+    int $page_size = 1000,
+    ?int $maximum = null,
+) : DbalLimitOffsetExtractor"></span></div></div><div class="api-card-intro" data-signature-intro><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$connection</code>&#32;
+                        <code class="api-param-type">Connection</code></dt></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$table</code>&#32;
+                        <code class="api-param-type">string|<a href="/documentation/api/type/flow.etl.adapter.doctrine.io.extractor.table/" class="api-type-link" data-type-fqn="Flow\ETL\Adapter\Doctrine\IO\Extractor\Table" data-controller="type-tooltip" data-action="mouseenter->type-tooltip#show mouseleave->type-tooltip#hide">Table</a></code></dt></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$order_by</code>&#32;
+                        <code class="api-param-type">array&lt;<a href="/documentation/api/type/flow.etl.adapter.doctrine.io.extractor.orderby/" class="api-type-link" data-type-fqn="Flow\ETL\Adapter\Doctrine\IO\Extractor\OrderBy" data-controller="type-tooltip" data-action="mouseenter->type-tooltip#show mouseleave->type-tooltip#hide">OrderBy</a>&gt;|<a href="/documentation/api/type/flow.etl.adapter.doctrine.io.extractor.orderby/" class="api-type-link" data-type-fqn="Flow\ETL\Adapter\Doctrine\IO\Extractor\OrderBy" data-controller="type-tooltip" data-action="mouseenter->type-tooltip#show mouseleave->type-tooltip#hide">OrderBy</a></code></dt></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$page_size</code>&#32;
+                        <code class="api-param-type">int</code></dt><dd class="api-param-description">- becomes the extractor&#039;s batch size: rows per page</dd></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$maximum</code>&#32;
+                        <code class="api-param-type">null|int</code></dt></div><div class="api-param" data-api-throws><dt class="api-param-signature"><code class="api-param-name">Throws</code>&#32;
+                        <code class="api-param-type">InvalidArgumentException</code></dt></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5
+6
+7</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">from_dbal_limit_offset(
+    Connection $connection,
+    string|Table $table,
+    array|OrderBy $order_by,
+    int $page_size = 1000,
+    ?int $maximum = null,
+) : DbalLimitOffsetExtractor</span></pre></div></article>                                                            <article id="function_from_dbal_limit_offset_qb" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;DbalLimitOffsetExtractor&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.dballimitoffsetextractor\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_from_dbal_limit_offset_qb" title="Permalink"></a><span class="break-all">from_dbal_limit_offset_qb</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L97" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="from_dbal_limit_offset_qb(
+    Connection $connection,
+    QueryBuilder $queryBuilder,
+    int $page_size = 1000,
+    ?int $maximum = null,
+) : DbalLimitOffsetExtractor"></span></div></div><div class="api-card-intro" data-signature-intro><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$connection</code>&#32;
+                        <code class="api-param-type">Connection</code></dt></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$page_size</code>&#32;
+                        <code class="api-param-type">int</code></dt><dd class="api-param-description">- becomes the extractor&#039;s batch size: rows per page</dd></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$maximum</code>&#32;
+                        <code class="api-param-type">null|int</code></dt><dd class="api-param-description">- maximum can also be taken from a query builder, $maximum however is used regardless of the query builder if it&#039;s set</dd></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5
+6</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">from_dbal_limit_offset_qb(
+    Connection $connection,
+    QueryBuilder $queryBuilder,
+    int $page_size = 1000,
+    ?int $maximum = null,
+) : DbalLimitOffsetExtractor</span></pre></div></article>                                                            <article id="function_from_dbal_queries" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;DbalQueryExtractor&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.dbalqueryextractor\/&quot;,&quot;ParametersSet&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.parametersset\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_from_dbal_queries" title="Permalink"></a><span class="break-all">from_dbal_queries</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L123" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="from_dbal_queries(
+    Connection $connection,
+    string $query,
+    ?ParametersSet $parameters_set = null,
+    array $types = [],
+) : DbalQueryExtractor"></span></div></div><div class="api-card-intro" data-signature-intro><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$parameters_set</code>&#32;
+                        <code class="api-param-type">null|<a href="/documentation/api/type/flow.etl.adapter.doctrine.io.extractor.parametersset/" class="api-type-link" data-type-fqn="Flow\ETL\Adapter\Doctrine\IO\Extractor\ParametersSet" data-controller="type-tooltip" data-action="mouseenter->type-tooltip#show mouseleave->type-tooltip#hide">ParametersSet</a></code></dt><dd class="api-param-description">- each one parameters array will be evaluated as new query</dd></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$types</code>&#32;
+                        <code class="api-param-type">array&lt;int&lt;0, max&gt;, DbalArrayType|DbalParameterType|DbalType|string&gt;|array&lt;string, DbalArrayType|DbalParameterType|DbalType|string&gt;</code></dt></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5
+6</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">from_dbal_queries(
+    Connection $connection,
+    string $query,
+    ?ParametersSet $parameters_set = null,
+    array $types = [],
+) : DbalQueryExtractor</span></pre></div></article>                                                            <article id="function_from_dbal_query" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;DbalQueryExtractor&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.dbalqueryextractor\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_from_dbal_query" title="Permalink"></a><span class="break-all">from_dbal_query</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L163" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="from_dbal_query(
+    Connection $connection,
+    string $query,
+    array $parameters = [],
+    array $types = [],
+) : DbalQueryExtractor"></span></div></div><div class="api-card-intro" data-signature-intro><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$parameters</code>&#32;
+                        <code class="api-param-type">array&lt;string, mixed&gt;|list&lt;mixed&gt;</code></dt><dd class="api-param-description">- @deprecated use <a href="/documentation/api/type/flow.etl.adapter.doctrine.io.extractor.dbalqueryextractor/#method_withparameters" class="api-type-link" data-type-fqn="Flow\ETL\Adapter\Doctrine\IO\Extractor\DbalQueryExtractor" data-controller="type-tooltip" data-action="mouseenter->type-tooltip#show mouseleave->type-tooltip#hide">DbalQueryExtractor::withParameters()</a> instead</dd></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$types</code>&#32;
+                        <code class="api-param-type">array&lt;int&lt;0, max&gt;, DbalArrayType|DbalParameterType|DbalType|string&gt;|array&lt;string, DbalArrayType|DbalParameterType|DbalType|string&gt;</code></dt><dd class="api-param-description">- @deprecated use <a href="/documentation/api/type/flow.etl.adapter.doctrine.io.extractor.dbalqueryextractor/#method_withtypes" class="api-type-link" data-type-fqn="Flow\ETL\Adapter\Doctrine\IO\Extractor\DbalQueryExtractor" data-controller="type-tooltip" data-action="mouseenter->type-tooltip#show mouseleave->type-tooltip#hide">DbalQueryExtractor::withTypes()</a> instead</dd></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5
+6</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">from_dbal_query(
+    Connection $connection,
+    string $query,
+    array $parameters = [],
+    array $types = [],
+) : DbalQueryExtractor</span></pre></div></article>                                                    </div>
+                    </section>
+                                    <section class="mb-10" data-function-group="helpers" data-function-filter-target="group">
+                        <h3 id="group_helpers" class="font-bold text-lg tracking-tight mb-4 scroll-mt-24">
+                            <a href="?group=helpers#group_helpers" class="text-slate-900 no-underline hover:text-orange-300 dark:text-white dark:hover:text-orange-100" data-hx-boost="false" data-action="function-filter#select" data-function-filter-group-param="helpers">Helpers</a>
+                        </h3>
+                        <div class="space-y-4">
+                                                            <article id="function_dbal_extractor_factory" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;DbalExtractorFactory&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.dbalextractorfactory\/&quot;,&quot;QueryParameter&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.queryparameter\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_dbal_extractor_factory" title="Permalink"></a><span class="break-all">dbal_extractor_factory</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L51" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="dbal_extractor_factory(
+    array|Connection $connection,
+    string $query,
+    QueryParameter ...$parameters,
+) : DbalExtractorFactory"></span></div></div><div class="api-card-intro" data-signature-intro><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$connection</code>&#32;
+                        <code class="api-param-type">array&lt;string, mixed&gt;|Connection</code></dt></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$query</code>&#32;
+                        <code class="api-param-type">string</code></dt></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">...$parameters</code>&#32;
+                        <code class="api-param-type"><a href="/documentation/api/type/flow.etl.adapter.doctrine.io.extractor.queryparameter/" class="api-type-link" data-type-fqn="Flow\ETL\Adapter\Doctrine\IO\Extractor\QueryParameter" data-controller="type-tooltip" data-action="mouseenter->type-tooltip#show mouseleave->type-tooltip#hide">QueryParameter</a></code></dt></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">dbal_extractor_factory(
+    array|Connection $connection,
+    string $query,
+    QueryParameter ...$parameters,
+) : DbalExtractorFactory</span></pre></div></article>                                                            <article id="function_mysql_insert_options" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;MySQLInsertOptions&quot;:&quot;\/documentation\/api\/type\/flow.doctrine.bulk.dialect.mysqlinsertoptions\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_mysql_insert_options" title="Permalink"></a><span class="break-all">mysql_insert_options</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L297" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="mysql_insert_options(
+    ?bool $skip_conflicts = null,
+    ?bool $upsert = null,
+    array $update_columns = [],
+) : MySQLInsertOptions"></span></div></div><div class="api-card-intro" data-signature-intro><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$update_columns</code>&#32;
+                        <code class="api-param-type">array&lt;string&gt;</code></dt></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">mysql_insert_options(
+    ?bool $skip_conflicts = null,
+    ?bool $upsert = null,
+    array $update_columns = [],
+) : MySQLInsertOptions</span></pre></div></article>                                                            <article id="function_pagination_key_asc" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;Key&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.pagination.key\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_pagination_key_asc" title="Permalink"></a><span class="break-all">pagination_key_asc</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L353" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="pagination_key_asc(
+    string $column,
+    string|ParameterType|Type $type = ParameterType::STRING,
+) : Key"></span></div></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">pagination_key_asc(
+    string $column,
+    string|ParameterType|Type $type = ParameterType::STRING,
+) : Key</span></pre></div></article>                                                            <article id="function_pagination_key_desc" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;Key&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.pagination.key\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_pagination_key_desc" title="Permalink"></a><span class="break-all">pagination_key_desc</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L359" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="pagination_key_desc(
+    string $column,
+    string|ParameterType|Type $type = ParameterType::STRING,
+) : Key"></span></div></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">pagination_key_desc(
+    string $column,
+    string|ParameterType|Type $type = ParameterType::STRING,
+) : Key</span></pre></div></article>                                                            <article id="function_pagination_key_set" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;KeySet&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.pagination.keyset\/&quot;,&quot;Key&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.extractor.pagination.key\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_pagination_key_set" title="Permalink"></a><span class="break-all">pagination_key_set</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L365" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="pagination_key_set(Key ...$keys) : KeySet"></span></div></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">pagination_key_set(Key ...$keys) : KeySet</span></pre></div></article>                                                            <article id="function_postgresql_insert_options" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;PostgreSQLInsertOptions&quot;:&quot;\/documentation\/api\/type\/flow.doctrine.bulk.dialect.postgresqlinsertoptions\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_postgresql_insert_options" title="Permalink"></a><span class="break-all">postgresql_insert_options</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L283" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="postgresql_insert_options(
+    ?bool $skip_conflicts = null,
+    ?string $constraint = null,
+    array $conflict_columns = [],
+    array $update_columns = [],
+) : PostgreSQLInsertOptions"></span></div></div><div class="api-card-intro" data-signature-intro><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$conflict_columns</code>&#32;
+                        <code class="api-param-type">array&lt;string&gt;</code></dt></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$update_columns</code>&#32;
+                        <code class="api-param-type">array&lt;string&gt;</code></dt></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5
+6</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">postgresql_insert_options(
+    ?bool $skip_conflicts = null,
+    ?string $constraint = null,
+    array $conflict_columns = [],
+    array $update_columns = [],
+) : PostgreSQLInsertOptions</span></pre></div></article>                                                            <article id="function_postgresql_update_options" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;PostgreSQLUpdateOptions&quot;:&quot;\/documentation\/api\/type\/flow.doctrine.bulk.dialect.postgresqlupdateoptions\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_postgresql_update_options" title="Permalink"></a><span class="break-all">postgresql_update_options</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L323" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="postgresql_update_options(
+    array $primary_key_columns = [],
+    array $update_columns = [],
+) : PostgreSQLUpdateOptions"></span></div></div><div class="api-card-intro" data-signature-intro><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$primary_key_columns</code>&#32;
+                        <code class="api-param-type">array&lt;string&gt;</code></dt></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$update_columns</code>&#32;
+                        <code class="api-param-type">array&lt;string&gt;</code></dt></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">postgresql_update_options(
+    array $primary_key_columns = [],
+    array $update_columns = [],
+) : PostgreSQLUpdateOptions</span></pre></div></article>                                                            <article id="function_sqlite_insert_options" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;SqliteInsertOptions&quot;:&quot;\/documentation\/api\/type\/flow.doctrine.bulk.dialect.sqliteinsertoptions\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_sqlite_insert_options" title="Permalink"></a><span class="break-all">sqlite_insert_options</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L310" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="sqlite_insert_options(
+    ?bool $skip_conflicts = null,
+    array $conflict_columns = [],
+    array $update_columns = [],
+) : SqliteInsertOptions"></span></div></div><div class="api-card-intro" data-signature-intro><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$conflict_columns</code>&#32;
+                        <code class="api-param-type">array&lt;string&gt;</code></dt></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$update_columns</code>&#32;
+                        <code class="api-param-type">array&lt;string&gt;</code></dt></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">sqlite_insert_options(
+    ?bool $skip_conflicts = null,
+    array $conflict_columns = [],
+    array $update_columns = [],
+) : SqliteInsertOptions</span></pre></div></article>                                                            <article id="function_table_schema_to_flow_schema" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;Schema&quot;:&quot;\/documentation\/api\/type\/flow.etl.values.schema\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_table_schema_to_flow_schema" title="Permalink"></a><span class="break-all">table_schema_to_flow_schema</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L273" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="table_schema_to_flow_schema(
+    Table $table,
+    array $types_map = [],
+) : Schema"></span></div></div><div class="api-card-intro" data-signature-intro><p class="my-3 text-slate-700 dark:text-white/80">Converts a Doctrine\DBAL\Schema\Table to a Flow\ETL\Values\Schema.</p><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$types_map</code>&#32;
+                        <code class="api-param-type">array&lt;class-string&lt;<a href="/documentation/api/type/flow.types.type/" class="api-type-link" data-type-fqn="Flow\Types\Type" data-controller="type-tooltip" data-action="mouseenter->type-tooltip#show mouseleave->type-tooltip#hide">\Flow\Types\Type</a>&lt;mixed&gt;&gt;, string&gt;</code></dt></div><div class="api-param" data-api-return><dt class="api-param-signature"><code class="api-param-name">Returns</code>&#32;
+                        <code class="api-param-type"><a href="/documentation/api/type/flow.etl.values.schema/" class="api-type-link" data-type-fqn="Flow\ETL\Values\Schema" data-controller="type-tooltip" data-action="mouseenter->type-tooltip#show mouseleave->type-tooltip#hide">Schema</a></code></dt></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">table_schema_to_flow_schema(
+    Table $table,
+    array $types_map = [],
+) : Schema</span></pre></div></article>                                                            <article id="function_to_dbal_schema_table" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;Schema&quot;:&quot;\/documentation\/api\/type\/flow.etl.values.schema\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_to_dbal_schema_table" title="Permalink"></a><span class="break-all">to_dbal_schema_table</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L256" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="to_dbal_schema_table(
+    Schema $schema,
+    string $table_name,
+    array $table_options = [],
+    array $types_map = [],
+) : Table"></span></div></div><div class="api-card-intro" data-signature-intro><p class="my-3 text-slate-700 dark:text-white/80">Converts a Flow\ETL\Values\Schema to a Doctrine\DBAL\Schema\Table.</p><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$schema</code>&#32;
+                        <code class="api-param-type"><a href="/documentation/api/type/flow.etl.values.schema/" class="api-type-link" data-type-fqn="Flow\ETL\Values\Schema" data-controller="type-tooltip" data-action="mouseenter->type-tooltip#show mouseleave->type-tooltip#hide">Schema</a></code></dt></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$table_options</code>&#32;
+                        <code class="api-param-type">array&lt;string, mixed&gt;</code></dt></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$types_map</code>&#32;
+                        <code class="api-param-type">array&lt;class-string&lt;<a href="/documentation/api/type/flow.types.type/" class="api-type-link" data-type-fqn="Flow\Types\Type" data-controller="type-tooltip" data-action="mouseenter->type-tooltip#show mouseleave->type-tooltip#hide">\Flow\Types\Type</a>&lt;mixed&gt;&gt;, string&gt;</code></dt></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5
+6</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">to_dbal_schema_table(
+    Schema $schema,
+    string $table_name,
+    array $table_options = [],
+    array $types_map = [],
+) : Table</span></pre></div></article>                                                    </div>
+                    </section>
+                                    <section class="mb-10" data-function-group="loaders" data-function-filter-target="group">
+                        <h3 id="group_loaders" class="font-bold text-lg tracking-tight mb-4 scroll-mt-24">
+                            <a href="?group=loaders#group_loaders" class="text-slate-900 no-underline hover:text-orange-300 dark:text-white dark:hover:text-orange-100" data-hx-boost="false" data-action="function-filter#select" data-function-filter-group-param="loaders">Loaders</a>
+                        </h3>
+                        <div class="space-y-4">
+                                                            <article id="function_to_dbal_table_delete" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;DbalLoader&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.loader.dballoader\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_to_dbal_table_delete" title="Permalink"></a><span class="break-all">to_dbal_table_delete</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L241" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="to_dbal_table_delete(
+    array|Connection $connection,
+    string $table,
+) : DbalLoader"></span></div></div><div class="api-card-intro" data-signature-intro><p class="my-3 text-slate-700 dark:text-white/80">Delete rows from database table based on the provided data.</p><p class="my-3 text-slate-700 dark:text-white/80">In order to control the size of the single request, use DataFrame::chunkSize() method just before calling DataFrame::load().</p><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$connection</code>&#32;
+                        <code class="api-param-type">array&lt;string, mixed&gt;|Connection</code></dt></div><div class="api-param" data-api-throws><dt class="api-param-signature"><code class="api-param-name">Throws</code>&#32;
+                        <code class="api-param-type">InvalidArgumentException</code></dt></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">to_dbal_table_delete(
+    array|Connection $connection,
+    string $table,
+) : DbalLoader</span></pre></div></article>                                                            <article id="function_to_dbal_table_insert" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;DbalLoader&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.loader.dballoader\/&quot;,&quot;InsertOptions&quot;:&quot;\/documentation\/api\/type\/flow.doctrine.bulk.insertoptions\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_to_dbal_table_insert" title="Permalink"></a><span class="break-all">to_dbal_table_insert</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L204" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="to_dbal_table_insert(
+    array|Connection $connection,
+    string $table,
+    ?InsertOptions $options = null,
+) : DbalLoader"></span></div></div><div class="api-card-intro" data-signature-intro><p class="my-3 text-slate-700 dark:text-white/80">Insert new rows into a database table.
+Insert can also be used as an upsert with the help of InsertOptions.
+InsertOptions are platform specific, so please choose the right one for your database.</p><ul class="api-doc-list" data-api-doc-list><li>MySQLInsertOptions</li><li>PostgreSQLInsertOptions</li><li>SqliteInsertOptions</li></ul><p class="my-3 text-slate-700 dark:text-white/80">In order to control the size of the single insert, use DataFrame::chunkSize() method just before calling DataFrame::load().</p><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$connection</code>&#32;
+                        <code class="api-param-type">array&lt;string, mixed&gt;|Connection</code></dt></div><div class="api-param" data-api-throws><dt class="api-param-signature"><code class="api-param-name">Throws</code>&#32;
+                        <code class="api-param-type">InvalidArgumentException</code></dt></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">to_dbal_table_insert(
+    array|Connection $connection,
+    string $table,
+    ?InsertOptions $options = null,
+) : DbalLoader</span></pre></div></article>                                                            <article id="function_to_dbal_table_update" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;DbalLoader&quot;:&quot;\/documentation\/api\/type\/flow.etl.adapter.doctrine.io.loader.dballoader\/&quot;,&quot;UpdateOptions&quot;:&quot;\/documentation\/api\/type\/flow.doctrine.bulk.updateoptions\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_to_dbal_table_update" title="Permalink"></a><span class="break-all">to_dbal_table_update</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L222" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="to_dbal_table_update(
+    array|Connection $connection,
+    string $table,
+    ?UpdateOptions $options = null,
+) : DbalLoader"></span></div></div><div class="api-card-intro" data-signature-intro><p class="my-3 text-slate-700 dark:text-white/80">Update existing rows in database.</p><p class="my-3 text-slate-700 dark:text-white/80">In order to control the size of the single request, use DataFrame::chunkSize() method just before calling DataFrame::load().</p><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$connection</code>&#32;
+                        <code class="api-param-type">array&lt;string, mixed&gt;|Connection</code></dt></div><div class="api-param" data-api-throws><dt class="api-param-signature"><code class="api-param-name">Throws</code>&#32;
+                        <code class="api-param-type">InvalidArgumentException</code></dt></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">to_dbal_table_update(
+    array|Connection $connection,
+    string $table,
+    ?UpdateOptions $options = null,
+) : DbalLoader</span></pre></div></article>                                                            <article id="function_to_dbal_transaction" class="card !p-0 overflow-hidden scroll-mt-24" data-signature-card data-dsl-function><div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php" data-code-viewer-links-value="{&quot;Transactional&quot;:&quot;\/documentation\/api\/type\/flow.etl.api.transactional\/&quot;,&quot;Loader&quot;:&quot;\/documentation\/api\/type\/flow.etl.io.loader\/&quot;,&quot;Branch&quot;:&quot;\/documentation\/api\/type\/flow.etl.api.branch\/&quot;}"><div class="code-sample-header" data-pagefind-ignore><div class="code-sample-heading"><div class="code-sample-title"><h3 class="m-0 min-w-0 text-sm font-medium font-mono"><a class="heading-permalink mr-2 no-underline text-slate-400 hover:text-orange-300 dark:text-white/40" href="#function_to_dbal_transaction" title="Permalink"></a><span class="break-all">to_dbal_transaction</span></h3></div></div><div class="code-sample-actions"><a class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50 px-2.5 py-1 text-xs text-slate-700 no-underline transition-colors dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:text-white/85" href="https://github.com/flow-php/flow/blob/1.x/src/adapter/etl-adapter-doctrine/src/Flow/ETL/Adapter/Doctrine/functions.php#L344" target="_blank" rel="noopener" data-signature-source>View <img src="/assets/images/icons/github-t-XYWIB.svg" alt="" width="12" height="12" class="opacity-70 dark:invert-0 invert"></a><span hidden data-clipboard-text="to_dbal_transaction(
+    array|Connection $connection,
+    Loader|Branch ...$writes,
+) : Transactional"></span></div></div><div class="api-card-intro" data-signature-intro><p class="my-3 text-slate-700 dark:text-white/80">Write every child within database transactions.
+Each batch of rows is written in its own transaction; rows a branch&#039;s Transformation delivers when
+the run ends (blocking operations drain there) are committed in one final transaction.
+If any write fails, the open transaction is rolled back.
+A plain Loader child is written directly; a to_transformation(...) child delivers inside the same
+transaction. Every child&#039;s loader must use the same connection as the transaction: pass one live
+Connection to both - a loader built from array params opens its own connection and escapes the
+transaction.</p><dl class="api-params" data-api-params><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">$connection</code>&#32;
+                        <code class="api-param-type">array&lt;string, mixed&gt;|Connection</code></dt></div><div class="api-param"><dt class="api-param-signature"><code class="api-param-name">...$writes</code>&#32;
+                        <code class="api-param-type"><a href="/documentation/api/type/flow.etl.io.loader/" class="api-type-link" data-type-fqn="Flow\ETL\IO\Loader" data-controller="type-tooltip" data-action="mouseenter->type-tooltip#show mouseleave->type-tooltip#hide">Loader</a>|<a href="/documentation/api/type/flow.etl.api.branch/" class="api-type-link" data-type-fqn="Flow\ETL\API\Branch" data-controller="type-tooltip" data-action="mouseenter->type-tooltip#show mouseleave->type-tooltip#hide">Branch</a></code></dt><dd class="api-param-description">- written within the transaction</dd></div><div class="api-param" data-api-throws><dt class="api-param-signature"><code class="api-param-name">Throws</code>&#32;
+                        <code class="api-param-type">InvalidArgumentException</code></dt></div></dl></div><pre class="code-sample"><span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4</span><span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">to_dbal_transaction(
+    array|Connection $connection,
+    Loader|Branch ...$writes,
+) : Transactional</span></pre></div></article>                                                    </div>
+                    </section>
+                                    </article>
+
+                        <aside class="hidden lg:block order-3">
+            <nav aria-label="Functions">    <div class="api-members" data-api-member-aside data-dsl-function-list data-controller="list-filter">
+        <p class="api-tree-label">Functions</p><input type="search" class="api-member-filter" placeholder="Filter functions..." aria-label="Filter functions" autocomplete="off" data-list-filter-target="input" data-action="input->list-filter#filter" data-dsl-function-filter><ul><li data-list-filter-target="row" data-function-filter-target="row" data-name="dbal_from_queries" data-group="extractors"><a href="#function_dbal_from_queries" class="api-member-row" title="dbal_from_queries"><span class="truncate">dbal_from_queries</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="dbal_from_query" data-group="extractors"><a href="#function_dbal_from_query" class="api-member-row" title="dbal_from_query"><span class="truncate">dbal_from_query</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="from_dbal_key_set_qb" data-group="extractors"><a href="#function_from_dbal_key_set_qb" class="api-member-row" title="from_dbal_key_set_qb"><span class="truncate">from_dbal_key_set_qb</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="from_dbal_limit_offset" data-group="extractors"><a href="#function_from_dbal_limit_offset" class="api-member-row" title="from_dbal_limit_offset"><span class="truncate">from_dbal_limit_offset</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="from_dbal_limit_offset_qb" data-group="extractors"><a href="#function_from_dbal_limit_offset_qb" class="api-member-row" title="from_dbal_limit_offset_qb"><span class="truncate">from_dbal_limit_offset_qb</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="from_dbal_queries" data-group="extractors"><a href="#function_from_dbal_queries" class="api-member-row" title="from_dbal_queries"><span class="truncate">from_dbal_queries</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="from_dbal_query" data-group="extractors"><a href="#function_from_dbal_query" class="api-member-row" title="from_dbal_query"><span class="truncate">from_dbal_query</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="dbal_extractor_factory" data-group="helpers"><a href="#function_dbal_extractor_factory" class="api-member-row" title="dbal_extractor_factory"><span class="truncate">dbal_extractor_factory</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="mysql_insert_options" data-group="helpers"><a href="#function_mysql_insert_options" class="api-member-row" title="mysql_insert_options"><span class="truncate">mysql_insert_options</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="pagination_key_asc" data-group="helpers"><a href="#function_pagination_key_asc" class="api-member-row" title="pagination_key_asc"><span class="truncate">pagination_key_asc</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="pagination_key_desc" data-group="helpers"><a href="#function_pagination_key_desc" class="api-member-row" title="pagination_key_desc"><span class="truncate">pagination_key_desc</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="pagination_key_set" data-group="helpers"><a href="#function_pagination_key_set" class="api-member-row" title="pagination_key_set"><span class="truncate">pagination_key_set</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="postgresql_insert_options" data-group="helpers"><a href="#function_postgresql_insert_options" class="api-member-row" title="postgresql_insert_options"><span class="truncate">postgresql_insert_options</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="postgresql_update_options" data-group="helpers"><a href="#function_postgresql_update_options" class="api-member-row" title="postgresql_update_options"><span class="truncate">postgresql_update_options</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="sqlite_insert_options" data-group="helpers"><a href="#function_sqlite_insert_options" class="api-member-row" title="sqlite_insert_options"><span class="truncate">sqlite_insert_options</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="table_schema_to_flow_schema" data-group="helpers"><a href="#function_table_schema_to_flow_schema" class="api-member-row" title="table_schema_to_flow_schema"><span class="truncate">table_schema_to_flow_schema</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="to_dbal_schema_table" data-group="helpers"><a href="#function_to_dbal_schema_table" class="api-member-row" title="to_dbal_schema_table"><span class="truncate">to_dbal_schema_table</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="to_dbal_table_delete" data-group="loaders"><a href="#function_to_dbal_table_delete" class="api-member-row" title="to_dbal_table_delete"><span class="truncate">to_dbal_table_delete</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="to_dbal_table_insert" data-group="loaders"><a href="#function_to_dbal_table_insert" class="api-member-row" title="to_dbal_table_insert"><span class="truncate">to_dbal_table_insert</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="to_dbal_table_update" data-group="loaders"><a href="#function_to_dbal_table_update" class="api-member-row" title="to_dbal_table_update"><span class="truncate">to_dbal_table_update</span></a></li><li data-list-filter-target="row" data-function-filter-target="row" data-name="to_dbal_transaction" data-group="loaders"><a href="#function_to_dbal_transaction" class="api-member-row" title="to_dbal_transaction"><span class="truncate">to_dbal_transaction</span></a></li></ul>
+    </div>
+</nav>
+        </aside>
+        
+    </div>
+</section>
+</div>
+    </main>
+
+    <a
+        href="#main"
+        class="fixed bottom-4 right-4 bg-orange-100 text-white p-2 rounded-full shadow-lg hover:bg-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-100 focus:ring-opacity-50 sm:hidden opacity-0"
+        data-controller="scroll-to-top" data-action="click->scroll-to-top#scrollToTop"
+    >
+        <img src="/assets/images/icons/arrow-up-INcK8AL.svg" width="32" height="32" alt="scroll back to top" class="inline">
+    </a>
+
+        <footer data-ph-capture-attribute-link-location="footer" class="border-t border-slate-200 bg-white/60 mt-12 dark:border-white/10 dark:bg-black/40">
+    <div class="px-4 lg:px-8 xl:px-12 py-12">
+        <div class="grid gap-10 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
+            <div>
+                <a href="/" class="inline-flex items-center" aria-label="Flow PHP - home">
+                    <img src="/assets/images/logo-PtSB5V-.svg" alt="" width="146" height="40" class="h-9 w-auto dark:invert-0 invert">
+                </a>
+                <p class="mt-4 max-w-sm text-sm text-slate-600 dark:text-white/70">
+                    Strongly typed, memory efficient PHP framework for unified data processing.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 mb-3 dark:text-white/50">Product</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="/documentation/">Docs</a></li>
+                    <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="/guides/">Guides</a></li>
+                    <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="/playground/">Playground</a></li>
+                    <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="/examples/">Examples</a></li>
+                    <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="/changelog/">Changelog</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 mb-3 dark:text-white/50">Community</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="/blog/">Blog</a></li>
+                    <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="https://github.com/flow-php/flow" target="_blank" rel="noopener">Repository</a></li>
+                    <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="https://packagist.org/packages/flow-php/etl" target="_blank" rel="noopener">Packagist</a></li>
+                    <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="https://github.com/orgs/flow-php/projects/1" target="_blank" rel="noopener">Roadmap</a></li>
+                    <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="https://discord.gg/5dNXfQyACW" target="_blank" rel="noopener">Discord</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 mb-3 dark:text-white/50">Support</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="/sponsor/">Sponsor</a></li>
+                    <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="/documentation/security/">Security</a></li>
+                    <li><a class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white" href="/documentation/contributing/">Contributing</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between text-xs text-slate-500 dark:border-white/10 dark:text-white/60">
+            <p>&copy; 2026 Flow PHP. Open source under MIT.</p>
+            <p>
+                Built by
+                <a href="https://norbert.tech" target="_blank" rel="noopener" class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white">@norberttech</a>
+                and
+                <a href="https://github.com/flow-php/flow/graphs/contributors" target="_blank" rel="noopener" class="text-slate-700 hover:text-slate-900 no-underline dark:text-white/80 dark:hover:text-white">contributors</a>.
+            </p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
