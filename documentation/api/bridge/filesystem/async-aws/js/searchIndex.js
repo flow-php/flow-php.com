@@ -26,6 +26,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Filesystem-Bridge-AsyncAWS-AsyncAWSS3DestinationStream.html#method___construct"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\Bridge\\AsyncAWS\\AsyncAWSS3DestinationStream\u003A\u003A__destruct\u0028\u0029",
+            "name": "__destruct",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Bridge-AsyncAWS-AsyncAWSS3DestinationStream.html#method___destruct"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\Bridge\\AsyncAWS\\AsyncAWSS3DestinationStream\u003A\u003AopenAppend\u0028\u0029",
             "name": "openAppend",
             "summary": "",
@@ -45,6 +50,11 @@ Search.appendIndex(
             "name": "openExclusive",
             "summary": "",
             "url": "classes/Flow-Filesystem-Bridge-AsyncAWS-AsyncAWSS3DestinationStream.html#method_openExclusive"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Bridge\\AsyncAWS\\AsyncAWSS3DestinationStream\u003A\u003AopenReplacing\u0028\u0029",
+            "name": "openReplacing",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Bridge-AsyncAWS-AsyncAWSS3DestinationStream.html#method_openReplacing"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Bridge\\AsyncAWS\\AsyncAWSS3DestinationStream\u003A\u003Aappend\u0028\u0029",
             "name": "append",
@@ -70,6 +80,11 @@ Search.appendIndex(
             "name": "path",
             "summary": "",
             "url": "classes/Flow-Filesystem-Bridge-AsyncAWS-AsyncAWSS3DestinationStream.html#method_path"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Bridge\\AsyncAWS\\AsyncAWSS3DestinationStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Bridge-AsyncAWS-AsyncAWSS3DestinationStream.html#method_version"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Bridge\\AsyncAWS\\AsyncAWSS3Filesystem",
             "name": "AsyncAWSS3Filesystem",
@@ -125,6 +140,11 @@ Search.appendIndex(
             "name": "readFrom",
             "summary": "",
             "url": "classes/Flow-Filesystem-Bridge-AsyncAWS-AsyncAWSS3Filesystem.html#method_readFrom"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Bridge\\AsyncAWS\\AsyncAWSS3Filesystem\u003A\u003Areplace\u0028\u0029",
+            "name": "replace",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Bridge-AsyncAWS-AsyncAWSS3Filesystem.html#method_replace"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Bridge\\AsyncAWS\\AsyncAWSS3Filesystem\u003A\u003Arm\u0028\u0029",
             "name": "rm",
@@ -210,6 +230,11 @@ Search.appendIndex(
             "name": "size",
             "summary": "",
             "url": "classes/Flow-Filesystem-Bridge-AsyncAWS-AsyncAWSS3SourceStream.html#method_size"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Bridge\\AsyncAWS\\AsyncAWSS3SourceStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Bridge-AsyncAWS-AsyncAWSS3SourceStream.html#method_version"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Bridge\\AsyncAWS\\BlockList",
             "name": "BlockList",
@@ -316,6 +341,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Filesystem-Bridge-AsyncAWS-Options.html#method_bulkDelete"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\Bridge\\AsyncAWS\\Options\u003A\u003AconditionalWrites\u0028\u0029",
+            "name": "conditionalWrites",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Bridge-AsyncAWS-Options.html#method_conditionalWrites"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\Bridge\\AsyncAWS\\Options\u003A\u003AcopyPartSize\u0028\u0029",
             "name": "copyPartSize",
             "summary": "",
@@ -360,6 +390,11 @@ Search.appendIndex(
             "name": "withBulkDelete",
             "summary": "",
             "url": "classes/Flow-Filesystem-Bridge-AsyncAWS-Options.html#method_withBulkDelete"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Bridge\\AsyncAWS\\Options\u003A\u003AwithConditionalWrites\u0028\u0029",
+            "name": "withConditionalWrites",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Bridge-AsyncAWS-Options.html#method_withConditionalWrites"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Bridge\\AsyncAWS\\Options\u003A\u003AwithCopyPartSize\u0028\u0029",
             "name": "withCopyPartSize",

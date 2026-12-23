@@ -111,7 +111,7 @@
     
             <span class="phpdocumentor-element__implements">
             implements
-                            <a href="classes/Flow-Filesystem-DestinationStream.html"><abbr title="\Flow\Filesystem\DestinationStream">DestinationStream</abbr></a>,                             <a href="classes/Flow-Filesystem-SourceStream.html"><abbr title="\Flow\Filesystem\SourceStream">SourceStream</abbr></a>                    </span>
+                            <a href="classes/Flow-Filesystem-DestinationStream.html"><abbr title="\Flow\Filesystem\DestinationStream">DestinationStream</abbr></a>                    </span>
     
     </h2>
 
@@ -125,7 +125,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php"><a href="files/src-lib-filesystem-src-flow-filesystem-local-memory-memorystream.html"><abbr title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php">MemoryStream.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">28</span>
+    <span class="phpdocumentor-element-found-in__line">29</span>
 
     </aside>
 
@@ -143,7 +143,7 @@
 
     </h4>
     <dl class="phpdocumentor-table-of-contents">
-                    <dt class="phpdocumentor-table-of-contents__entry -interface"><a href="classes/Flow-Filesystem-DestinationStream.html"><abbr title="\Flow\Filesystem\DestinationStream">DestinationStream</abbr></a></dt>            <dt class="phpdocumentor-table-of-contents__entry -interface"><a href="classes/Flow-Filesystem-SourceStream.html"><abbr title="\Flow\Filesystem\SourceStream">SourceStream</abbr></a></dt>    </dl>
+                    <dt class="phpdocumentor-table-of-contents__entry -interface"><a href="classes/Flow-Filesystem-DestinationStream.html"><abbr title="\Flow\Filesystem\DestinationStream">DestinationStream</abbr></a></dt>    </dl>
 
 
 
@@ -224,15 +224,17 @@
     <span>
                                 &nbsp;: <abbr title="\Generator">Generator</abbr>&lt;string|int, string&gt;    </span>
 </dt>
-<dd>Yields the stream&#039;s lines with the separator stripped: a 0-byte stream yields nothing, a separator that ends the
-stream opens no further line, and every other empty line is yielded as &#039;&#039;. The separator is matched byte for
-byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&quot;y&quot;], &quot;x\n\ny&quot; -&gt; [&quot;x&quot;,&quot;&quot;,&quot;y&quot;], &quot;x\n\n&quot; -&gt; [&quot;x&quot;,&quot;&quot;],
-&quot;x\r\ny&quot; -&gt; [&quot;x\r&quot;,&quot;y&quot;], &quot;&quot; -&gt; [].</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Flow-Filesystem-Local-Memory-MemoryStream.html#method_size">size()</a>
     <span>
-                                &nbsp;: null|int    </span>
+                                &nbsp;: int|null    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Flow-Filesystem-Local-Memory-MemoryStream.html#method_version">version()</a>
+    <span>
+                                &nbsp;: non-empty-string    </span>
 </dt>
 
     </dl>
@@ -263,14 +265,14 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php"><a href="files/src-lib-filesystem-src-flow-filesystem-local-memory-memorystream.html"><abbr title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php">MemoryStream.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">33</span>
+    <span class="phpdocumentor-element-found-in__line">39</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">resource&nbsp;</span><span class="phpdocumentor-signature__argument__name">$handle</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-Filesystem-Path.html"><abbr title="\Flow\Filesystem\Path">Path</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$path</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-Filesystem-Local-Memory-Memory.html"><abbr title="\Flow\Filesystem\Local\Memory\Memory">Memory</abbr></a>|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$registerIn</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">resource&nbsp;</span><span class="phpdocumentor-signature__argument__name">$handle</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-Filesystem-Path.html"><abbr title="\Flow\Filesystem\Path">Path</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$path</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-Filesystem-Local-Memory-Memory.html"><abbr title="\Flow\Filesystem\Local\Memory\Memory">Memory</abbr></a>|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$registerIn</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$replaces</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -299,6 +301,13 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
             <dd class="phpdocumentor-argument-list__definition">
                 
             </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$replaces</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
             </dl>
 
     
@@ -321,7 +330,7 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php"><a href="files/src-lib-filesystem-src-flow-filesystem-local-memory-memorystream.html"><abbr title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php">MemoryStream.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">43</span>
+    <span class="phpdocumentor-element-found-in__line">50</span>
 
     </aside>
 
@@ -355,7 +364,7 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php"><a href="files/src-lib-filesystem-src-flow-filesystem-local-memory-memorystream.html"><abbr title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php">MemoryStream.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">50</span>
+    <span class="phpdocumentor-element-found-in__line">57</span>
 
     </aside>
 
@@ -403,7 +412,7 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php"><a href="files/src-lib-filesystem-src-flow-filesystem-local-memory-memorystream.html"><abbr title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php">MemoryStream.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">72</span>
+    <span class="phpdocumentor-element-found-in__line">80</span>
 
     </aside>
 
@@ -428,6 +437,12 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
                     <dt class="phpdocumentor-tag-list__entry">
                 <span class="phpdocumentor-tag__name">throws</span>
             </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><a href="classes/Flow-Filesystem-Exception-FileChangedException.html"><abbr title="\Flow\Filesystem\Exception\FileChangedException">FileChangedException</abbr></a></span>
+                                                                                        <section class="phpdocumentor-description"><p>when the stream replaces a version that the path no longer holds</p>
+</section>
+
+                                    </dd>
                             <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><a href="classes/Flow-Filesystem-Exception-FileExistsException.html"><abbr title="\Flow\Filesystem\Exception\FileExistsException">FileExistsException</abbr></a></span>
                                                                                         <section class="phpdocumentor-description"><p>when the path is already registered</p>
@@ -454,7 +469,7 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php"><a href="files/src-lib-filesystem-src-flow-filesystem-local-memory-memorystream.html"><abbr title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php">MemoryStream.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">83</span>
+    <span class="phpdocumentor-element-found-in__line">99</span>
 
     </aside>
 
@@ -492,7 +507,7 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php"><a href="files/src-lib-filesystem-src-flow-filesystem-local-memory-memorystream.html"><abbr title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php">MemoryStream.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">96</span>
+    <span class="phpdocumentor-element-found-in__line">112</span>
 
     </aside>
 
@@ -540,7 +555,7 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php"><a href="files/src-lib-filesystem-src-flow-filesystem-local-memory-memorystream.html"><abbr title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php">MemoryStream.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">104</span>
+    <span class="phpdocumentor-element-found-in__line">120</span>
 
     </aside>
 
@@ -578,14 +593,14 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php"><a href="files/src-lib-filesystem-src-flow-filesystem-local-memory-memorystream.html"><abbr title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php">MemoryStream.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">109</span>
+    <span class="phpdocumentor-element-found-in__line">130</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">iterate</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$length</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">1</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\Generator">Generator</abbr>&lt;string|int, string&gt;</span></code>
+                    <span class="phpdocumentor-signature__name">iterate</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">int<1, max>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$length</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">1</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\Generator">Generator</abbr>&lt;string|int, string&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -595,12 +610,10 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$length</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int<1, max></span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">1</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>number of bytes to read from the stream</p>
-</section>
-
+                
             </dd>
             </dl>
 
@@ -628,7 +641,7 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php"><a href="files/src-lib-filesystem-src-flow-filesystem-local-memory-memorystream.html"><abbr title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php">MemoryStream.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">118</span>
+    <span class="phpdocumentor-element-found-in__line">139</span>
 
     </aside>
 
@@ -666,7 +679,7 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php"><a href="files/src-lib-filesystem-src-flow-filesystem-local-memory-memorystream.html"><abbr title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php">MemoryStream.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">123</span>
+    <span class="phpdocumentor-element-found-in__line">144</span>
 
     </aside>
 
@@ -686,18 +699,14 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
                 : <span class="phpdocumentor-argument-list__argument__type">int</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>number of bytes to read from the stream</p>
-</section>
-
+                
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$offset</span>
                 : <span class="phpdocumentor-argument-list__argument__type">int</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>The offset where to start reading from the stream. If negative, reading will start from the end of the stream.</p>
-</section>
-
+                
             </dd>
             </dl>
 
@@ -725,18 +734,14 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php"><a href="files/src-lib-filesystem-src-flow-filesystem-local-memory-memorystream.html"><abbr title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php">MemoryStream.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">130</span>
+    <span class="phpdocumentor-element-found-in__line">157</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Yields the stream&#039;s lines with the separator stripped: a 0-byte stream yields nothing, a separator that ends the
-stream opens no further line, and every other empty line is yielded as &#039;&#039;. The separator is matched byte for
-byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&quot;y&quot;], &quot;x\n\ny&quot; -&gt; [&quot;x&quot;,&quot;&quot;,&quot;y&quot;], &quot;x\n\n&quot; -&gt; [&quot;x&quot;,&quot;&quot;],
-&quot;x\r\ny&quot; -&gt; [&quot;x\r&quot;,&quot;y&quot;], &quot;&quot; -&gt; [].</p>
-
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">readLines</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$separator</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">"\n"</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$length</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\Generator">Generator</abbr>&lt;string|int, string&gt;</span></code>
+                    <span class="phpdocumentor-signature__name">readLines</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">non-empty-string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$separator</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">"\n"</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|int<1, max>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$length</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\Generator">Generator</abbr>&lt;string|int, string&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -746,21 +751,17 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$separator</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                : <span class="phpdocumentor-argument-list__argument__type">non-empty-string</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">"\n"</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>multi-byte included</p>
-</section>
-
+                
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$length</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int|null</span>
+                : <span class="phpdocumentor-argument-list__argument__type">null|int<1, max></span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>bytes read per step - a read-chunk hint, never a cap on line length; null lets the implementation choose</p>
-</section>
-
+                
             </dd>
             </dl>
 
@@ -788,14 +789,14 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php"><a href="files/src-lib-filesystem-src-flow-filesystem-local-memory-memorystream.html"><abbr title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php">MemoryStream.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">145</span>
+    <span class="phpdocumentor-element-found-in__line">172</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">size</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|int</span></code>
+                    <span class="phpdocumentor-signature__name">size</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int|null</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -808,9 +809,47 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">null|int</span>
+        <span class="phpdocumentor-signature__response_type">int|null</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_version">
+        version()
+        <a href="classes/Flow-Filesystem-Local-Memory-MemoryStream.html#method_version" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php"><a href="files/src-lib-filesystem-src-flow-filesystem-local-memory-memorystream.html"><abbr title="src/lib/filesystem/src/Flow/Filesystem/Local/Memory/MemoryStream.php">MemoryStream.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">179</span>
+
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">version</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">non-empty-string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">non-empty-string</span>
                     &mdash;
-                <section class="phpdocumentor-description"><p>The size of the stream in bytes</p>
+                <section class="phpdocumentor-description"><p>the version that close() wrote</p>
 </section>
 
             </section>
@@ -850,6 +889,7 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
                                             <li class=""><a href="classes/Flow-Filesystem-Local-Memory-MemoryStream.html#method_read">read()</a></li>
                                             <li class=""><a href="classes/Flow-Filesystem-Local-Memory-MemoryStream.html#method_readLines">readLines()</a></li>
                                             <li class=""><a href="classes/Flow-Filesystem-Local-Memory-MemoryStream.html#method_size">size()</a></li>
+                                            <li class=""><a href="classes/Flow-Filesystem-Local-Memory-MemoryStream.html#method_version">version()</a></li>
                                     </ul>
             </li>
                     </ul>

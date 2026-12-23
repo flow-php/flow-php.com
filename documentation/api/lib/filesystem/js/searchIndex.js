@@ -16,6 +16,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Filesystem-DestinationStream.html#method_fromResource"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\DestinationStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-DestinationStream.html#method_version"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\DSL\\mount\u0028\u0029",
             "name": "mount",
             "summary": "",
@@ -100,6 +105,11 @@ Search.appendIndex(
             "name": "Exception",
             "summary": "",
             "url": "classes/Flow-Filesystem-Exception-Exception.html"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Exception\\FileChangedException",
+            "name": "FileChangedException",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Exception-FileChangedException.html"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Exception\\FileExistsException",
             "name": "FileExistsException",
@@ -231,6 +241,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Filesystem-Filesystem.html#method_readFrom"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\Filesystem\u003A\u003Areplace\u0028\u0029",
+            "name": "replace",
+            "summary": "Bytes\u0020become\u0020visible\u0020whole\u0020at\u0020close\u0028\u0029.",
+            "url": "classes/Flow-Filesystem-Filesystem.html#method_replace"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\Filesystem\u003A\u003Arm\u0028\u0029",
             "name": "rm",
             "summary": "",
@@ -351,6 +366,71 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Filesystem-Local-Memory-Memory.html#method_register"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\Memory\u003A\u003Areplace\u0028\u0029",
+            "name": "replace",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Local-Memory-Memory.html#method_replace"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\Memory\u003A\u003Areplacing\u0028\u0029",
+            "name": "replacing",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Local-Memory-Memory.html#method_replacing"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryFileSourceStream",
+            "name": "MemoryFileSourceStream",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Local-Memory-MemoryFileSourceStream.html"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryFileSourceStream\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Local-Memory-MemoryFileSourceStream.html#method___construct"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryFileSourceStream\u003A\u003Aclose\u0028\u0029",
+            "name": "close",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Local-Memory-MemoryFileSourceStream.html#method_close"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryFileSourceStream\u003A\u003Acontent\u0028\u0029",
+            "name": "content",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Local-Memory-MemoryFileSourceStream.html#method_content"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryFileSourceStream\u003A\u003AisOpen\u0028\u0029",
+            "name": "isOpen",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Local-Memory-MemoryFileSourceStream.html#method_isOpen"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryFileSourceStream\u003A\u003Aiterate\u0028\u0029",
+            "name": "iterate",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Local-Memory-MemoryFileSourceStream.html#method_iterate"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryFileSourceStream\u003A\u003Apath\u0028\u0029",
+            "name": "path",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Local-Memory-MemoryFileSourceStream.html#method_path"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryFileSourceStream\u003A\u003Aread\u0028\u0029",
+            "name": "read",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Local-Memory-MemoryFileSourceStream.html#method_read"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryFileSourceStream\u003A\u003AreadLines\u0028\u0029",
+            "name": "readLines",
+            "summary": "Yields\u0020the\u0020stream\u0027s\u0020lines\u0020with\u0020the\u0020separator\u0020stripped\u003A\u0020a\u00200\u002Dbyte\u0020stream\u0020yields\u0020nothing,\u0020a\u0020separator\u0020that\u0020ends\u0020the\nstream\u0020opens\u0020no\u0020further\u0020line,\u0020and\u0020every\u0020other\u0020empty\u0020line\u0020is\u0020yielded\u0020as\u0020\u0027\u0027.\u0020The\u0020separator\u0020is\u0020matched\u0020byte\u0020for\nbyte\u003B\u0020no\u0020\u0022\\r\u0022\u0020is\u0020stripped.\u0020\u0022x\\ny\\n\u0022\u0020\u002D\u003E\u0020\u005B\u0022x\u0022,\u0022y\u0022\u005D,\u0020\u0022x\\n\\ny\u0022\u0020\u002D\u003E\u0020\u005B\u0022x\u0022,\u0022\u0022,\u0022y\u0022\u005D,\u0020\u0022x\\n\\n\u0022\u0020\u002D\u003E\u0020\u005B\u0022x\u0022,\u0022\u0022\u005D,\n\u0022x\\r\\ny\u0022\u0020\u002D\u003E\u0020\u005B\u0022x\\r\u0022,\u0022y\u0022\u005D,\u0020\u0022\u0022\u0020\u002D\u003E\u0020\u005B\u005D.",
+            "url": "classes/Flow-Filesystem-Local-Memory-MemoryFileSourceStream.html#method_readLines"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryFileSourceStream\u003A\u003Asize\u0028\u0029",
+            "name": "size",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Local-Memory-MemoryFileSourceStream.html#method_size"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryFileSourceStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Local-Memory-MemoryFileSourceStream.html#method_version"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryStream",
             "name": "MemoryStream",
             "summary": "",
@@ -408,13 +488,18 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryStream\u003A\u003AreadLines\u0028\u0029",
             "name": "readLines",
-            "summary": "Yields\u0020the\u0020stream\u0027s\u0020lines\u0020with\u0020the\u0020separator\u0020stripped\u003A\u0020a\u00200\u002Dbyte\u0020stream\u0020yields\u0020nothing,\u0020a\u0020separator\u0020that\u0020ends\u0020the\nstream\u0020opens\u0020no\u0020further\u0020line,\u0020and\u0020every\u0020other\u0020empty\u0020line\u0020is\u0020yielded\u0020as\u0020\u0027\u0027.\u0020The\u0020separator\u0020is\u0020matched\u0020byte\u0020for\nbyte\u003B\u0020no\u0020\u0022\\r\u0022\u0020is\u0020stripped.\u0020\u0022x\\ny\\n\u0022\u0020\u002D\u003E\u0020\u005B\u0022x\u0022,\u0022y\u0022\u005D,\u0020\u0022x\\n\\ny\u0022\u0020\u002D\u003E\u0020\u005B\u0022x\u0022,\u0022\u0022,\u0022y\u0022\u005D,\u0020\u0022x\\n\\n\u0022\u0020\u002D\u003E\u0020\u005B\u0022x\u0022,\u0022\u0022\u005D,\n\u0022x\\r\\ny\u0022\u0020\u002D\u003E\u0020\u005B\u0022x\\r\u0022,\u0022y\u0022\u005D,\u0020\u0022\u0022\u0020\u002D\u003E\u0020\u005B\u005D.",
+            "summary": "",
             "url": "classes/Flow-Filesystem-Local-Memory-MemoryStream.html#method_readLines"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryStream\u003A\u003Asize\u0028\u0029",
             "name": "size",
             "summary": "",
             "url": "classes/Flow-Filesystem-Local-Memory-MemoryStream.html#method_size"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Local-Memory-MemoryStream.html#method_version"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Local\\MemoryFilesystem",
             "name": "MemoryFilesystem",
@@ -470,6 +555,11 @@ Search.appendIndex(
             "name": "readFrom",
             "summary": "",
             "url": "classes/Flow-Filesystem-Local-MemoryFilesystem.html#method_readFrom"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\MemoryFilesystem\u003A\u003Areplace\u0028\u0029",
+            "name": "replace",
+            "summary": "Bytes\u0020become\u0020visible\u0020whole\u0020at\u0020close\u0028\u0029.",
+            "url": "classes/Flow-Filesystem-Local-MemoryFilesystem.html#method_replace"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Local\\MemoryFilesystem\u003A\u003Arm\u0028\u0029",
             "name": "rm",
@@ -545,6 +635,11 @@ Search.appendIndex(
             "name": "readFrom",
             "summary": "",
             "url": "classes/Flow-Filesystem-Local-NativeLocalFilesystem.html#method_readFrom"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\NativeLocalFilesystem\u003A\u003Areplace\u0028\u0029",
+            "name": "replace",
+            "summary": "Bytes\u0020become\u0020visible\u0020whole\u0020at\u0020close\u0028\u0029.",
+            "url": "classes/Flow-Filesystem-Local-NativeLocalFilesystem.html#method_replace"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Local\\NativeLocalFilesystem\u003A\u003Arm\u0028\u0029",
             "name": "rm",
@@ -636,6 +731,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Filesystem-Local-StdOut-StdOutDestinationStream.html#method_path"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\StdOut\\StdOutDestinationStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Local-StdOut-StdOutDestinationStream.html#method_version"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\Local\\StdOutFilesystem",
             "name": "StdOutFilesystem",
             "summary": "",
@@ -690,6 +790,11 @@ Search.appendIndex(
             "name": "readFrom",
             "summary": "",
             "url": "classes/Flow-Filesystem-Local-StdOutFilesystem.html#method_readFrom"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Local\\StdOutFilesystem\u003A\u003Areplace\u0028\u0029",
+            "name": "replace",
+            "summary": "Bytes\u0020become\u0020visible\u0020whole\u0020at\u0020close\u0028\u0029.",
+            "url": "classes/Flow-Filesystem-Local-StdOutFilesystem.html#method_replace"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Local\\StdOutFilesystem\u003A\u003Arm\u0028\u0029",
             "name": "rm",
@@ -1671,6 +1776,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Filesystem-SourceStream.html#method_size"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\SourceStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-SourceStream.html#method_version"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\Block\\BlockVoidLifecycle",
             "name": "BlockVoidLifecycle",
             "summary": "",
@@ -1756,6 +1866,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Filesystem-Stream-Block.html#method___construct"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\Stream\\Block\u003A\u003A__destruct\u0028\u0029",
+            "name": "__destruct",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Stream-Block.html#method___destruct"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\Block\u003A\u003Aappend\u0028\u0029",
             "name": "append",
             "summary": "",
@@ -1835,6 +1950,11 @@ Search.appendIndex(
             "name": "size",
             "summary": "",
             "url": "classes/Flow-Filesystem-Stream-BlockCachedSourceStream.html#method_size"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Stream\\BlockCachedSourceStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Stream-BlockCachedSourceStream.html#method_version"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\BlockFactory",
             "name": "BlockFactory",
@@ -1951,6 +2071,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Filesystem-Stream-MemorySourceStream.html#method_size"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\Stream\\MemorySourceStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Stream-MemorySourceStream.html#method_version"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\Mode",
             "name": "Mode",
             "summary": "",
@@ -2006,6 +2131,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Filesystem-Stream-NativeLocalDestinationStream.html#method___construct"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\Stream\\NativeLocalDestinationStream\u003A\u003A__destruct\u0028\u0029",
+            "name": "__destruct",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Stream-NativeLocalDestinationStream.html#method___destruct"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\NativeLocalDestinationStream\u003A\u003AopenAppend\u0028\u0029",
             "name": "openAppend",
             "summary": "",
@@ -2020,6 +2150,11 @@ Search.appendIndex(
             "name": "openExclusive",
             "summary": "",
             "url": "classes/Flow-Filesystem-Stream-NativeLocalDestinationStream.html#method_openExclusive"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Stream\\NativeLocalDestinationStream\u003A\u003AopenReplacing\u0028\u0029",
+            "name": "openReplacing",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Stream-NativeLocalDestinationStream.html#method_openReplacing"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\NativeLocalDestinationStream\u003A\u003Aappend\u0028\u0029",
             "name": "append",
@@ -2045,6 +2180,11 @@ Search.appendIndex(
             "name": "path",
             "summary": "",
             "url": "classes/Flow-Filesystem-Stream-NativeLocalDestinationStream.html#method_path"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Stream\\NativeLocalDestinationStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Stream-NativeLocalDestinationStream.html#method_version"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\NativeLocalSourceStream",
             "name": "NativeLocalSourceStream",
@@ -2101,6 +2241,11 @@ Search.appendIndex(
             "summary": "The\u0020size\u0020of\u0020the\u0020open\u0020file\u003A\u0020a\u0020stat\u0020of\u0020the\u0020handle,\u0020not\u0020of\u0020the\u0020path,\u0020which\u0020after\u0020a\u0020rename\u002Dover\u0020names\u0020another\u0020file.",
             "url": "classes/Flow-Filesystem-Stream-NativeLocalSourceStream.html#method_size"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\Stream\\NativeLocalSourceStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Stream-NativeLocalSourceStream.html#method_version"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\RangeSourceStream",
             "name": "RangeSourceStream",
             "summary": "Reads\u0020go\u0020through\u0020the\u0020inner\u0020read\u0028\u0029,\u0020so\u0020a\u0020remote\u0020stream\u0020fetches\u0020only\u0020the\u0020window.",
@@ -2150,6 +2295,11 @@ Search.appendIndex(
             "name": "size",
             "summary": "",
             "url": "classes/Flow-Filesystem-Stream-RangeSourceStream.html#method_size"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Stream\\RangeSourceStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Stream-RangeSourceStream.html#method_version"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\RangeSourceStream\u003A\u003Astart\u0028\u0029",
             "name": "start",
@@ -2371,6 +2521,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Filesystem-Stream-StringDestinationStream.html#method_path"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\Stream\\StringDestinationStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Stream-StringDestinationStream.html#method_version"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\StringSourceStream",
             "name": "StringSourceStream",
             "summary": "",
@@ -2420,6 +2575,11 @@ Search.appendIndex(
             "name": "size",
             "summary": "",
             "url": "classes/Flow-Filesystem-Stream-StringSourceStream.html#method_size"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Stream\\StringSourceStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Stream-StringSourceStream.html#method_version"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\VoidStream",
             "name": "VoidStream",
@@ -2480,6 +2640,11 @@ Search.appendIndex(
             "name": "size",
             "summary": "",
             "url": "classes/Flow-Filesystem-Stream-VoidStream.html#method_size"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Stream\\VoidStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Stream-VoidStream.html#method_version"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\VoidStreamWrapper",
             "name": "VoidStreamWrapper",
@@ -2696,6 +2861,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Filesystem-Telemetry-TraceableDestinationStream.html#method_path"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\Telemetry\\TraceableDestinationStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Telemetry-TraceableDestinationStream.html#method_version"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\Telemetry\\TraceableFilesystem",
             "name": "TraceableFilesystem",
             "summary": "Rebuilt\u0020as\u0020its\u0020inner\u0020filesystem\u003A\u0020the\u0020configuration\u0020is\u0020the\u0020inner\u0027s,\u0020whatever\u0020its\u0020shape.",
@@ -2750,6 +2920,11 @@ Search.appendIndex(
             "name": "readFrom",
             "summary": "",
             "url": "classes/Flow-Filesystem-Telemetry-TraceableFilesystem.html#method_readFrom"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Telemetry\\TraceableFilesystem\u003A\u003Areplace\u0028\u0029",
+            "name": "replace",
+            "summary": "Bytes\u0020become\u0020visible\u0020whole\u0020at\u0020close\u0028\u0029.",
+            "url": "classes/Flow-Filesystem-Telemetry-TraceableFilesystem.html#method_replace"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Telemetry\\TraceableFilesystem\u003A\u003Arm\u0028\u0029",
             "name": "rm",
@@ -2821,6 +2996,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Filesystem-Telemetry-TraceableSourceStream.html#method_size"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\Telemetry\\TraceableSourceStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Telemetry-TraceableSourceStream.html#method_version"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\Testing\\FilesystemOperation",
             "name": "FilesystemOperation",
             "summary": "",
@@ -2850,6 +3030,11 @@ Search.appendIndex(
             "name": "ReadFrom",
             "summary": "",
             "url": "classes/Flow-Filesystem-Testing-FilesystemOperation.html#enumcase_ReadFrom"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Testing\\FilesystemOperation\u003A\u003AReplace",
+            "name": "Replace",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Testing-FilesystemOperation.html#enumcase_Replace"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Testing\\FilesystemOperation\u003A\u003ARm",
             "name": "Rm",
@@ -2925,6 +3110,11 @@ Search.appendIndex(
             "name": "readFrom",
             "summary": "",
             "url": "classes/Flow-Filesystem-Testing-InterceptedFilesystem.html#method_readFrom"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Testing\\InterceptedFilesystem\u003A\u003Areplace\u0028\u0029",
+            "name": "replace",
+            "summary": "Bytes\u0020become\u0020visible\u0020whole\u0020at\u0020close\u0028\u0029.",
+            "url": "classes/Flow-Filesystem-Testing-InterceptedFilesystem.html#method_replace"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Testing\\InterceptedFilesystem\u003A\u003Arm\u0028\u0029",
             "name": "rm",

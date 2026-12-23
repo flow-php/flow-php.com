@@ -166,6 +166,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Azure-SDK-BlobService-CopyBlob-CopyBlobOptions.html#method_withDeleteType"
         },                {
+            "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\CopyBlob\\CopyBlobOptions\u003A\u003AwithSourceIfMatch\u0028\u0029",
+            "name": "withSourceIfMatch",
+            "summary": "",
+            "url": "classes/Flow-Azure-SDK-BlobService-CopyBlob-CopyBlobOptions.html#method_withSourceIfMatch"
+        },                {
             "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\CopyBlob\\CopyBlobOptions\u003A\u003AwithLeaseId\u0028\u0029",
             "name": "withLeaseId",
             "summary": "",
@@ -290,6 +295,11 @@ Search.appendIndex(
             "name": "withDeleteType",
             "summary": "",
             "url": "classes/Flow-Azure-SDK-BlobService-DeleteBlob-DeleteBlobOptions.html#method_withDeleteType"
+        },                {
+            "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\DeleteBlob\\DeleteBlobOptions\u003A\u003AwithIfMatch\u0028\u0029",
+            "name": "withIfMatch",
+            "summary": "",
+            "url": "classes/Flow-Azure-SDK-BlobService-DeleteBlob-DeleteBlobOptions.html#method_withIfMatch"
         },                {
             "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\DeleteBlob\\DeleteBlobOptions\u003A\u003AwithLeaseId\u0028\u0029",
             "name": "withLeaseId",
@@ -466,6 +476,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Azure-SDK-BlobService-GetBlob-BlobContent.html#method_content"
         },                {
+            "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\GetBlob\\BlobContent\u003A\u003Aetag\u0028\u0029",
+            "name": "etag",
+            "summary": "",
+            "url": "classes/Flow-Azure-SDK-BlobService-GetBlob-BlobContent.html#method_etag"
+        },                {
             "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\GetBlob\\BlobContent\u003A\u003Alength\u0028\u0029",
             "name": "length",
             "summary": "",
@@ -495,6 +510,11 @@ Search.appendIndex(
             "name": "withEncryption",
             "summary": "",
             "url": "classes/Flow-Azure-SDK-BlobService-GetBlob-GetBlobOptions.html#method_withEncryption"
+        },                {
+            "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\GetBlob\\GetBlobOptions\u003A\u003AwithIfMatch\u0028\u0029",
+            "name": "withIfMatch",
+            "summary": "",
+            "url": "classes/Flow-Azure-SDK-BlobService-GetBlob-GetBlobOptions.html#method_withIfMatch"
         },                {
             "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\GetBlob\\GetBlobOptions\u003A\u003AwithLeaseId\u0028\u0029",
             "name": "withLeaseId",
@@ -606,6 +626,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Azure-SDK-BlobService-GetBlobProperties-BlobProperties.html#method_contentType"
         },                {
+            "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\GetBlobProperties\\BlobProperties\u003A\u003Aetag\u0028\u0029",
+            "name": "etag",
+            "summary": "",
+            "url": "classes/Flow-Azure-SDK-BlobService-GetBlobProperties-BlobProperties.html#method_etag"
+        },                {
             "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\GetBlobProperties\\BlobProperties\u003A\u003AlastModifiedAt\u0028\u0029",
             "name": "lastModifiedAt",
             "summary": "",
@@ -640,6 +665,11 @@ Search.appendIndex(
             "name": "withEncryption",
             "summary": "",
             "url": "classes/Flow-Azure-SDK-BlobService-GetBlobProperties-GetBlobPropertiesOptions.html#method_withEncryption"
+        },                {
+            "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\GetBlobProperties\\GetBlobPropertiesOptions\u003A\u003AwithIfMatch\u0028\u0029",
+            "name": "withIfMatch",
+            "summary": "",
+            "url": "classes/Flow-Azure-SDK-BlobService-GetBlobProperties-GetBlobPropertiesOptions.html#method_withIfMatch"
         },                {
             "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\GetBlobProperties\\GetBlobPropertiesOptions\u003A\u003AwithLeaseId\u0028\u0029",
             "name": "withLeaseId",
@@ -1011,15 +1041,50 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Azure-SDK-BlobService-PutBlockBlob-PutBlockBlobOptions.html#method_toURIParameters"
         },                {
+            "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\PutBlockBlob\\PutBlockBlobOptions\u003A\u003AwithCacheControl\u0028\u0029",
+            "name": "withCacheControl",
+            "summary": "",
+            "url": "classes/Flow-Azure-SDK-BlobService-PutBlockBlob-PutBlockBlobOptions.html#method_withCacheControl"
+        },                {
+            "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\PutBlockBlob\\PutBlockBlobOptions\u003A\u003AwithContentDisposition\u0028\u0029",
+            "name": "withContentDisposition",
+            "summary": "",
+            "url": "classes/Flow-Azure-SDK-BlobService-PutBlockBlob-PutBlockBlobOptions.html#method_withContentDisposition"
+        },                {
+            "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\PutBlockBlob\\PutBlockBlobOptions\u003A\u003AwithContentEncoding\u0028\u0029",
+            "name": "withContentEncoding",
+            "summary": "",
+            "url": "classes/Flow-Azure-SDK-BlobService-PutBlockBlob-PutBlockBlobOptions.html#method_withContentEncoding"
+        },                {
+            "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\PutBlockBlob\\PutBlockBlobOptions\u003A\u003AwithContentLanguage\u0028\u0029",
+            "name": "withContentLanguage",
+            "summary": "",
+            "url": "classes/Flow-Azure-SDK-BlobService-PutBlockBlob-PutBlockBlobOptions.html#method_withContentLanguage"
+        },                {
+            "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\PutBlockBlob\\PutBlockBlobOptions\u003A\u003AwithContentType\u0028\u0029",
+            "name": "withContentType",
+            "summary": "",
+            "url": "classes/Flow-Azure-SDK-BlobService-PutBlockBlob-PutBlockBlobOptions.html#method_withContentType"
+        },                {
             "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\PutBlockBlob\\PutBlockBlobOptions\u003A\u003AwithEncryption\u0028\u0029",
             "name": "withEncryption",
             "summary": "",
             "url": "classes/Flow-Azure-SDK-BlobService-PutBlockBlob-PutBlockBlobOptions.html#method_withEncryption"
         },                {
+            "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\PutBlockBlob\\PutBlockBlobOptions\u003A\u003AwithIfMatch\u0028\u0029",
+            "name": "withIfMatch",
+            "summary": "",
+            "url": "classes/Flow-Azure-SDK-BlobService-PutBlockBlob-PutBlockBlobOptions.html#method_withIfMatch"
+        },                {
             "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\PutBlockBlob\\PutBlockBlobOptions\u003A\u003AwithIfNoneMatch\u0028\u0029",
             "name": "withIfNoneMatch",
             "summary": "",
             "url": "classes/Flow-Azure-SDK-BlobService-PutBlockBlob-PutBlockBlobOptions.html#method_withIfNoneMatch"
+        },                {
+            "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\PutBlockBlob\\PutBlockBlobOptions\u003A\u003AwithMetadata\u0028\u0029",
+            "name": "withMetadata",
+            "summary": "",
+            "url": "classes/Flow-Azure-SDK-BlobService-PutBlockBlob-PutBlockBlobOptions.html#method_withMetadata"
         },                {
             "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\PutBlockBlob\\PutBlockBlobOptions\u003A\u003AwithRequestId\u0028\u0029",
             "name": "withRequestId",
@@ -1065,6 +1130,11 @@ Search.appendIndex(
             "name": "withEncryption",
             "summary": "",
             "url": "classes/Flow-Azure-SDK-BlobService-PutBlockBlobBlock-PutBlockBlobBlockOptions.html#method_withEncryption"
+        },                {
+            "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\PutBlockBlobBlock\\PutBlockBlobBlockOptions\u003A\u003AwithSourceIfMatch\u0028\u0029",
+            "name": "withSourceIfMatch",
+            "summary": "",
+            "url": "classes/Flow-Azure-SDK-BlobService-PutBlockBlobBlock-PutBlockBlobBlockOptions.html#method_withSourceIfMatch"
         },                {
             "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\PutBlockBlobBlock\\PutBlockBlobBlockOptions\u003A\u003AwithRequestId\u0028\u0029",
             "name": "withRequestId",
@@ -1140,6 +1210,11 @@ Search.appendIndex(
             "name": "withEncryption",
             "summary": "",
             "url": "classes/Flow-Azure-SDK-BlobService-PutBlockBlobBlockList-PutBlockBlobBlockListOptions.html#method_withEncryption"
+        },                {
+            "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\PutBlockBlobBlockList\\PutBlockBlobBlockListOptions\u003A\u003AwithIfMatch\u0028\u0029",
+            "name": "withIfMatch",
+            "summary": "",
+            "url": "classes/Flow-Azure-SDK-BlobService-PutBlockBlobBlockList-PutBlockBlobBlockListOptions.html#method_withIfMatch"
         },                {
             "fqsen": "\\Flow\\Azure\\SDK\\BlobService\\PutBlockBlobBlockList\\PutBlockBlobBlockListOptions\u003A\u003AwithIfNoneMatch\u0028\u0029",
             "name": "withIfNoneMatch",

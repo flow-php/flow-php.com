@@ -36,10 +36,20 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Filesystem-Bridge-Azure-AzureBlobDestinationStream.html#method_openBlank"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\Bridge\\Azure\\AzureBlobDestinationStream\u003A\u003AopenCopy\u0028\u0029",
+            "name": "openCopy",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Bridge-Azure-AzureBlobDestinationStream.html#method_openCopy"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\Bridge\\Azure\\AzureBlobDestinationStream\u003A\u003AopenExclusive\u0028\u0029",
             "name": "openExclusive",
             "summary": "",
             "url": "classes/Flow-Filesystem-Bridge-Azure-AzureBlobDestinationStream.html#method_openExclusive"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Bridge\\Azure\\AzureBlobDestinationStream\u003A\u003AopenReplacing\u0028\u0029",
+            "name": "openReplacing",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Bridge-Azure-AzureBlobDestinationStream.html#method_openReplacing"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Bridge\\Azure\\AzureBlobDestinationStream\u003A\u003Aappend\u0028\u0029",
             "name": "append",
@@ -65,6 +75,11 @@ Search.appendIndex(
             "name": "path",
             "summary": "",
             "url": "classes/Flow-Filesystem-Bridge-Azure-AzureBlobDestinationStream.html#method_path"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Bridge\\Azure\\AzureBlobDestinationStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Bridge-Azure-AzureBlobDestinationStream.html#method_version"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Bridge\\Azure\\AzureBlobFilesystem",
             "name": "AzureBlobFilesystem",
@@ -120,6 +135,11 @@ Search.appendIndex(
             "name": "readFrom",
             "summary": "",
             "url": "classes/Flow-Filesystem-Bridge-Azure-AzureBlobFilesystem.html#method_readFrom"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Bridge\\Azure\\AzureBlobFilesystem\u003A\u003Areplace\u0028\u0029",
+            "name": "replace",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Bridge-Azure-AzureBlobFilesystem.html#method_replace"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Bridge\\Azure\\AzureBlobFilesystem\u003A\u003Arm\u0028\u0029",
             "name": "rm",
@@ -190,6 +210,11 @@ Search.appendIndex(
             "name": "size",
             "summary": "",
             "url": "classes/Flow-Filesystem-Bridge-Azure-AzureBlobSourceStream.html#method_size"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Bridge\\Azure\\AzureBlobSourceStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Bridge-Azure-AzureBlobSourceStream.html#method_version"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Bridge\\Azure\\BlobServiceSource",
             "name": "BlobServiceSource",

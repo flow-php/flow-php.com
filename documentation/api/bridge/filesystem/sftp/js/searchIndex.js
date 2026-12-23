@@ -331,6 +331,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Filesystem-Bridge-SFTP-SFTPDestinationStream.html#method_path"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\Bridge\\SFTP\\SFTPDestinationStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Bridge-SFTP-SFTPDestinationStream.html#method_version"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\Bridge\\SFTP\\SFTPFilesystem",
             "name": "SFTPFilesystem",
             "summary": "",
@@ -385,6 +390,11 @@ Search.appendIndex(
             "name": "readFrom",
             "summary": "",
             "url": "classes/Flow-Filesystem-Bridge-SFTP-SFTPFilesystem.html#method_readFrom"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Bridge\\SFTP\\SFTPFilesystem\u003A\u003Areplace\u0028\u0029",
+            "name": "replace",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Bridge-SFTP-SFTPFilesystem.html#method_replace"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Bridge\\SFTP\\SFTPFilesystem\u003A\u003Arm\u0028\u0029",
             "name": "rm",
@@ -495,6 +505,11 @@ Search.appendIndex(
             "name": "size",
             "summary": "",
             "url": "classes/Flow-Filesystem-Bridge-SFTP-SFTPSourceStream.html#method_size"
+        },                {
+            "fqsen": "\\Flow\\Filesystem\\Bridge\\SFTP\\SFTPSourceStream\u003A\u003Aversion\u0028\u0029",
+            "name": "version",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Bridge-SFTP-SFTPSourceStream.html#method_version"
         },                {
             "fqsen": "\\",
             "name": "\\",
