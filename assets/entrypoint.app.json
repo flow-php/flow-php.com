@@ -11,6 +11,7 @@
     "\/assets\/controllers\/list_filter_controller.js",
     "\/assets\/controllers\/tag_filter_controller.js",
     "\/assets\/controllers\/work_shop_confetti_controller.js",
+    "\/assets\/controllers\/holiday_switch_controller.js",
     "\/assets\/controllers\/clipboard_controller.js",
     "\/assets\/controllers\/work_shop_nav_controller.js",
     "\/assets\/controllers\/scroll_to_top_controller.js",

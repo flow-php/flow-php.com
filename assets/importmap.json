@@ -8,7 +8,7 @@
         "type": "js"
     },
     "\/assets\/@symfony\/stimulus-bundle\/controllers.js": {
-        "path": "\/assets\/@symfony\/stimulus-bundle\/controllers-5ngduMF.js",
+        "path": "\/assets\/@symfony\/stimulus-bundle\/controllers-Agp5-mm.js",
         "type": "js"
     },
     "\/assets\/controllers\/mermaid_controller.js": {
@@ -29,6 +29,10 @@
     },
     "\/assets\/controllers\/work_shop_confetti_controller.js": {
         "path": "\/assets\/controllers\/work_shop_confetti_controller-luccA3W.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/holiday_switch_controller.js": {
+        "path": "\/assets\/controllers\/holiday_switch_controller-8rNHYXi.js",
         "type": "js"
     },
     "\/assets\/controllers\/clipboard_controller.js": {
@@ -96,7 +100,7 @@
         "type": "js"
     },
     "\/assets\/controllers\/work_shop_checkout_controller.js": {
-        "path": "\/assets\/controllers\/work_shop_checkout_controller-RhJAlMy.js",
+        "path": "\/assets\/controllers\/work_shop_checkout_controller-It59bK_.js",
         "type": "js"
     },
     "\/assets\/controllers\/code_tabs_controller.js": {
