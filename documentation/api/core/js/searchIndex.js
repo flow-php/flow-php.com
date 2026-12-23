@@ -8916,6 +8916,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-ETL-Functions-Parameter.html#method_asInstancesOf"
         },                {
+            "fqsen": "\\Flow\\ETL\\Functions\\Parameter\u003A\u003AasDocuments\u0028\u0029",
+            "name": "asDocuments",
+            "summary": "",
+            "url": "classes/Flow-ETL-Functions-Parameter.html#method_asDocuments"
+        },                {
             "fqsen": "\\Flow\\ETL\\Functions\\Parameter\u003A\u003AasInts\u0028\u0029",
             "name": "asInts",
             "summary": "\u0024default\u0020applies\u0020to\u0020a\u0020NULL\u0020input\u0020only\u0020\u002D\u0020a\u0020malformed\u0020value\u0020always\u0020throws.",
@@ -10755,6 +10760,11 @@ Search.appendIndex(
             "name": "xpath",
             "summary": "",
             "url": "classes/Flow-ETL-Functions-ScalarFunctionChain.html#method_xpath"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Functions\\ScalarFunctionChain\u003A\u003AxpathUnpack\u0028\u0029",
+            "name": "xpathUnpack",
+            "summary": "",
+            "url": "classes/Flow-ETL-Functions-ScalarFunctionChain.html#method_xpathUnpack"
         },                {
             "fqsen": "\\Flow\\ETL\\Functions\\Size",
             "name": "Size",
@@ -12845,6 +12855,46 @@ Search.appendIndex(
             "name": "eval",
             "summary": "One\u0020column\u0020of\u0020\u0024rows\u002D\u003Ecount\u0028\u0029\u0020values,\u0020of\u0020returns\u0028\u0029\u0027s\u0020type\u0020\u0028nullable\u0029,\u0020same\u0020row\u0020order.",
             "url": "classes/Flow-ETL-Functions-XPath.html#method_eval"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Functions\\XPathUnpack",
+            "name": "XPathUnpack",
+            "summary": "",
+            "url": "classes/Flow-ETL-Functions-XPathUnpack.html"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Functions\\XPathUnpack\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/Flow-ETL-Functions-XPathUnpack.html#method___construct"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Functions\\XPathUnpack\u003A\u003AfromDescription\u0028\u0029",
+            "name": "fromDescription",
+            "summary": "",
+            "url": "classes/Flow-ETL-Functions-XPathUnpack.html#method_fromDescription"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Functions\\XPathUnpack\u003A\u003Adescribe\u0028\u0029",
+            "name": "describe",
+            "summary": "",
+            "url": "classes/Flow-ETL-Functions-XPathUnpack.html#method_describe"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Functions\\XPathUnpack\u003A\u003Achildren\u0028\u0029",
+            "name": "children",
+            "summary": "Every\u0020operand\u0020of\u0020this\u0020node\u0020that\u0020is\u0020an\u0020expression,\u0020in\u0020constructor\u0020order.",
+            "url": "classes/Flow-ETL-Functions-XPathUnpack.html#method_children"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Functions\\XPathUnpack\u003A\u003Aeval\u0028\u0029",
+            "name": "eval",
+            "summary": "One\u0020column\u0020of\u0020\u0024rows\u002D\u003Ecount\u0028\u0029\u0020values,\u0020of\u0020returns\u0028\u0029\u0027s\u0020type\u0020\u0028nullable\u0029,\u0020same\u0020row\u0020order.",
+            "url": "classes/Flow-ETL-Functions-XPathUnpack.html#method_eval"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Functions\\XPathUnpack\u003A\u003Areturns\u0028\u0029",
+            "name": "returns",
+            "summary": "The\u0020type\u0020of\u0020the\u0020column\u0020this\u0020function\u0020produces,\u0020before\u0020any\u0020row\u0020is\u0020read.",
+            "url": "classes/Flow-ETL-Functions-XPathUnpack.html#method_returns"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Functions\\XPathUnpack\u003A\u003AwithChildren\u0028\u0029",
+            "name": "withChildren",
+            "summary": "A\u0020copy\u0020of\u0020this\u0020node\u0020with\u0020\u0024children\u0020in\u0020place\u0020of\u0020children\u0028\u0029\u003A\u0020same\u0020count,\u0020same\u0020order,\u0020same\nper\u002Delement\u0020narrowing.\u0020Never\u0020mutates\u0020\u0024this.",
+            "url": "classes/Flow-ETL-Functions-XPathUnpack.html#method_withChildren"
         },                {
             "fqsen": "\\Flow\\ETL\\IO\\CorruptedRecordsRouter",
             "name": "CorruptedRecordsRouter",

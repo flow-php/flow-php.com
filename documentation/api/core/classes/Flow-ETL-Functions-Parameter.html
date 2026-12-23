@@ -131,7 +131,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">41</span>
+    <span class="phpdocumentor-element-found-in__line">44</span>
 
     </aside>
 
@@ -182,6 +182,12 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <a class="" href="classes/Flow-ETL-Functions-Parameter.html#method_asBooleans">asBooleans()</a>
     <span>
                                 &nbsp;: array&lt;int, bool|null&gt;    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Flow-ETL-Functions-Parameter.html#method_asDocuments">asDocuments()</a>
+    <span>
+                                &nbsp;: array&lt;int, <abbr title="\DOMDocument">DOMDocument</abbr>|null&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
@@ -293,7 +299,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">45</span>
+    <span class="phpdocumentor-element-found-in__line">48</span>
 
     </aside>
 
@@ -337,7 +343,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">61</span>
+    <span class="phpdocumentor-element-found-in__line">64</span>
 
     </aside>
 
@@ -385,7 +391,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">53</span>
+    <span class="phpdocumentor-element-found-in__line">56</span>
 
     </aside>
 
@@ -440,7 +446,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">136</span>
+    <span class="phpdocumentor-element-found-in__line">139</span>
 
     </aside>
 
@@ -487,6 +493,65 @@ throws, naming its row - optional() is the door for pipelines that want the old 
             -public
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_asDocuments">
+        asDocuments()
+        <a href="classes/Flow-ETL-Functions-Parameter.html#method_asDocuments" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">200</span>
+
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">asDocuments</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-ETL-Values-Rows.html"><abbr title="\Flow\ETL\Values\Rows">Rows</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$rows</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-ETL-Values-Column-Backend.html"><abbr title="\Flow\ETL\Values\Column\Backend">Backend</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$backend</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;int, <abbr title="\DOMDocument">DOMDocument</abbr>|null&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$rows</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Flow-ETL-Values-Rows.html"><abbr title="\Flow\ETL\Values\Rows">Rows</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$backend</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Flow-ETL-Values-Column-Backend.html"><abbr title="\Flow\ETL\Values\Column\Backend">Backend</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;int, <abbr title="\DOMDocument">DOMDocument</abbr>|null&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>a node without a parent is copied into a new document</p>
+</section>
+
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_asEnums">
         asEnums()
         <a href="classes/Flow-ETL-Functions-Parameter.html#method_asEnums" class="headerlink"><i class="fas fa-link"></i></a>
@@ -495,7 +560,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">175</span>
+    <span class="phpdocumentor-element-found-in__line">178</span>
 
     </aside>
 
@@ -570,7 +635,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">188</span>
+    <span class="phpdocumentor-element-found-in__line">191</span>
 
     </aside>
 
@@ -645,7 +710,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">211</span>
+    <span class="phpdocumentor-element-found-in__line">248</span>
 
     </aside>
 
@@ -700,7 +765,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">199</span>
+    <span class="phpdocumentor-element-found-in__line">236</span>
 
     </aside>
 
@@ -763,7 +828,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">262</span>
+    <span class="phpdocumentor-element-found-in__line">299</span>
 
     </aside>
 
@@ -825,7 +890,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">242</span>
+    <span class="phpdocumentor-element-found-in__line">279</span>
 
     </aside>
 
@@ -896,7 +961,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">299</span>
+    <span class="phpdocumentor-element-found-in__line">336</span>
 
     </aside>
 
@@ -959,7 +1024,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">225</span>
+    <span class="phpdocumentor-element-found-in__line">262</span>
 
     </aside>
 
@@ -1014,7 +1079,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">348</span>
+    <span class="phpdocumentor-element-found-in__line">385</span>
 
     </aside>
 
@@ -1077,7 +1142,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">369</span>
+    <span class="phpdocumentor-element-found-in__line">406</span>
 
     </aside>
 
@@ -1152,7 +1217,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">380</span>
+    <span class="phpdocumentor-element-found-in__line">417</span>
 
     </aside>
 
@@ -1207,7 +1272,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">100</span>
+    <span class="phpdocumentor-element-found-in__line">103</span>
 
     </aside>
 
@@ -1275,7 +1340,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/core/etl/src/Flow/ETL/Functions/Parameter.php"><a href="files/src-core-etl-src-flow-etl-functions-parameter.html"><abbr title="src/core/etl/src/Flow/ETL/Functions/Parameter.php">Parameter.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">398</span>
+    <span class="phpdocumentor-element-found-in__line">435</span>
 
     </aside>
 
@@ -1342,6 +1407,7 @@ throws, naming its row - optional() is the door for pipelines that want the old 
                                             <li class=""><a href="classes/Flow-ETL-Functions-Parameter.html#method_arraysOf">arraysOf()</a></li>
                                             <li class=""><a href="classes/Flow-ETL-Functions-Parameter.html#method_asArrays">asArrays()</a></li>
                                             <li class=""><a href="classes/Flow-ETL-Functions-Parameter.html#method_asBooleans">asBooleans()</a></li>
+                                            <li class=""><a href="classes/Flow-ETL-Functions-Parameter.html#method_asDocuments">asDocuments()</a></li>
                                             <li class=""><a href="classes/Flow-ETL-Functions-Parameter.html#method_asEnums">asEnums()</a></li>
                                             <li class=""><a href="classes/Flow-ETL-Functions-Parameter.html#method_asInstancesOf">asInstancesOf()</a></li>
                                             <li class=""><a href="classes/Flow-ETL-Functions-Parameter.html#method_asIntegerColumn">asIntegerColumn()</a></li>
