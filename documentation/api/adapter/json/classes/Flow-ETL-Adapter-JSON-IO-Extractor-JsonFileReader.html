@@ -154,6 +154,19 @@
 
 
 
+<h4 id="toc-constants">
+    Constants
+    <a href="classes/Flow-ETL-Adapter-JSON-IO-Extractor-JsonFileReader.html#toc-constants" class="headerlink"><i class="fas fa-link"></i></a>
+
+</h4>
+<dl class="phpdocumentor-table-of-contents">
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/Flow-ETL-Adapter-JSON-IO-Extractor-JsonFileReader.html#constant_BLOCK">BLOCK</a>
+    <span>
+        &nbsp;: int&nbsp;= 8 * 1024 * 1024                            </span>
+</dt>
+
+    </dl>
 
 
 <h4 id="toc-properties">
@@ -187,7 +200,7 @@
     <span>
                                 &nbsp;: <abbr title="\Generator">Generator</abbr>&lt;int, string&gt;    </span>
 </dt>
-<dd>$first must be exactly $stream-&gt;read(self::CHUNK, 0) - the loop resumes at offset self::CHUNK.</dd>
+<dd>$first is the start of the stream, of any length.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Flow-ETL-Adapter-JSON-IO-Extractor-JsonFileReader.html#method_describe">describe()</a>
@@ -240,6 +253,43 @@
 
 
         
+    <section class="phpdocumentor-constants">
+        <h3 class="phpdocumentor-elements__header" id="constants">
+            Constants
+            <a href="classes/Flow-ETL-Adapter-JSON-IO-Extractor-JsonFileReader.html#constants" class="headerlink"><i class="fas fa-link"></i></a>
+
+        </h3>
+                    <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_BLOCK">
+        BLOCK
+        <a href="classes/Flow-ETL-Adapter-JSON-IO-Extractor-JsonFileReader.html#constant_BLOCK" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/IO/Extractor/JsonFileReader.php"><a href="files/src-adapter-etl-adapter-json-src-flow-etl-adapter-json-io-extractor-jsonfilereader.html"><abbr title="src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/IO/Extractor/JsonFileReader.php">JsonFileReader.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">52</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">int</span>
+    <span class="phpdocumentor-signature__name">BLOCK</span>
+    = <span class="phpdocumentor-signature__default-value">8 * 1024 * 1024</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+            </section>
 
         
     <section class="phpdocumentor-properties">
@@ -376,7 +426,7 @@
 
     </aside>
 
-        <p class="phpdocumentor-summary">$first must be exactly $stream-&gt;read(self::CHUNK, 0) - the loop resumes at offset self::CHUNK.</p>
+        <p class="phpdocumentor-summary">$first is the start of the stream, of any length.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
@@ -466,7 +516,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/IO/Extractor/JsonFileReader.php"><a href="files/src-adapter-etl-adapter-json-src-flow-etl-adapter-json-io-extractor-jsonfilereader.html"><abbr title="src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/IO/Extractor/JsonFileReader.php">JsonFileReader.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">141</span>
+    <span class="phpdocumentor-element-found-in__line">145</span>
 
     </aside>
 
@@ -573,7 +623,7 @@ refuses.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/IO/Extractor/JsonFileReader.php"><a href="files/src-adapter-etl-adapter-json-src-flow-etl-adapter-json-io-extractor-jsonfilereader.html"><abbr title="src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/IO/Extractor/JsonFileReader.php">JsonFileReader.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">170</span>
+    <span class="phpdocumentor-element-found-in__line">174</span>
 
     </aside>
 
@@ -671,7 +721,7 @@ refuses.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/IO/Extractor/JsonFileReader.php"><a href="files/src-adapter-etl-adapter-json-src-flow-etl-adapter-json-io-extractor-jsonfilereader.html"><abbr title="src/adapter/etl-adapter-json/src/Flow/ETL/Adapter/JSON/IO/Extractor/JsonFileReader.php">JsonFileReader.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">222</span>
+    <span class="phpdocumentor-element-found-in__line">226</span>
 
     </aside>
 
@@ -789,10 +839,17 @@ refuses.</p>
             <li class="phpdocumentor-on-this-page-section__title">Table Of Contents</li>
             <li>
                 <ul class="phpdocumentor-list -clean">
+                                        <li><a href="classes/Flow-ETL-Adapter-JSON-IO-Extractor-JsonFileReader.html#toc-constants">Constants</a></li>
                                                             <li><a href="classes/Flow-ETL-Adapter-JSON-IO-Extractor-JsonFileReader.html#toc-properties">Properties</a></li>
                                                             <li><a href="classes/Flow-ETL-Adapter-JSON-IO-Extractor-JsonFileReader.html#toc-methods">Methods</a></li>
                                     </ul>
             </li>
+                            <li class="phpdocumentor-on-this-page-section__title">Constants</li>
+                <li>
+                    <ul class="phpdocumentor-list -clean">
+                                                    <li class=""><a href="classes/Flow-ETL-Adapter-JSON-IO-Extractor-JsonFileReader.html#constant_BLOCK">BLOCK</a></li>
+                                            </ul>
+                </li>
             
                             <li class="phpdocumentor-on-this-page-section__title">Properties</li>
                 <li>

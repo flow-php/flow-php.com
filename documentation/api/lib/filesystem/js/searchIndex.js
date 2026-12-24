@@ -413,7 +413,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryFileSourceStream\u003A\u003Aread\u0028\u0029",
             "name": "read",
-            "summary": "",
+            "summary": "\u002D\u0020a\u0020read\u0020that\u0020starts\u0020at\u0020or\u0020after\u0020the\u0020end\u0020returns\u0020\u0027\u0027\n\u002D\u0020a\u0020read\u0020whose\u0020length\u0020passes\u0020the\u0020end\u0020returns\u0020the\u0020bytes\u0020up\u0020to\u0020the\u0020end\n\u002D\u0020a\u0020negative\u0020offset\u0020counts\u0020from\u0020the\u0020end,\u0020an\u0020offset\u0020before\u0020the\u0020start\u0020reads\u0020from\u0020the\u0020start",
             "url": "classes/Flow-Filesystem-Local-Memory-MemoryFileSourceStream.html#method_read"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Local\\Memory\\MemoryFileSourceStream\u003A\u003AreadLines\u0028\u0029",
@@ -1763,7 +1763,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\Filesystem\\SourceStream\u003A\u003Aread\u0028\u0029",
             "name": "read",
-            "summary": "",
+            "summary": "\u002D\u0020a\u0020read\u0020that\u0020starts\u0020at\u0020or\u0020after\u0020the\u0020end\u0020returns\u0020\u0027\u0027\n\u002D\u0020a\u0020read\u0020whose\u0020length\u0020passes\u0020the\u0020end\u0020returns\u0020the\u0020bytes\u0020up\u0020to\u0020the\u0020end\n\u002D\u0020a\u0020negative\u0020offset\u0020counts\u0020from\u0020the\u0020end,\u0020an\u0020offset\u0020before\u0020the\u0020start\u0020reads\u0020from\u0020the\u0020start",
             "url": "classes/Flow-Filesystem-SourceStream.html#method_read"
         },                {
             "fqsen": "\\Flow\\Filesystem\\SourceStream\u003A\u003AreadLines\u0028\u0029",
@@ -1938,7 +1938,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\BlockCachedSourceStream\u003A\u003Aread\u0028\u0029",
             "name": "read",
-            "summary": "",
+            "summary": "\u002D\u0020a\u0020read\u0020that\u0020starts\u0020at\u0020or\u0020after\u0020the\u0020end\u0020returns\u0020\u0027\u0027\n\u002D\u0020a\u0020read\u0020whose\u0020length\u0020passes\u0020the\u0020end\u0020returns\u0020the\u0020bytes\u0020up\u0020to\u0020the\u0020end\n\u002D\u0020a\u0020negative\u0020offset\u0020counts\u0020from\u0020the\u0020end,\u0020an\u0020offset\u0020before\u0020the\u0020start\u0020reads\u0020from\u0020the\u0020start",
             "url": "classes/Flow-Filesystem-Stream-BlockCachedSourceStream.html#method_read"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\BlockCachedSourceStream\u003A\u003AreadLines\u0028\u0029",
@@ -2058,7 +2058,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\MemorySourceStream\u003A\u003Aread\u0028\u0029",
             "name": "read",
-            "summary": "",
+            "summary": "\u002D\u0020a\u0020read\u0020that\u0020starts\u0020at\u0020or\u0020after\u0020the\u0020end\u0020returns\u0020\u0027\u0027\n\u002D\u0020a\u0020read\u0020whose\u0020length\u0020passes\u0020the\u0020end\u0020returns\u0020the\u0020bytes\u0020up\u0020to\u0020the\u0020end\n\u002D\u0020a\u0020negative\u0020offset\u0020counts\u0020from\u0020the\u0020end,\u0020an\u0020offset\u0020before\u0020the\u0020start\u0020reads\u0020from\u0020the\u0020start",
             "url": "classes/Flow-Filesystem-Stream-MemorySourceStream.html#method_read"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\MemorySourceStream\u003A\u003AreadLines\u0028\u0029",
@@ -2228,7 +2228,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\NativeLocalSourceStream\u003A\u003Aread\u0028\u0029",
             "name": "read",
-            "summary": "",
+            "summary": "\u002D\u0020a\u0020read\u0020that\u0020starts\u0020at\u0020or\u0020after\u0020the\u0020end\u0020returns\u0020\u0027\u0027\n\u002D\u0020a\u0020read\u0020whose\u0020length\u0020passes\u0020the\u0020end\u0020returns\u0020the\u0020bytes\u0020up\u0020to\u0020the\u0020end\n\u002D\u0020a\u0020negative\u0020offset\u0020counts\u0020from\u0020the\u0020end,\u0020an\u0020offset\u0020before\u0020the\u0020start\u0020reads\u0020from\u0020the\u0020start",
             "url": "classes/Flow-Filesystem-Stream-NativeLocalSourceStream.html#method_read"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\NativeLocalSourceStream\u003A\u003AreadLines\u0028\u0029",
@@ -2283,7 +2283,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\RangeSourceStream\u003A\u003Aread\u0028\u0029",
             "name": "read",
-            "summary": "",
+            "summary": "\u002D\u0020a\u0020read\u0020that\u0020starts\u0020at\u0020or\u0020after\u0020the\u0020end\u0020returns\u0020\u0027\u0027\n\u002D\u0020a\u0020read\u0020whose\u0020length\u0020passes\u0020the\u0020end\u0020returns\u0020the\u0020bytes\u0020up\u0020to\u0020the\u0020end\n\u002D\u0020a\u0020negative\u0020offset\u0020counts\u0020from\u0020the\u0020end,\u0020an\u0020offset\u0020before\u0020the\u0020start\u0020reads\u0020from\u0020the\u0020start",
             "url": "classes/Flow-Filesystem-Stream-RangeSourceStream.html#method_read"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\RangeSourceStream\u003A\u003AreadLines\u0028\u0029",
@@ -2563,7 +2563,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\StringSourceStream\u003A\u003Aread\u0028\u0029",
             "name": "read",
-            "summary": "",
+            "summary": "\u002D\u0020a\u0020read\u0020that\u0020starts\u0020at\u0020or\u0020after\u0020the\u0020end\u0020returns\u0020\u0027\u0027\n\u002D\u0020a\u0020read\u0020whose\u0020length\u0020passes\u0020the\u0020end\u0020returns\u0020the\u0020bytes\u0020up\u0020to\u0020the\u0020end\n\u002D\u0020a\u0020negative\u0020offset\u0020counts\u0020from\u0020the\u0020end,\u0020an\u0020offset\u0020before\u0020the\u0020start\u0020reads\u0020from\u0020the\u0020start",
             "url": "classes/Flow-Filesystem-Stream-StringSourceStream.html#method_read"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\StringSourceStream\u003A\u003AreadLines\u0028\u0029",
@@ -2628,7 +2628,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\VoidStream\u003A\u003Aread\u0028\u0029",
             "name": "read",
-            "summary": "",
+            "summary": "\u002D\u0020a\u0020read\u0020that\u0020starts\u0020at\u0020or\u0020after\u0020the\u0020end\u0020returns\u0020\u0027\u0027\n\u002D\u0020a\u0020read\u0020whose\u0020length\u0020passes\u0020the\u0020end\u0020returns\u0020the\u0020bytes\u0020up\u0020to\u0020the\u0020end\n\u002D\u0020a\u0020negative\u0020offset\u0020counts\u0020from\u0020the\u0020end,\u0020an\u0020offset\u0020before\u0020the\u0020start\u0020reads\u0020from\u0020the\u0020start",
             "url": "classes/Flow-Filesystem-Stream-VoidStream.html#method_read"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Stream\\VoidStream\u003A\u003AreadLines\u0028\u0029",
@@ -2983,7 +2983,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\Filesystem\\Telemetry\\TraceableSourceStream\u003A\u003Aread\u0028\u0029",
             "name": "read",
-            "summary": "",
+            "summary": "\u002D\u0020a\u0020read\u0020that\u0020starts\u0020at\u0020or\u0020after\u0020the\u0020end\u0020returns\u0020\u0027\u0027\n\u002D\u0020a\u0020read\u0020whose\u0020length\u0020passes\u0020the\u0020end\u0020returns\u0020the\u0020bytes\u0020up\u0020to\u0020the\u0020end\n\u002D\u0020a\u0020negative\u0020offset\u0020counts\u0020from\u0020the\u0020end,\u0020an\u0020offset\u0020before\u0020the\u0020start\u0020reads\u0020from\u0020the\u0020start",
             "url": "classes/Flow-Filesystem-Telemetry-TraceableSourceStream.html#method_read"
         },                {
             "fqsen": "\\Flow\\Filesystem\\Telemetry\\TraceableSourceStream\u003A\u003AreadLines\u0028\u0029",

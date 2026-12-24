@@ -253,7 +253,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\JSON\\IO\\Extractor\\JsonFileReader\u003A\u003Achunks\u0028\u0029",
             "name": "chunks",
-            "summary": "\u0024first\u0020must\u0020be\u0020exactly\u0020\u0024stream\u002D\u003Eread\u0028self\u003A\u003ACHUNK,\u00200\u0029\u0020\u002D\u0020the\u0020loop\u0020resumes\u0020at\u0020offset\u0020self\u003A\u003ACHUNK.",
+            "summary": "\u0024first\u0020is\u0020the\u0020start\u0020of\u0020the\u0020stream,\u0020of\u0020any\u0020length.",
             "url": "classes/Flow-ETL-Adapter-JSON-IO-Extractor-JsonFileReader.html#method_chunks"
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\JSON\\IO\\Extractor\\JsonFileReader\u003A\u003AdocumentItems\u0028\u0029",
@@ -270,6 +270,11 @@ Search.appendIndex(
             "name": "sample",
             "summary": "The\u0020empty\u002Drecord\u0020skip\u0020lives\u0020here\u0020and\u0020nowhere\u0020else,\u0020so\u0020the\u0020sample\u0020and\u0020the\u0020read\u0020see\u0020the\u0020same\u0020rows.",
             "url": "classes/Flow-ETL-Adapter-JSON-IO-Extractor-JsonFileReader.html#method_sample"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Adapter\\JSON\\IO\\Extractor\\JsonFileReader\u003A\u003ABLOCK",
+            "name": "BLOCK",
+            "summary": "",
+            "url": "classes/Flow-ETL-Adapter-JSON-IO-Extractor-JsonFileReader.html#constant_BLOCK"
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\JSON\\IO\\Extractor\\JsonFileReader\u003A\u003A\u0024format",
             "name": "format",

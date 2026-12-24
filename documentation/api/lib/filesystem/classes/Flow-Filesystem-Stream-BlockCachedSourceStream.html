@@ -200,6 +200,9 @@ scan probing candidate positions - cost one inner read per block instead of one 
     <span>
                                 &nbsp;: string    </span>
 </dt>
+<dd>- a read that starts at or after the end returns &#039;&#039;
+- a read whose length passes the end returns the bytes up to the end
+- a negative offset counts from the end, an offset before the start reads from the start</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Flow-Filesystem-Stream-BlockCachedSourceStream.html#method_readLines">readLines()</a>
@@ -504,7 +507,10 @@ byte; no &quot;\r&quot; is stripped. &quot;x\ny\n&quot; -&gt; [&quot;x&quot;,&qu
 
     </aside>
 
-    
+        <p class="phpdocumentor-summary">- a read that starts at or after the end returns &#039;&#039;
+- a read whose length passes the end returns the bytes up to the end
+- a negative offset counts from the end, an offset before the start reads from the start</p>
+
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
                     <span class="phpdocumentor-signature__name">read</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$length</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$offset</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
