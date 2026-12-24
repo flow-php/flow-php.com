@@ -1646,6 +1646,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Filesystem-Path.html#method_randomize"
         },                {
+            "fqsen": "\\Flow\\Filesystem\\Path\u003A\u003ArelativeTo\u0028\u0029",
+            "name": "relativeTo",
+            "summary": "",
+            "url": "classes/Flow-Filesystem-Path.html#method_relativeTo"
+        },                {
             "fqsen": "\\Flow\\Filesystem\\Path\u003A\u003ArootDirectoryName\u0028\u0029",
             "name": "rootDirectoryName",
             "summary": "",
