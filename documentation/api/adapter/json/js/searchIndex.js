@@ -268,7 +268,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\JSON\\IO\\Extractor\\JsonFileReader\u003A\u003Asample\u0028\u0029",
             "name": "sample",
-            "summary": "The\u0020pointer\u0020wrap\u0020and\u0020the\u0020empty\u002Drecord\u0020skip\u0020live\u0020here\u0020and\u0020nowhere\u0020else,\u0020so\u0020the\u0020sample\u0020and\u0020the\u0020read\u0020see\u0020the\nsame\u0020rows.",
+            "summary": "The\u0020empty\u002Drecord\u0020skip\u0020lives\u0020here\u0020and\u0020nowhere\u0020else,\u0020so\u0020the\u0020sample\u0020and\u0020the\u0020read\u0020see\u0020the\u0020same\u0020rows.",
             "url": "classes/Flow-ETL-Adapter-JSON-IO-Extractor-JsonFileReader.html#method_sample"
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\JSON\\IO\\Extractor\\JsonFileReader\u003A\u003A\u0024format",

@@ -3103,12 +3103,12 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\ETL\\Foundation\\Exception\\CorruptedRecordException\u003A\u003AfromRecord\u0028\u0029",
             "name": "fromRecord",
-            "summary": "The\u0020inverse\u0020of\u0020toRecord\u0028\u0029.",
+            "summary": "Rebuilds\u0020the\u0020exception\u0020of\u0020a\u0020toRecord\u0028\u0029.",
             "url": "classes/Flow-ETL-Foundation-Exception-CorruptedRecordException.html#method_fromRecord"
         },                {
             "fqsen": "\\Flow\\ETL\\Foundation\\Exception\\CorruptedRecordException\u003A\u003AtoRecord\u0028\u0029",
             "name": "toRecord",
-            "summary": "The\u0020row\u0020a\u0020routed\u0020corrupted\u0020record\u0020becomes.",
+            "summary": "The\u0020row\u0020a\u0020routed\u0020corrupted\u0020record\u0020becomes.\u0020Invalid\u0020UTF\u002D8\u0020becomes\u0020U\u002BFFFD,\u0020the\u0020properties\u0020keep\u0020the\u0020source\u0020bytes.",
             "url": "classes/Flow-ETL-Foundation-Exception-CorruptedRecordException.html#method_toRecord"
         },                {
             "fqsen": "\\Flow\\ETL\\Foundation\\Exception\\CorruptedRecordException\u003A\u003AfromCells\u0028\u0029",
