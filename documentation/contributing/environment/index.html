@@ -1709,11 +1709,11 @@ docker compose up -d
 </span></pre>
 </div>
 
-<p>The committed <code>.env.dist</code> file contains the configuration for the services and the tests: database URLs, S3, Azurite
-and OTel endpoints, and the filesystem cache directory. The root <code>bootstrap.php</code> loads it for PHPUnit and for phpbench.
-The <code>.dist</code> defaults match the <code>compose.yml.dist</code> ports, so a standard setup needs no extra step. If you change the
-service ports in your own <code>compose.yml</code>, copy <code>.env.dist</code> to <code>.env</code> and set the changed values there. Git ignores
-<code>.env</code>. Each variable in <code>.env</code> overrides the same variable in <code>.env.dist</code>:</p>
+<p>The committed <code>.env.dist</code> file contains the configuration for the services and the tests: database URLs, S3, the Azure
+Blob emulator (floci-az) and OTel endpoints, and the filesystem cache directory. The root <code>bootstrap.php</code> loads it for
+PHPUnit and for phpbench. The <code>.dist</code> defaults match the <code>compose.yml.dist</code> ports, so a standard setup needs no extra
+step. If you change the service ports in your own <code>compose.yml</code>, copy <code>.env.dist</code> to <code>.env</code> and set the changed values
+there. Git ignores <code>.env</code>. Each variable in <code>.env</code> overrides the same variable in <code>.env.dist</code>:</p>
 <div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="shell">
 <div class="code-sample-header" data-pagefind-ignore>
 <div class="code-sample-heading">
