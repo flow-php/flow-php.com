@@ -1521,11 +1521,6 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-ClickHouse-Exception-TypeMappingException.html#method_column"
         },                {
-            "fqsen": "\\Flow\\ClickHouse\\Exception\\TypeMappingException\u003A\u003AforIntegerMapKey\u0028\u0029",
-            "name": "forIntegerMapKey",
-            "summary": "",
-            "url": "classes/Flow-ClickHouse-Exception-TypeMappingException.html#method_forIntegerMapKey"
-        },                {
             "fqsen": "\\Flow\\ClickHouse\\Exception\\TypeMappingException\u003A\u003AfractionTooLong\u0028\u0029",
             "name": "fractionTooLong",
             "summary": "",
