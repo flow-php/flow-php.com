@@ -154,11 +154,11 @@
         "@lezer/common": "/assets/vendor/@lezer/common/common.index-4xSiebt.js",
         "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js",
         "/assets/search/symbol_scorer.js": "/assets/search/symbol_scorer-L97BZ8L.js",
-        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-vq5_2oa.js",
+        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-c12tpsn.js",
         "/assets/codemirror/php_signature.js": "/assets/codemirror/php_signature-KNtTUyU.js",
         "/assets/codemirror/flow_tooltips.js": "/assets/codemirror/flow_tooltips-AUXBIMo.js",
         "/assets/codemirror/php_analysis.js": "/assets/codemirror/php_analysis-DEHbeMv.js",
-        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-pdKWgHj.js",
+        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-uIxNpDT.js",
         "/assets/controllers/playground_share_controller.js": "/assets/controllers/playground_share_controller-wCHNWWO.js",
         "/assets/services/snippet-fingerprint.js": "/assets/services/snippet-fingerprint-7Nyp-G3.js",
         "/assets/controllers/playground_run_controller.js": "/assets/controllers/playground_run_controller-DLWxHL9.js",
@@ -993,6 +993,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         ChartJS
     </a>
 </li>
+            <li>        <a href="/documentation/components/adapters/clickhouse/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse
+    </a>
+</li>
             <li>        <a href="/documentation/components/adapters/csv/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -1139,6 +1146,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         Snappy
     </a>
 </li>
+            <li>        <a href="/documentation/components/libs/clickhouse/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse
+    </a>
+</li>
             <li>        <a href="/documentation/components/libs/postgresql/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -1186,6 +1200,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     <div>
         <h2 class="px-2.5 mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-white/50">Symfony</h2>
         <ul class="space-y-0.5">
+            <li>        <a href="/documentation/components/bridges/symfony-clickhouse-bundle/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse Bundle
+    </a>
+</li>
             <li>        <a href="/documentation/components/bridges/symfony-postgresql-bundle/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -1695,6 +1716,9 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <li><a href="#10-flow-phpfilesystem-async-aws-bridge---reads-of-an-object-with-content-encoding-gzip-return-the-stored-bytes">10) flow-php/filesystem-async-aws-bridge - reads of an object with Content-Encoding: gzip return the stored bytes</a></li>
 <li><a href="#11-flow-phpetl-adapter-json---a-json-line-that-is-not-a-record-is-a-corrupted-record">11) flow-php/etl-adapter-json - a JSON line that is not a record is a corrupted record</a></li>
 <li><a href="#12-flow-phpetl---a-routed-corrupted-record-is-valid-utf-8">12) flow-php/etl - a routed corrupted record is valid UTF-8</a></li>
+<li><a href="#13-flow-phppostgresql---sequentialversiongenerator-takes-the-migration-repository">13) flow-php/postgresql - SequentialVersionGenerator takes the migration repository</a></li>
+<li><a href="#14-flow-phpetl-adapter-postgresql---topgsqltable-refuses-options-that-the-operation-does-not-read">14) flow-php/etl-adapter-postgresql - to_pgsql_table() refuses options that the operation does not read</a></li>
+<li><a href="#15-flow-phppostgresql---a-queryexception-of-the-sqlstate-class-42-has-the-message-of-the-server">15) flow-php/postgresql - a QueryException of the SQLSTATE class 42 has the message of the server</a></li>
 </ul>
 </li>
 <li><a href="#upgrading-from-048x-to-049x">Upgrading from 0.48.x to 0.49.x</a>
@@ -2333,6 +2357,67 @@ specific version to ensure a smooth upgrade process.</p>
 <tr>
 <td><code>CorruptedRecordException::toRecord()</code> returns raw bytes</td>
 <td>invalid UTF-8 becomes U+FFFD. Read the raw bytes from the public properties</td>
+</tr>
+</tbody>
+</table>
+<h3><a id="13-flow-phppostgresql---sequentialversiongenerator-takes-the-migration-repository" href="#13-flow-phppostgresql---sequentialversiongenerator-takes-the-migration-repository" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>13) <code>flow-php/postgresql</code> - <code>SequentialVersionGenerator</code> takes the migration repository</h3>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new SequentialVersionGenerator($store)</code></td>
+<td><code>new SequentialVersionGenerator($store, $repository)</code></td>
+</tr>
+<tr>
+<td><code>new SequentialVersionGenerator($store, 3)</code></td>
+<td><code>new SequentialVersionGenerator($store, $repository, 3)</code></td>
+</tr>
+<tr>
+<td>the next version follows the latest executed version</td>
+<td>the next version follows the higher of the latest executed version and the newest migration file</td>
+</tr>
+</tbody>
+</table>
+<h3><a id="14-flow-phpetl-adapter-postgresql---topgsqltable-refuses-options-that-the-operation-does-not-read" href="#14-flow-phpetl-adapter-postgresql---topgsqltable-refuses-options-that-the-operation-does-not-read" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>14) <code>flow-php/etl-adapter-postgresql</code> - <code>to_pgsql_table()</code> refuses options that the operation does not read</h3>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;withUpdateOptions()</code> without <code>-&gt;withOperation(Operation::UPDATE)</code> is ignored</td>
+<td><code>load()</code> throws <code>RuntimeException</code>. Set the operation, or remove the options</td>
+</tr>
+<tr>
+<td><code>-&gt;withDeleteOptions()</code> without <code>-&gt;withOperation(Operation::DELETE)</code> is ignored</td>
+<td><code>load()</code> throws <code>RuntimeException</code>. Set the operation, or remove the options</td>
+</tr>
+<tr>
+<td><code>-&gt;withInsertOptions()</code> with another operation is ignored</td>
+<td><code>load()</code> throws <code>RuntimeException</code>. Set the operation, or remove the options</td>
+</tr>
+</tbody>
+</table>
+<h3><a id="15-flow-phppostgresql---a-queryexception-of-the-sqlstate-class-42-has-the-message-of-the-server" href="#15-flow-phppostgresql---a-queryexception-of-the-sqlstate-class-42-has-the-message-of-the-server" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>15) <code>flow-php/postgresql</code> - a <code>QueryException</code> of the SQLSTATE class 42 has the message of the server</h3>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Query execution failed [42702]: Query syntax or permission error. SQL: ...</code></td>
+<td><code>Query execution failed [42702]: column reference &quot;id&quot; is ambiguous. SQL: ...</code></td>
 </tr>
 </tbody>
 </table>
@@ -14607,6 +14692,13 @@ from its caller, for example <code>filesystem_cache(new FloeSerializer(new Adapt
         ChartJS
     </a>
 </li>
+            <li>        <a href="/documentation/components/adapters/clickhouse/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse
+    </a>
+</li>
             <li>        <a href="/documentation/components/adapters/csv/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -14753,6 +14845,13 @@ from its caller, for example <code>filesystem_cache(new FloeSerializer(new Adapt
         Snappy
     </a>
 </li>
+            <li>        <a href="/documentation/components/libs/clickhouse/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse
+    </a>
+</li>
             <li>        <a href="/documentation/components/libs/postgresql/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -14800,6 +14899,13 @@ from its caller, for example <code>filesystem_cache(new FloeSerializer(new Adapt
     <div>
         <h2 class="px-2.5 mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-white/50">Symfony</h2>
         <ul class="space-y-0.5">
+            <li>        <a href="/documentation/components/bridges/symfony-clickhouse-bundle/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse Bundle
+    </a>
+</li>
             <li>        <a href="/documentation/components/bridges/symfony-postgresql-bundle/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"

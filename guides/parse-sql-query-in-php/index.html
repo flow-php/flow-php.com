@@ -156,11 +156,11 @@
         "@lezer/common": "/assets/vendor/@lezer/common/common.index-4xSiebt.js",
         "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js",
         "/assets/search/symbol_scorer.js": "/assets/search/symbol_scorer-L97BZ8L.js",
-        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-vq5_2oa.js",
+        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-c12tpsn.js",
         "/assets/codemirror/php_signature.js": "/assets/codemirror/php_signature-KNtTUyU.js",
         "/assets/codemirror/flow_tooltips.js": "/assets/codemirror/flow_tooltips-AUXBIMo.js",
         "/assets/codemirror/php_analysis.js": "/assets/codemirror/php_analysis-DEHbeMv.js",
-        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-pdKWgHj.js",
+        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-uIxNpDT.js",
         "/assets/controllers/playground_share_controller.js": "/assets/controllers/playground_share_controller-wCHNWWO.js",
         "/assets/services/snippet-fingerprint.js": "/assets/services/snippet-fingerprint-7Nyp-G3.js",
         "/assets/controllers/playground_run_controller.js": "/assets/controllers/playground_run_controller-DLWxHL9.js",
@@ -1297,6 +1297,19 @@ In a Symfony application, see <a href="/guides/find-slow-doctrine-queries-in-sym
             </div>
             <div class="mt-5 grid gap-5 md:grid-cols-3">
                                     <article class="card card-hover flex flex-col">
+                        <p class="font-mono text-xs text-slate-600 dark:text-white/70">One INSERT per row sends 16 rows per second</p>
+                        <h3 class="mt-3 text-lg font-semibold tracking-tight">
+                            <a class="text-slate-900 hover:text-orange-300 no-underline dark:text-white dark:hover:text-orange-100" href="/guides/copy-postgresql-table-to-clickhouse-in-php/">
+                                PostgreSQL to ClickHouse in PHP: copy a table and keep it in sync
+                            </a>
+                        </h3>
+                        <p class="mt-2 flex-1 text-sm leading-relaxed muted">Copy a PostgreSQL table to ClickHouse in PHP: a million rows in under seven seconds with 50Mb of memory. Every next run sends only the changed rows.</p>
+                        <a class="mt-4 inline-flex items-center gap-1 text-sm text-blue-300 hover:text-orange-300 no-underline dark:text-blue-100 dark:hover:text-orange-100"
+                           href="/guides/copy-postgresql-table-to-clickhouse-in-php/" aria-label="Read the guide: PostgreSQL to ClickHouse in PHP: copy a table and keep it in sync">
+                            Read the guide <span aria-hidden="true">→</span>
+                        </a>
+                    </article>
+                                    <article class="card card-hover flex flex-col">
                         <p class="font-mono text-xs text-slate-600 dark:text-white/70">Two services, two traces, and nothing connects them</p>
                         <h3 class="mt-3 text-lg font-semibold tracking-tight">
                             <a class="text-slate-900 hover:text-orange-300 no-underline dark:text-white dark:hover:text-orange-100" href="/guides/distributed-tracing-in-php/">
@@ -1319,19 +1332,6 @@ In a Symfony application, see <a href="/guides/find-slow-doctrine-queries-in-sym
                         <p class="mt-2 flex-1 text-sm leading-relaxed muted">PhpSpreadsheet keeps the whole workbook in memory, so a big export ends with &quot;Allowed memory size exhausted&quot;. Why it happens, and how to export a million rows to XLSX in 28Mb.</p>
                         <a class="mt-4 inline-flex items-center gap-1 text-sm text-blue-300 hover:text-orange-300 no-underline dark:text-blue-100 dark:hover:text-orange-100"
                            href="/guides/export-database-to-excel-in-php/" aria-label="Read the guide: Export a database table to Excel in PHP without running out of memory">
-                            Read the guide <span aria-hidden="true">→</span>
-                        </a>
-                    </article>
-                                    <article class="card card-hover flex flex-col">
-                        <p class="font-mono text-xs text-slate-600 dark:text-white/70">A page is slow in production, and the profiler is off</p>
-                        <h3 class="mt-3 text-lg font-semibold tracking-tight">
-                            <a class="text-slate-900 hover:text-orange-300 no-underline dark:text-white dark:hover:text-orange-100" href="/guides/find-slow-doctrine-queries-in-symfony/">
-                                Find slow Doctrine queries in Symfony in production
-                            </a>
-                        </h3>
-                        <p class="mt-2 flex-1 text-sm leading-relaxed muted">Find the slow SQL query behind a slow Symfony page in production: every Doctrine query becomes a span with its SQL and its duration.</p>
-                        <a class="mt-4 inline-flex items-center gap-1 text-sm text-blue-300 hover:text-orange-300 no-underline dark:text-blue-100 dark:hover:text-orange-100"
-                           href="/guides/find-slow-doctrine-queries-in-symfony/" aria-label="Read the guide: Find slow Doctrine queries in Symfony in production">
                             Read the guide <span aria-hidden="true">→</span>
                         </a>
                     </article>

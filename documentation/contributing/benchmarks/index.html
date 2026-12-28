@@ -154,11 +154,11 @@
         "@lezer/common": "/assets/vendor/@lezer/common/common.index-4xSiebt.js",
         "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js",
         "/assets/search/symbol_scorer.js": "/assets/search/symbol_scorer-L97BZ8L.js",
-        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-vq5_2oa.js",
+        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-c12tpsn.js",
         "/assets/codemirror/php_signature.js": "/assets/codemirror/php_signature-KNtTUyU.js",
         "/assets/codemirror/flow_tooltips.js": "/assets/codemirror/flow_tooltips-AUXBIMo.js",
         "/assets/codemirror/php_analysis.js": "/assets/codemirror/php_analysis-DEHbeMv.js",
-        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-pdKWgHj.js",
+        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-uIxNpDT.js",
         "/assets/controllers/playground_share_controller.js": "/assets/controllers/playground_share_controller-wCHNWWO.js",
         "/assets/services/snippet-fingerprint.js": "/assets/services/snippet-fingerprint-7Nyp-G3.js",
         "/assets/controllers/playground_run_controller.js": "/assets/controllers/playground_run_controller-DLWxHL9.js",
@@ -993,6 +993,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         ChartJS
     </a>
 </li>
+            <li>        <a href="/documentation/components/adapters/clickhouse/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse
+    </a>
+</li>
             <li>        <a href="/documentation/components/adapters/csv/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -1139,6 +1146,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         Snappy
     </a>
 </li>
+            <li>        <a href="/documentation/components/libs/clickhouse/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse
+    </a>
+</li>
             <li>        <a href="/documentation/components/libs/postgresql/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -1186,6 +1200,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     <div>
         <h2 class="px-2.5 mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-white/50">Symfony</h2>
         <ul class="space-y-0.5">
+            <li>        <a href="/documentation/components/bridges/symfony-clickhouse-bundle/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse Bundle
+    </a>
+</li>
             <li>        <a href="/documentation/components/bridges/symfony-postgresql-bundle/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -1685,6 +1706,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <li><a href="#running">Running</a></li>
 <li><a href="#row-count">Row-count</a></li>
 <li><a href="#tags-and-baseline-comparison">Tags and baseline comparison</a></li>
+<li><a href="#service-benchmarks">Service benchmarks</a></li>
 <li><a href="#profiling-a-scenario-without-phpbench">Profiling a scenario without phpbench</a></li>
 <li><a href="#reference-engines">Reference engines</a></li></ul></div></div>
 <p>Flow has a local benchmark suite that uses <a rel="noopener noreferrer" target="_blank" href="https://phpbench.readthedocs.io">phpbench</a>. The suite runs real DataFrame
@@ -1754,7 +1776,8 @@ just benchmark
 
 <p>The <code>flow-report</code> columns are: <code>benchmark</code>, <code>subject</code>, <code>set</code>, <code>mem_peak</code>, <code>mode</code>, <code>total_time</code>, <code>rstdev</code>.
 The <code>set</code> column is the label of the parameter set. It contains the row count. For the parquet format benchmarks, it
-also contains the engine variant, for example <code>100,000,php</code> or <code>100,000,arrow</code>.</p>
+also contains the engine variant, for example <code>100,000,php</code> or <code>100,000,arrow</code>. For the ClickHouse benchmarks, it also
+contains the transport, <code>100,000,curl</code> or <code>100,000,extension</code>.</p>
 <p>The defaults are in <code>phpbench.json.dist</code>:</p>
 <ul>
 <li>The remote executor. It isolates each iteration in its own process, and it is the only executor that measures
@@ -1825,6 +1848,74 @@ just benchmark --ref=before
 <p>Compare only runs from shells that have the same <code>php -m</code> output. The Blackfire probe alone
 (<code>nix-shell --arg with-blackfire true</code>) changes the time of subjects with many calls by up to 50 %. Time without the
 probe, and profile with <code>blackfire run</code>.</p>
+<h2><a id="service-benchmarks" href="#service-benchmarks" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>Service benchmarks</h2>
+<p>The <code>service</code> group needs the docker compose services:</p>
+<div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="bash">
+<div class="code-sample-header" data-pagefind-ignore>
+<div class="code-sample-heading">
+<span class="code-sample-language">BASH</span><span class="code-sample-lines">&middot; 2 lines</span>
+</div>
+<div class="code-sample-actions">
+<span class="code-sample-copied" aria-live="polite">Copied</span>
+<button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="docker compose up -d
+just benchmark --group=service-clickhouse
+"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+<pre class="code-sample" id="code-69cfc9040c08">
+<span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2</span>
+<span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">docker compose up -d
+just benchmark --group=service-clickhouse
+</span></pre>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Service</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>service-postgresql</code></td>
+<td>PostgreSQL, through the Flow client</td>
+</tr>
+<tr>
+<td><code>service-doctrine</code></td>
+<td>PostgreSQL, through Doctrine DBAL</td>
+</tr>
+<tr>
+<td><code>service-clickhouse</code></td>
+<td>ClickHouse, on both transports</td>
+</tr>
+<tr>
+<td><code>pipeline-service</code></td>
+<td>one full pipeline for each service</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>extension</code> set of the ClickHouse benchmarks needs the <code>clickhouse</code> extension:</p>
+<div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="bash">
+<div class="code-sample-header" data-pagefind-ignore>
+<div class="code-sample-heading">
+<span class="code-sample-language">BASH</span><span class="code-sample-lines">&middot; 1 line</span>
+</div>
+<div class="code-sample-actions">
+<span class="code-sample-copied" aria-live="polite">Copied</span>
+<button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="nix-shell --arg with-clickhouse-ext true
+"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+<pre class="code-sample" id="code-8365b91955c3">
+<span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1</span>
+<span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">nix-shell --arg with-clickhouse-ext true
+</span></pre>
+</div>
+
+<p>The native client of these benchmarks sets <code>async_insert</code> to 0.
+<a href="/documentation/components/libs/clickhouse/client-connection/#many-inserts">Many Inserts</a> gives the reason.</p>
 <h2><a id="profiling-a-scenario-without-phpbench" href="#profiling-a-scenario-without-phpbench" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>Profiling a scenario without phpbench</h2>
 <p>Each benchmark is a thin phpbench wrapper (<code>benchmarks/suites/</code>) around a scenario class that does not use phpbench
 (<code>benchmarks/src/</code>, namespace <code>Flow\Benchmarks\</code>). You can call a scenario directly, so you can profile it with
@@ -2008,6 +2099,13 @@ second time.</li>
         ChartJS
     </a>
 </li>
+            <li>        <a href="/documentation/components/adapters/clickhouse/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse
+    </a>
+</li>
             <li>        <a href="/documentation/components/adapters/csv/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -2154,6 +2252,13 @@ second time.</li>
         Snappy
     </a>
 </li>
+            <li>        <a href="/documentation/components/libs/clickhouse/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse
+    </a>
+</li>
             <li>        <a href="/documentation/components/libs/postgresql/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -2201,6 +2306,13 @@ second time.</li>
     <div>
         <h2 class="px-2.5 mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-white/50">Symfony</h2>
         <ul class="space-y-0.5">
+            <li>        <a href="/documentation/components/bridges/symfony-clickhouse-bundle/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse Bundle
+    </a>
+</li>
             <li>        <a href="/documentation/components/bridges/symfony-postgresql-bundle/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"

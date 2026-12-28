@@ -154,11 +154,11 @@
         "@lezer/common": "/assets/vendor/@lezer/common/common.index-4xSiebt.js",
         "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js",
         "/assets/search/symbol_scorer.js": "/assets/search/symbol_scorer-L97BZ8L.js",
-        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-vq5_2oa.js",
+        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-c12tpsn.js",
         "/assets/codemirror/php_signature.js": "/assets/codemirror/php_signature-KNtTUyU.js",
         "/assets/codemirror/flow_tooltips.js": "/assets/codemirror/flow_tooltips-AUXBIMo.js",
         "/assets/codemirror/php_analysis.js": "/assets/codemirror/php_analysis-DEHbeMv.js",
-        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-pdKWgHj.js",
+        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-uIxNpDT.js",
         "/assets/controllers/playground_share_controller.js": "/assets/controllers/playground_share_controller-wCHNWWO.js",
         "/assets/services/snippet-fingerprint.js": "/assets/services/snippet-fingerprint-7Nyp-G3.js",
         "/assets/controllers/playground_run_controller.js": "/assets/controllers/playground_run_controller-DLWxHL9.js",
@@ -993,6 +993,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         ChartJS
     </a>
 </li>
+            <li>        <a href="/documentation/components/adapters/clickhouse/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse
+    </a>
+</li>
             <li>        <a href="/documentation/components/adapters/csv/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -1139,6 +1146,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         Snappy
     </a>
 </li>
+            <li>        <a href="/documentation/components/libs/clickhouse/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse
+    </a>
+</li>
             <li>        <a href="/documentation/components/libs/postgresql/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -1186,6 +1200,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     <div>
         <h2 class="px-2.5 mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-white/50">Symfony</h2>
         <ul class="space-y-0.5">
+            <li>        <a href="/documentation/components/bridges/symfony-clickhouse-bundle/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse Bundle
+    </a>
+</li>
             <li>        <a href="/documentation/components/bridges/symfony-postgresql-bundle/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -1693,6 +1714,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <li><a href="#wasm-build-tools">WASM Build Tools</a></li>
 <li><a href="#terraform">Terraform</a></li>
 <li><a href="#pg-query-ext-extension-c">pg-query-ext Extension (C)</a></li>
+<li><a href="#clickhouse-extension">ClickHouse Extension</a></li>
 <li><a href="#arrow-ext-and-flow-php-ext-extensions-rust">arrow-ext and flow-php-ext Extensions (Rust)</a></li>
 <li><a href="#protobuf--grpc-code-generation-protoc">Protobuf / gRPC Code Generation (protoc)</a></li>
 <li><a href="#reference-engines-duckdb-polars-spark">Reference Engines (DuckDB, Polars, Spark)</a></li>
@@ -2107,6 +2129,25 @@ The default shell stays small, and you can still get the special tools.</p>
 </div>
 
 <p>For more information, read the <a href="/documentation/contributing/c/">C pg-query Extension Development</a> page.</p>
+<h3><a id="clickhouse-extension" href="#clickhouse-extension" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>ClickHouse Extension</h3>
+<p>To add the <code>clickhouse</code> PHP extension for the native transport of <code>flow-php/clickhouse</code>:</p>
+<div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="shell">
+<div class="code-sample-header" data-pagefind-ignore>
+<div class="code-sample-heading">
+<span class="code-sample-language">SHELL</span><span class="code-sample-lines">&middot; 1 line</span>
+</div>
+<div class="code-sample-actions">
+<span class="code-sample-copied" aria-live="polite">Copied</span>
+<button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="nix-shell --arg with-clickhouse-ext true
+"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+<pre class="code-sample" id="code-8365b91955c3">
+<span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1</span>
+<span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">nix-shell --arg with-clickhouse-ext true
+</span></pre>
+</div>
+
 <h3><a id="arrow-ext-and-flow-php-ext-extensions-rust" href="#arrow-ext-and-flow-php-ext-extensions-rust" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>arrow-ext and flow-php-ext Extensions (Rust)</h3>
 <div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="shell">
 <div class="code-sample-header" data-pagefind-ignore>
@@ -2289,6 +2330,13 @@ symfony server:start -d
         ChartJS
     </a>
 </li>
+            <li>        <a href="/documentation/components/adapters/clickhouse/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse
+    </a>
+</li>
             <li>        <a href="/documentation/components/adapters/csv/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -2435,6 +2483,13 @@ symfony server:start -d
         Snappy
     </a>
 </li>
+            <li>        <a href="/documentation/components/libs/clickhouse/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse
+    </a>
+</li>
             <li>        <a href="/documentation/components/libs/postgresql/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -2482,6 +2537,13 @@ symfony server:start -d
     <div>
         <h2 class="px-2.5 mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-white/50">Symfony</h2>
         <ul class="space-y-0.5">
+            <li>        <a href="/documentation/components/bridges/symfony-clickhouse-bundle/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse Bundle
+    </a>
+</li>
             <li>        <a href="/documentation/components/bridges/symfony-postgresql-bundle/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"

@@ -154,11 +154,11 @@
         "@lezer/common": "/assets/vendor/@lezer/common/common.index-4xSiebt.js",
         "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js",
         "/assets/search/symbol_scorer.js": "/assets/search/symbol_scorer-L97BZ8L.js",
-        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-vq5_2oa.js",
+        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-c12tpsn.js",
         "/assets/codemirror/php_signature.js": "/assets/codemirror/php_signature-KNtTUyU.js",
         "/assets/codemirror/flow_tooltips.js": "/assets/codemirror/flow_tooltips-AUXBIMo.js",
         "/assets/codemirror/php_analysis.js": "/assets/codemirror/php_analysis-DEHbeMv.js",
-        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-pdKWgHj.js",
+        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-uIxNpDT.js",
         "/assets/controllers/playground_share_controller.js": "/assets/controllers/playground_share_controller-wCHNWWO.js",
         "/assets/services/snippet-fingerprint.js": "/assets/services/snippet-fingerprint-7Nyp-G3.js",
         "/assets/controllers/playground_run_controller.js": "/assets/controllers/playground_run_controller-DLWxHL9.js",
@@ -993,6 +993,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         ChartJS
     </a>
 </li>
+            <li>        <a href="/documentation/components/adapters/clickhouse/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse
+    </a>
+</li>
             <li>        <a href="/documentation/components/adapters/csv/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -1139,6 +1146,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         Snappy
     </a>
 </li>
+            <li>        <a href="/documentation/components/libs/clickhouse/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse
+    </a>
+</li>
             <li>        <a href="/documentation/components/libs/postgresql/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -1186,6 +1200,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     <div>
         <h2 class="px-2.5 mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-white/50">Symfony</h2>
         <ul class="space-y-0.5">
+            <li>        <a href="/documentation/components/bridges/symfony-clickhouse-bundle/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse Bundle
+    </a>
+</li>
             <li>        <a href="/documentation/components/bridges/symfony-postgresql-bundle/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -1690,6 +1711,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <ul>
 <li><a href="#postgresql-sources-describe-themselves-and-keep-withschema">PostgreSQL sources describe themselves, and keep withSchema()</a></li>
 <li><a href="#doctrine-dbal-sources-describe-themselves-and-keep-withschema">Doctrine DBAL sources describe themselves, and keep withSchema()</a></li>
+<li><a href="#clickhouse-sources-describe-themselves-and-keep-withschema">ClickHouse sources describe themselves, and keep withSchema()</a></li>
 </ul>
 </li>
 <li><a href="#inferring-types-from-an-array">Inferring Types from an Array</a></li>
@@ -1823,7 +1845,8 @@ If a row after the sample does not fit the inferred type, the read fails with an
 exception names that row. To prevent this, infer from every row with <code>-&gt;inferSchema(infer_schema()-&gt;everyRow())</code>,
 or declare the schema.</p>
 <p>Sources that do not. The other sources know their schema before the first row. Parquet and Floe read it from the
-file. PostgreSQL and DBAL derive it from the query (see below). The text, XML and HTTP extractors yield fixed columns.</p>
+file. PostgreSQL, ClickHouse and DBAL derive it from the query (see below). The text, XML and HTTP extractors yield
+fixed columns.</p>
 <p><code>DataFrame::schema()</code> describes the plan, not the data. It starts from the <code>schema()</code> of the source and walks the
 steps of the pipeline once. It gives the output schema of each step to the next step. For this reason, it can do the
 I/O that the source needs to describe itself, for example a CSV sniff or a Parquet footer. It never reads a row. If
@@ -2412,6 +2435,10 @@ SQLite query selects a name twice, give the columns different aliases or declare
 </table>
 <p><code>-&gt;withSchema(...)</code> skips the probe. This helps with the last two rows of the table. If the query runs as written, it
 also helps with the second row.</p>
+<h3><a id="clickhouse-sources-describe-themselves-and-keep-withschema" href="#clickhouse-sources-describe-themselves-and-keep-withschema" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>ClickHouse sources describe themselves, and keep <code>withSchema()</code></h3>
+<p><code>from_clickhouse_stream()</code>, <code>from_clickhouse_limit_offset()</code> and <code>from_clickhouse_key_set()</code> derive their schema from
+a describe of the query on the server. <code>withSchema()</code> stays as an override that always wins. See the
+<a href="/documentation/components/adapters/clickhouse/#extractors">ClickHouse adapter</a>.</p>
 <h2><a id="inferring-types-from-an-array" href="#inferring-types-from-an-array" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>Inferring Types from an Array</h2>
 <p>An array source has no schema of its own, so ask it to infer one:</p>
 <div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php">
@@ -2869,6 +2896,13 @@ stable on every platform, but it is not collision-safe against an attacker.</li>
         ChartJS
     </a>
 </li>
+            <li>        <a href="/documentation/components/adapters/clickhouse/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse
+    </a>
+</li>
             <li>        <a href="/documentation/components/adapters/csv/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -3015,6 +3049,13 @@ stable on every platform, but it is not collision-safe against an attacker.</li>
         Snappy
     </a>
 </li>
+            <li>        <a href="/documentation/components/libs/clickhouse/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse
+    </a>
+</li>
             <li>        <a href="/documentation/components/libs/postgresql/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
@@ -3062,6 +3103,13 @@ stable on every platform, but it is not collision-safe against an attacker.</li>
     <div>
         <h2 class="px-2.5 mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-white/50">Symfony</h2>
         <ul class="space-y-0.5">
+            <li>        <a href="/documentation/components/bridges/symfony-clickhouse-bundle/"
+       class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
+              border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"
+       >
+        ClickHouse Bundle
+    </a>
+</li>
             <li>        <a href="/documentation/components/bridges/symfony-postgresql-bundle/"
        class="block rounded-md px-2.5 py-1.5 text-sm transition-colors no-underline border-l-2
               border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.04]"

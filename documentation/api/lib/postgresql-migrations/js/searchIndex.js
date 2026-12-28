@@ -186,6 +186,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-PostgreSql-Migrations-Exception-MigrationException.html#method_versionNotFound"
         },                {
+            "fqsen": "\\Flow\\PostgreSql\\Migrations\\Exception\\MigrationException\u003A\u003AversionWithUnderscore\u0028\u0029",
+            "name": "versionWithUnderscore",
+            "summary": "",
+            "url": "classes/Flow-PostgreSql-Migrations-Exception-MigrationException.html#method_versionWithUnderscore"
+        },                {
             "fqsen": "\\Flow\\PostgreSql\\Migrations\\Exception\\MigrationLockedException",
             "name": "MigrationLockedException",
             "summary": "",

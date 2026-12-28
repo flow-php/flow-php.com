@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+            <title>Flow PHP</title>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="../">
+    <link rel="icon" href="/favicon.ico"/>
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/base.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+            <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/template.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.0/css/all.min.css" integrity="sha256-ybRkN9dBjhcS2qrW1z+hfCxq+1aBdwyQM5wlQoQVt/0=" crossorigin="anonymous" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.23.0/themes/prism-okaidia.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.23.0/plugins/line-numbers/prism-line-numbers.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.23.0/plugins/line-highlight/prism-line-highlight.css">
+    
+            <script src="/posthog.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/fuse.js@3.4.6"></script>
+        <script src="https://cdn.jsdelivr.net/npm/css-vars-ponyfill@2"></script>
+        <script src="js/template.js"></script>
+        <script src="js/search.js"></script>
+        <script defer src="js/searchIndex.js"></script>
+    </head>
+<body id="top">
+    <div class="flow-header-wrapper">
+    <header class="phpdocumentor-header phpdocumentor-section">
+        <h1 class="phpdocumentor-title"><a href="/documentation" class="phpdocumentor-title__link">Flow PHP</a></h1>
+        <input class="phpdocumentor-header__menu-button" type="checkbox" id="menu-button" name="menu-button" />
+        <label class="phpdocumentor-header__menu-icon" for="menu-button">
+            <i class="fas fa-bars"></i>
+        </label>
+        <section data-search-form class="phpdocumentor-search">
+    <label>
+        <span class="visually-hidden">Search for</span>
+        <svg class="phpdocumentor-search__icon" width="21" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="7.5" cy="7.5" r="6.5" stroke="currentColor" stroke-width="2"/>
+            <line x1="12.4892" y1="12.2727" x2="19.1559" y2="18.9393" stroke="currentColor" stroke-width="3"/>
+        </svg>
+        <input type="search" class="phpdocumentor-field phpdocumentor-search__field" placeholder="Loading .." disabled />
+    </label>
+</section>
+
+        <nav class="phpdocumentor-topnav">
+    <ul class="phpdocumentor-topnav__menu">
+                        <li class="phpdocumentor-topnav__menu-item -menu">
+                <a href="/documentation">
+                    <span>
+                                                                        Back
+                    </span>
+                </a>
+            </li>
+                </ul>
+</nav>
+    </header>
+</div>
+    <main class="phpdocumentor">
+        <div class="phpdocumentor-section">
+            <input class="phpdocumentor-sidebar__menu-button" type="checkbox" id="sidebar-button" name="sidebar-button" />
+<label class="phpdocumentor-sidebar__menu-icon" for="sidebar-button">
+    Menu
+</label>
+<aside class="phpdocumentor-column -three phpdocumentor-sidebar">
+                                <section class="phpdocumentor-sidebar__category -namespaces">
+                <h2 class="phpdocumentor-sidebar__category-header">Namespaces</h2>
+                                            <h4 class="phpdocumentor-sidebar__root-namespace">
+    <a href="namespaces/flow.html" class="">Flow</a>
+</h4>
+    <ul class="phpdocumentor-list">
+                    <li>
+                <a href="namespaces/flow-etl.html" class="">ETL</a>
+                
+            </li>
+            </ul>
+
+                                </section>
+                                    
+    <section class="phpdocumentor-sidebar__category -reports">
+        <h2 class="phpdocumentor-sidebar__category-header">Reports</h2>
+                <h3 class="phpdocumentor-sidebar__root-package"><a href="reports/deprecated.html">Deprecated</a></h3>
+        <h3 class="phpdocumentor-sidebar__root-package"><a href="reports/errors.html">Errors</a></h3>
+        <h3 class="phpdocumentor-sidebar__root-package"><a href="reports/markers.html">Markers</a></h3>
+    </section>
+
+    <section class="phpdocumentor-sidebar__category -indices">
+        <h2 class="phpdocumentor-sidebar__category-header">Indices</h2>
+        <h3 class="phpdocumentor-sidebar__root-package"><a href="indices/files.html">Files</a></h3>
+    </section>
+</aside>
+
+            <div class="phpdocumentor-column -nine phpdocumentor-content">
+                                <section>
+                                        <ul class="phpdocumentor-breadcrumbs">
+    </ul>
+
+    <article class="phpdocumentor-element -file">
+        <h2 class="phpdocumentor-content__title">functions.php</h2>
+
+        
+        
+        
+        
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+            <section class="phpdocumentor-functions">
+        <h3 class="phpdocumentor-elements__header" id="functions">
+            Functions
+            <a href="files/src-adapter-etl-adapter-clickhouse-src-flow-etl-adapter-clickhouse-functions.html#functions" class="headerlink"><i class="fas fa-link"></i></a>
+
+        </h3>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_from_clickhouse_stream">
+        from_clickhouse_stream()
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_from_clickhouse_stream" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php"><a href="files/src-adapter-etl-adapter-clickhouse-src-flow-etl-adapter-clickhouse-functions.html"><abbr title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php">functions.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">40</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Create a ClickHouse extractor that reads the result of one query while the server produces it.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">from_clickhouse_stream</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\Flow\ClickHouse\Client\Client">Client</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$client</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$query</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string, <abbr title="\BackedEnum">BackedEnum</abbr>|<abbr title="\DateTimeInterface">DateTimeInterface</abbr>|<abbr title="\Stringable">Stringable</abbr>|array&lt;int, mixed&gt;|null|scalar&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$parameters</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-ClickHouseStreamExtractor.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\ClickHouseStreamExtractor">ClickHouseStreamExtractor</abbr></a></span></code>
+
+        <section class="phpdocumentor-description"><p>Rows yielded before an error in the middle of the stream are already delivered.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$client</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Flow\ClickHouse\Client\Client">Client</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$query</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$parameters</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, <abbr title="\BackedEnum">BackedEnum</abbr>|<abbr title="\DateTimeInterface">DateTimeInterface</abbr>|<abbr title="\Stringable">Stringable</abbr>|array&lt;int, mixed&gt;|null|scalar&gt;</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>values for the {name:Type} placeholders of the query</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_from_clickhouse_stream_tags">
+        Tags
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_from_clickhouse_stream_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">example</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                            <section class="phpdocumentor-description"><p>from_clickhouse_stream($client, 'SELECT id, name FROM events WHERE id &gt; {min:UInt64}', ['min' =&gt; 100])</p>
+</section>
+
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-ClickHouseStreamExtractor.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\ClickHouseStreamExtractor">ClickHouseStreamExtractor</abbr></a></span>
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_from_clickhouse_key_set">
+        from_clickhouse_key_set()
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_from_clickhouse_key_set" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php"><a href="files/src-adapter-etl-adapter-clickhouse-src-flow-etl-adapter-clickhouse-functions.html"><abbr title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php">functions.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">57</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Create a ClickHouse extractor that reads pages, each one after the last key of the page before.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">from_clickhouse_key_set</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\Flow\ClickHouse\Client\Client">Client</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$client</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$query</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-Pagination-KeySet.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\Pagination\KeySet">KeySet</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$keySet</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string, <abbr title="\BackedEnum">BackedEnum</abbr>|<abbr title="\DateTimeInterface">DateTimeInterface</abbr>|<abbr title="\Stringable">Stringable</abbr>|array&lt;int, mixed&gt;|null|scalar&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$parameters</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-ClickHousePagedExtractor.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\ClickHousePagedExtractor">ClickHousePagedExtractor</abbr></a></span></code>
+
+        <section class="phpdocumentor-description"><p>Each page runs the query again. Use from_clickhouse_stream() unless the read must survive a lost connection.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$client</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Flow\ClickHouse\Client\Client">Client</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$query</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$keySet</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-Pagination-KeySet.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\Pagination\KeySet">KeySet</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>non-null columns of the result that together are unique</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$parameters</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, <abbr title="\BackedEnum">BackedEnum</abbr>|<abbr title="\DateTimeInterface">DateTimeInterface</abbr>|<abbr title="\Stringable">Stringable</abbr>|array&lt;int, mixed&gt;|null|scalar&gt;</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>values for the {name:Type} placeholders of the query, names must not start with &quot;flow_&quot;</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_from_clickhouse_key_set_tags">
+        Tags
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_from_clickhouse_key_set_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">example</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                            <section class="phpdocumentor-description"><p>from_clickhouse_key_set($client, 'SELECT * FROM orders', clickhouse_pagination_key_set(clickhouse_pagination_key_asc('id')))</p>
+</section>
+
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-ClickHousePagedExtractor.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\ClickHousePagedExtractor">ClickHousePagedExtractor</abbr></a></span>
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_from_clickhouse_limit_offset">
+        from_clickhouse_limit_offset()
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_from_clickhouse_limit_offset" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php"><a href="files/src-adapter-etl-adapter-clickhouse-src-flow-etl-adapter-clickhouse-functions.html"><abbr title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php">functions.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">78</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Create a ClickHouse extractor that reads pages with LIMIT and OFFSET.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">from_clickhouse_limit_offset</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\Flow\ClickHouse\Client\Client">Client</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$client</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$query</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-Pagination-KeySet.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\Pagination\KeySet">KeySet</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$orderBy</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string, <abbr title="\BackedEnum">BackedEnum</abbr>|<abbr title="\DateTimeInterface">DateTimeInterface</abbr>|<abbr title="\Stringable">Stringable</abbr>|array&lt;int, mixed&gt;|null|scalar&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$parameters</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-ClickHousePagedExtractor.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\ClickHousePagedExtractor">ClickHousePagedExtractor</abbr></a></span></code>
+
+        <section class="phpdocumentor-description"><p>The server reads and drops all rows before the offset, so from_clickhouse_key_set() is faster for large results.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$client</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Flow\ClickHouse\Client\Client">Client</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$query</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$orderBy</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-Pagination-KeySet.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\Pagination\KeySet">KeySet</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>non-null columns of the result that together are unique</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$parameters</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, <abbr title="\BackedEnum">BackedEnum</abbr>|<abbr title="\DateTimeInterface">DateTimeInterface</abbr>|<abbr title="\Stringable">Stringable</abbr>|array&lt;int, mixed&gt;|null|scalar&gt;</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>values for the {name:Type} placeholders of the query, names must not start with &quot;flow_&quot;</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_from_clickhouse_limit_offset_tags">
+        Tags
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_from_clickhouse_limit_offset_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">example</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                            <section class="phpdocumentor-description"><p>from_clickhouse_limit_offset($client, 'SELECT * FROM orders', clickhouse_pagination_key_set(clickhouse_pagination_key_asc('id')))</p>
+</section>
+
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-ClickHousePagedExtractor.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\ClickHousePagedExtractor">ClickHousePagedExtractor</abbr></a></span>
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_clickhouse_pagination_key_asc">
+        clickhouse_pagination_key_asc()
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_clickhouse_pagination_key_asc" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php"><a href="files/src-adapter-etl-adapter-clickhouse-src-flow-etl-adapter-clickhouse-functions.html"><abbr title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php">functions.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">88</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">clickhouse_pagination_key_asc</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$column</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-Pagination-Key.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\Pagination\Key">Key</abbr></a></span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$column</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-Pagination-Key.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\Pagination\Key">Key</abbr></a></span>
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_clickhouse_pagination_key_desc">
+        clickhouse_pagination_key_desc()
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_clickhouse_pagination_key_desc" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php"><a href="files/src-adapter-etl-adapter-clickhouse-src-flow-etl-adapter-clickhouse-functions.html"><abbr title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php">functions.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">94</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">clickhouse_pagination_key_desc</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$column</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-Pagination-Key.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\Pagination\Key">Key</abbr></a></span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$column</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-Pagination-Key.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\Pagination\Key">Key</abbr></a></span>
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_clickhouse_pagination_key_set">
+        clickhouse_pagination_key_set()
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_clickhouse_pagination_key_set" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php"><a href="files/src-adapter-etl-adapter-clickhouse-src-flow-etl-adapter-clickhouse-functions.html"><abbr title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php">functions.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">100</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">clickhouse_pagination_key_set</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-Pagination-Key.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\Pagination\Key">Key</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__variadic-operator">...</span><span class="phpdocumentor-signature__argument__name">$keys</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-Pagination-KeySet.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\Pagination\KeySet">KeySet</abbr></a></span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$keys</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-Pagination-Key.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\Pagination\Key">Key</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Extractor-Pagination-KeySet.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Extractor\Pagination\KeySet">KeySet</abbr></a></span>
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_clickhouse_delete_options">
+        clickhouse_delete_options()
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_clickhouse_delete_options" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php"><a href="files/src-adapter-etl-adapter-clickhouse-src-flow-etl-adapter-clickhouse-functions.html"><abbr title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php">functions.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">111</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Create the delete options of the ClickHouse loader.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">clickhouse_delete_options</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;int, string&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$primaryKeys</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Loader-LoaderOptions-DeleteOptions.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Loader\LoaderOptions\DeleteOptions">DeleteOptions</abbr></a></span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$primaryKeys</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;int, string&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>the columns that find a row</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Loader-LoaderOptions-DeleteOptions.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Loader\LoaderOptions\DeleteOptions">DeleteOptions</abbr></a></span>
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_clickhouse_update_options">
+        clickhouse_update_options()
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_clickhouse_update_options" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php"><a href="files/src-adapter-etl-adapter-clickhouse-src-flow-etl-adapter-clickhouse-functions.html"><abbr title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php">functions.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">122</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Create the update options of the ClickHouse loader.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">clickhouse_update_options</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;int, string&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$primaryKeys</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Loader-LoaderOptions-UpdateOptions.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Loader\LoaderOptions\UpdateOptions">UpdateOptions</abbr></a></span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$primaryKeys</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;int, string&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>the columns that find a row</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Loader-LoaderOptions-UpdateOptions.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Loader\LoaderOptions\UpdateOptions">UpdateOptions</abbr></a></span>
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_to_clickhouse_table">
+        to_clickhouse_table()
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_to_clickhouse_table" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php"><a href="files/src-adapter-etl-adapter-clickhouse-src-flow-etl-adapter-clickhouse-functions.html"><abbr title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php">functions.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">136</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Create a ClickHouse loader. Each batch is one INSERT, so write large batches.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">to_clickhouse_table</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\Flow\ClickHouse\Client\Client">Client</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$client</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$table</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Loader-ClickHouseLoader.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Loader\ClickHouseLoader">ClickHouseLoader</abbr></a></span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$client</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Flow\ClickHouse\Client\Client">Client</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$table</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>the name of the table, with the database when it is another one: &quot;analytics.events&quot;</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_to_clickhouse_table_tags">
+        Tags
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_to_clickhouse_table_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">example</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                            <section class="phpdocumentor-description"><p>data_frame()-&gt;read(from_csv('events.csv'))-&gt;batchSize(50_000)-&gt;write(to_clickhouse_table($client, 'events'))-&gt;run()</p>
+</section>
+
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-IO-Loader-ClickHouseLoader.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\IO\Loader\ClickHouseLoader">ClickHouseLoader</abbr></a></span>
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_to_clickhouse_schema_table">
+        to_clickhouse_schema_table()
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_to_clickhouse_schema_table" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php"><a href="files/src-adapter-etl-adapter-clickhouse-src-flow-etl-adapter-clickhouse-functions.html"><abbr title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php">functions.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">154</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Convert a Flow Schema into a ClickHouse table. ClickHouseMetadata on a column says what its Flow type cannot say.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">to_clickhouse_schema_table</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\Flow\ETL\Values\Schema">Schema</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$schema</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$tableName</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$database</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Flow\ClickHouse\Schema\TypesMap">TypesMap</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$typesMap</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">new <abbr title="\Flow\ClickHouse\Schema\TypesMap">TypesMap</abbr>()</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|<abbr title="\Flow\ClickHouse\Schema\TableOptions">TableOptions</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$options</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\Flow\ClickHouse\Schema\Table">Table</abbr></span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$schema</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Flow\ETL\Values\Schema">Schema</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$tableName</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$database</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$typesMap</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Flow\ClickHouse\Schema\TypesMap">TypesMap</abbr></span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">new <abbr title="\Flow\ClickHouse\Schema\TypesMap">TypesMap</abbr>()</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$options</span>
+                : <span class="phpdocumentor-argument-list__argument__type">null|<abbr title="\Flow\ClickHouse\Schema\TableOptions">TableOptions</abbr></span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>the engine and all else that is not a part of a column</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_to_clickhouse_schema_table_tags">
+        Tags
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_to_clickhouse_schema_table_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><abbr title="\Flow\ETL\Foundation\Exception\InvalidArgumentException">InvalidArgumentException</abbr></span>
+                                                                                    
+                                    </dd>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><abbr title="\Flow\ClickHouse\Exception\TypeMappingException">TypeMappingException</abbr></span>
+                                                                                    
+                                    </dd>
+                                <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">example</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                            <section class="phpdocumentor-description"><p>$table = to_clickhouse_schema_table(schema(int_schema('id', metadata: ClickHouseMetadata::sortingKey())), 'orders');
+$client-&gt;execute($table-&gt;toSql());</p>
+</section>
+
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\Flow\ClickHouse\Schema\Table">Table</abbr></span>
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_clickhouse_table_to_flow_schema">
+        clickhouse_table_to_flow_schema()
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_clickhouse_table_to_flow_schema" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php"><a href="files/src-adapter-etl-adapter-clickhouse-src-flow-etl-adapter-clickhouse-functions.html"><abbr title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php">functions.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">173</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Convert a ClickHouse table into a Flow Schema. Pass the options of the table on to create an equal table.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">clickhouse_table_to_flow_schema</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\Flow\ClickHouse\Schema\Table">Table</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$table</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Flow\ClickHouse\Schema\TypesMap">TypesMap</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$typesMap</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">new <abbr title="\Flow\ClickHouse\Schema\TypesMap">TypesMap</abbr>()</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\Flow\ETL\Values\Schema">Schema</abbr></span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$table</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Flow\ClickHouse\Schema\Table">Table</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$typesMap</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Flow\ClickHouse\Schema\TypesMap">TypesMap</abbr></span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">new <abbr title="\Flow\ClickHouse\Schema\TypesMap">TypesMap</abbr>()</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_clickhouse_table_to_flow_schema_tags">
+        Tags
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_clickhouse_table_to_flow_schema_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><abbr title="\Flow\ClickHouse\Exception\TypeMappingException">TypeMappingException</abbr></span>
+                                                                                    
+                                    </dd>
+                                <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">example</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                            <section class="phpdocumentor-description"><p>$schema = clickhouse_table_to_flow_schema($client-&gt;table('orders'));</p>
+</section>
+
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\Flow\ETL\Values\Schema">Schema</abbr></span>
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_clickhouse_schema_sort_by_type">
+        clickhouse_schema_sort_by_type()
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_clickhouse_schema_sort_by_type" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php"><a href="files/src-adapter-etl-adapter-clickhouse-src-flow-etl-adapter-clickhouse-functions.html"><abbr title="src/adapter/etl-adapter-clickhouse/src/Flow/ETL/Adapter/ClickHouse/functions.php">functions.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">185</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Sort the columns of a schema: the keys first, then by ClickHouse type, then by name.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">clickhouse_schema_sort_by_type</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type"><abbr title="\Flow\ClickHouse\Schema\TypesMap">TypesMap</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$typesMap</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">new <abbr title="\Flow\ClickHouse\Schema\TypesMap">TypesMap</abbr>()</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-Values-Schema-SortingStrategy-TypeStrategy.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\Values\Schema\SortingStrategy\TypeStrategy">TypeStrategy</abbr></a></span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$typesMap</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Flow\ClickHouse\Schema\TypesMap">TypesMap</abbr></span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">new <abbr title="\Flow\ClickHouse\Schema\TypesMap">TypesMap</abbr>()</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_clickhouse_schema_sort_by_type_tags">
+        Tags
+        <a href="namespaces/flow-etl-adapter-clickhouse.html#function_clickhouse_schema_sort_by_type_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">example</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                            <section class="phpdocumentor-description"><p>$schema = $schema-&gt;sort(clickhouse_schema_sort_by_type());</p>
+</section>
+
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><a href="classes/Flow-ETL-Adapter-ClickHouse-Values-Schema-SortingStrategy-TypeStrategy.html"><abbr title="\Flow\ETL\Adapter\ClickHouse\Values\Schema\SortingStrategy\TypeStrategy">TypeStrategy</abbr></a></span>
+            </section>
+
+</article>
+            </section>
+
+        
+    </article>
+                                </section>
+                <section class="phpdocumentor-on-this-page__sidebar">
+                            
+    <section class="phpdocumentor-on-this-page__content">
+        <strong class="phpdocumentor-on-this-page__title">On this page</strong>
+
+        <ul class="phpdocumentor-list -clean">
+            <li class="phpdocumentor-on-this-page-section__title">Table Of Contents</li>
+            <li>
+                <ul class="phpdocumentor-list -clean">
+                                                                                                                                                                                        <li><a href="files/src-adapter-etl-adapter-clickhouse-src-flow-etl-adapter-clickhouse-functions.html#toc-functions">Functions</a></li>
+                                    </ul>
+            </li>
+
+            
+                            <li class="phpdocumentor-on-this-page-section__title">Functions</li>
+                <li>
+                    <ul class="phpdocumentor-list -clean">
+                                                    <li class=""><a href="namespaces/flow-etl-adapter-clickhouse.html#function_clickhouse_delete_options">clickhouse_delete_options()</a></li>
+                                                    <li class=""><a href="namespaces/flow-etl-adapter-clickhouse.html#function_clickhouse_pagination_key_asc">clickhouse_pagination_key_asc()</a></li>
+                                                    <li class=""><a href="namespaces/flow-etl-adapter-clickhouse.html#function_clickhouse_pagination_key_desc">clickhouse_pagination_key_desc()</a></li>
+                                                    <li class=""><a href="namespaces/flow-etl-adapter-clickhouse.html#function_clickhouse_pagination_key_set">clickhouse_pagination_key_set()</a></li>
+                                                    <li class=""><a href="namespaces/flow-etl-adapter-clickhouse.html#function_clickhouse_schema_sort_by_type">clickhouse_schema_sort_by_type()</a></li>
+                                                    <li class=""><a href="namespaces/flow-etl-adapter-clickhouse.html#function_clickhouse_table_to_flow_schema">clickhouse_table_to_flow_schema()</a></li>
+                                                    <li class=""><a href="namespaces/flow-etl-adapter-clickhouse.html#function_clickhouse_update_options">clickhouse_update_options()</a></li>
+                                                    <li class=""><a href="namespaces/flow-etl-adapter-clickhouse.html#function_from_clickhouse_key_set">from_clickhouse_key_set()</a></li>
+                                                    <li class=""><a href="namespaces/flow-etl-adapter-clickhouse.html#function_from_clickhouse_limit_offset">from_clickhouse_limit_offset()</a></li>
+                                                    <li class=""><a href="namespaces/flow-etl-adapter-clickhouse.html#function_from_clickhouse_stream">from_clickhouse_stream()</a></li>
+                                                    <li class=""><a href="namespaces/flow-etl-adapter-clickhouse.html#function_to_clickhouse_schema_table">to_clickhouse_schema_table()</a></li>
+                                                    <li class=""><a href="namespaces/flow-etl-adapter-clickhouse.html#function_to_clickhouse_table">to_clickhouse_table()</a></li>
+                                            </ul>
+                </li>
+                    </ul>
+    </section>
+
+                </section>
+                            </div>
+            <section data-search-results class="phpdocumentor-search-results phpdocumentor-search-results--hidden">
+    <section class="phpdocumentor-search-results__dialog">
+        <header class="phpdocumentor-search-results__header">
+            <h2 class="phpdocumentor-search-results__title">Search results</h2>
+            <button class="phpdocumentor-search-results__close"><i class="fas fa-times"></i></button>
+        </header>
+        <section class="phpdocumentor-search-results__body">
+            <ul class="phpdocumentor-search-results__entries"></ul>
+        </section>
+    </section>
+</section>
+        </div>
+        <a href="files/src-adapter-etl-adapter-clickhouse-src-flow-etl-adapter-clickhouse-functions.html#top" class="phpdocumentor-back-to-top"><i class="fas fa-chevron-circle-up"></i></a>
+
+    </main>
+
+    <script>
+        cssVars({});
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.23.0/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.23.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.23.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.23.0/plugins/line-highlight/prism-line-highlight.min.js"></script>
+</body>
+</html>
