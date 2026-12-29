@@ -154,11 +154,11 @@
         "@lezer/common": "/assets/vendor/@lezer/common/common.index-4xSiebt.js",
         "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js",
         "/assets/search/symbol_scorer.js": "/assets/search/symbol_scorer-L97BZ8L.js",
-        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-P3q3hjD.js",
+        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-1kEJT_l.js",
         "/assets/codemirror/php_signature.js": "/assets/codemirror/php_signature-KNtTUyU.js",
         "/assets/codemirror/flow_tooltips.js": "/assets/codemirror/flow_tooltips-AUXBIMo.js",
         "/assets/codemirror/php_analysis.js": "/assets/codemirror/php_analysis-DEHbeMv.js",
-        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-68uiGOz.js",
+        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-cnJfeNS.js",
         "/assets/controllers/playground_share_controller.js": "/assets/controllers/playground_share_controller-wCHNWWO.js",
         "/assets/services/snippet-fingerprint.js": "/assets/services/snippet-fingerprint-7Nyp-G3.js",
         "/assets/controllers/playground_run_controller.js": "/assets/controllers/playground_run_controller-DLWxHL9.js",
@@ -1716,12 +1716,22 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 </li>
 <li><a href="#built-in-value-converters">Built-in Value Converters</a>
 <ul>
+<li><a href="#extension-type-converters">Extension Type Converters</a></li>
 <li><a href="#converter-notes">Converter Notes</a></li>
 </ul>
 </li>
 <li><a href="#custom-valueconverters">Custom ValueConverters</a></li>
 <li><a href="#registering-custom-converters">Registering Custom Converters</a></li>
-<li><a href="#valueconverters-registry">ValueConverters Registry</a></li>
+<li><a href="#valueconverters-registry">ValueConverters Registry</a>
+<ul>
+<li><a href="#replacing-the-text-converter">Replacing the text converter</a></li>
+</ul>
+</li>
+<li><a href="#extension-types">Extension Types</a>
+<ul>
+<li><a href="#a-type-of-your-own">A type of your own</a></li>
+</ul>
+</li>
 <li><a href="#pre-converted-parameters">Pre-converted Parameters</a></li>
 <li><a href="#postgresql-type-reference">PostgreSQL Type Reference</a></li>
 <li><a href="#handling-null-values">Handling NULL Values</a></li></ul></div></div>
@@ -1769,13 +1779,18 @@ native PHP equivalents:</p>
 <td>Decoded binary data</td>
 </tr>
 <tr>
+<td>T[]</td>
+<td><code>array</code></td>
+<td>Each element is read as its type</td>
+</tr>
+<tr>
 <td>Everything else</td>
 <td><code>string</code></td>
-<td>for example JSON, UUID, dates, arrays</td>
+<td>for example JSON, UUID, dates</td>
 </tr>
 </tbody>
 </table>
-<p>Why only these types? Types like JSON, UUID, timestamps, and arrays have multiple valid PHP representations.
+<p>Why only these types? Types like JSON, UUID, and timestamps have multiple valid PHP representations.
 Rather than choosing one, the client returns them as strings, letting you parse them as needed:</p>
 <div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php">
 <div class="code-sample-header" data-pagefind-ignore>
@@ -1862,7 +1877,7 @@ $createdAt = new \DateTimeImmutable($row[&#039;created_at&#039;]);
 </tr>
 <tr>
 <td><code>int</code></td>
-<td>INTEGER (INT4)</td>
+<td>BIGINT (INT8)</td>
 <td></td>
 </tr>
 <tr>
@@ -2378,8 +2393,8 @@ $client-&gt;execute(
 </tbody>
 </table>
 <h2><a id="built-in-value-converters" href="#built-in-value-converters" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>Built-in Value Converters</h2>
-<p>The client includes converters for all common PostgreSQL types. With <code>typed()</code>, these converters handle the
-<code>toDatabase()</code> conversion:</p>
+<p>The client includes converters for all common PostgreSQL types. Each converter writes a PHP value with
+<code>toDatabase()</code> and reads the text of PostgreSQL with <code>fromDatabase()</code>:</p>
 <table>
 <thead>
 <tr>
@@ -2391,12 +2406,22 @@ $client-&gt;execute(
 <tbody>
 <tr>
 <td>StringConverter</td>
-<td>TEXT, VARCHAR, CHAR, BPCHAR</td>
+<td>TEXT, VARCHAR, CHAR, BPCHAR, MACADDR, MONEY, INET, CIDR, INT4RANGE, INT8RANGE, NUMRANGE, TSRANGE, TSTZRANGE, DATERANGE</td>
+<td><code>string</code>, or a value of the <a href="#converter-notes">table below</a></td>
+</tr>
+<tr>
+<td>XmlConverter</td>
+<td>XML</td>
 <td><code>string</code></td>
 </tr>
 <tr>
 <td>IntegerConverter</td>
-<td>INT2, INT4, INT8</td>
+<td>INT2, INT4, OID</td>
+<td><code>int</code></td>
+</tr>
+<tr>
+<td>Int8Converter</td>
+<td>INT8</td>
 <td><code>int</code></td>
 </tr>
 <tr>
@@ -2426,8 +2451,13 @@ $client-&gt;execute(
 </tr>
 <tr>
 <td>TimeConverter</td>
-<td>TIME, TIMETZ</td>
-<td><code>\DateTimeInterface</code></td>
+<td>TIME</td>
+<td><code>\DateTimeInterface</code>, <code>\DateInterval</code></td>
+</tr>
+<tr>
+<td>TimeTzConverter</td>
+<td>TIMETZ</td>
+<td><code>\DateTimeInterface</code>, <code>\DateInterval</code></td>
 </tr>
 <tr>
 <td>UuidConverter</td>
@@ -2437,42 +2467,12 @@ $client-&gt;execute(
 <tr>
 <td>JsonConverter</td>
 <td>JSON, JSONB</td>
-<td><code>array</code>, <code>object</code>, <code>string</code></td>
+<td><code>array</code>, <code>string</code>, <code>int</code>, <code>float</code>, <code>\Stringable</code></td>
 </tr>
 <tr>
 <td>ByteaConverter</td>
 <td>BYTEA</td>
 <td><code>string</code> (binary)</td>
-</tr>
-<tr>
-<td>BoolArrayConverter</td>
-<td>BOOL[]</td>
-<td><code>array</code></td>
-</tr>
-<tr>
-<td>IntArrayConverter</td>
-<td>INT2[], INT4[], INT8[]</td>
-<td><code>array</code></td>
-</tr>
-<tr>
-<td>FloatArrayConverter</td>
-<td>FLOAT4[], FLOAT8[]</td>
-<td><code>array</code></td>
-</tr>
-<tr>
-<td>TextArrayConverter</td>
-<td>TEXT[], VARCHAR[]</td>
-<td><code>array</code></td>
-</tr>
-<tr>
-<td>UuidArrayConverter</td>
-<td>UUID[]</td>
-<td><code>array</code></td>
-</tr>
-<tr>
-<td>JsonArrayConverter</td>
-<td>JSON[], JSONB[]</td>
-<td><code>array</code></td>
 </tr>
 <tr>
 <td>IntervalConverter</td>
@@ -2485,92 +2485,225 @@ $client-&gt;execute(
 <td><code>string</code>, <code>int</code>, <code>float</code></td>
 </tr>
 <tr>
-<td>MoneyConverter</td>
-<td>MONEY</td>
-<td><code>string</code>, <code>int</code>, <code>float</code></td>
+<td>ArrayConverter</td>
+<td>an array of any type, for example INT4[]</td>
+<td>a list, or an array literal</td>
+</tr>
+</tbody>
+</table>
+<h3><a id="extension-type-converters" href="#extension-type-converters" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>Extension Type Converters</h3>
+<p>The client also reads and writes these extension types, with no registration:</p>
+<table>
+<thead>
+<tr>
+<th>Converter</th>
+<th>PostgreSQL Types</th>
+<th>PHP Value</th>
+<th>Flow Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HstoreConverter</td>
+<td>hstore</td>
+<td><code>array&lt;string, ?string&gt;</code></td>
+<td><code>map&lt;string, ?string&gt;</code></td>
 </tr>
 <tr>
-<td>InetConverter</td>
-<td>INET</td>
-<td><code>string</code></td>
+<td>VectorConverter</td>
+<td>vector, halfvec</td>
+<td><code>list&lt;float&gt;</code></td>
+<td><code>list&lt;float&gt;</code></td>
 </tr>
 <tr>
-<td>CidrConverter</td>
-<td>CIDR</td>
+<td>StringConverter</td>
+<td>citext, ltree, sparsevec, geometry, geography</td>
+<td><code>string</code>, the database text</td>
 <td><code>string</code></td>
 </tr>
 </tbody>
 </table>
+<ul>
+<li><code>hstore</code>: PHP turns a numeric key into an integer key, so <code>&quot;1&quot;=&gt;&quot;x&quot;</code> gives <code>[1 =&gt; 'x']</code>. An integer key is written
+as its text.</li>
+<li><code>sparsevec</code> stays the text <code>{1:1,3:2}/5</code>. <code>geometry</code> and <code>geography</code> stay the hex EWKB text.</li>
+<li>An array of these types (<code>hstore[]</code>, <code>citext[]</code>) is read and written element by element.</li>
+</ul>
 <h3><a id="converter-notes" href="#converter-notes" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>Converter Notes</h3>
 <ul>
+<li>Every converter sends a string as it is. <code>ByteaConverter</code> is the exception: it encodes the string as hex.</li>
 <li>FloatConverter: Handles special PostgreSQL float values (<code>Infinity</code>, <code>-Infinity</code>, <code>NaN</code>)</li>
-<li>Array Converters: Type-specific converters for PostgreSQL arrays. Each validates element types strictly:
-<ul>
-<li><code>BoolArrayConverter</code>: Expects <code>bool</code> elements</li>
-<li><code>IntArrayConverter</code>: Expects <code>int</code> elements</li>
-<li><code>FloatArrayConverter</code>: Expects <code>float</code> elements</li>
-<li><code>TextArrayConverter</code>: Expects <code>string</code> or scalar elements</li>
-<li><code>UuidArrayConverter</code>: Expects <code>string</code> elements (UUID format)</li>
-<li><code>JsonArrayConverter</code>: Expects <code>array</code> or <code>object</code> elements (JSON-encodable)</li>
-<li>All converters support <code>null</code> elements (converted to PostgreSQL <code>NULL</code>)</li>
-<li>Invalid element types throw <code>ValueConversionException</code></li>
-</ul>
-</li>
-<li>JsonConverter: Accepts PHP arrays, objects, or already-encoded JSON strings</li>
 <li>NumericConverter: Preserves precision as string to avoid floating-point errors</li>
+<li>ArrayConverter: Writes and reads each element with the converter of the element type. <code>null</code> elements become
+PostgreSQL <code>NULL</code>. An array with keys throws <code>ValueConversionException</code>.</li>
 </ul>
-<h2><a id="custom-valueconverters" href="#custom-valueconverters" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>Custom ValueConverters</h2>
-<p>Implement <code>ValueConverter</code> for custom type handling:</p>
 <div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php">
 <div class="code-sample-header" data-pagefind-ignore>
 <div class="code-sample-heading">
-<span class="code-sample-language">PHP</span><span class="code-sample-lines">&middot; 33 lines</span>
+<span class="code-sample-language">PHP</span><span class="code-sample-lines">&middot; 9 lines</span>
 </div>
 <div class="code-sample-actions">
 <span class="code-sample-copied" aria-live="polite">Copied</span>
 <button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="&lt;?php
 
-use Flow\PostgreSql\Client\Types\{ValueConverter, ValueType};
+use Flow\PostgreSql\Client\Types\ValueType;
 
-// Example: Custom Money type
-readonly class Money
+use function Flow\PostgreSql\DSL\typed;
+
+$client-&gt;fetchScalar(&#039;SELECT $1::int4[]&#039;, [typed([1, null, 3], ValueType::INT4_ARRAY)]); // [1, null, 3]
+$client-&gt;fetchScalar(&#039;SELECT $1::int4[]&#039;, [typed(&#039;{1,2}&#039;, ValueType::INT4_ARRAY)]);      // [1, 2]
+$client-&gt;fetchScalar(&#039;SELECT $1::int4[]&#039;, [typed([&#039;a&#039; =&gt; 1], ValueType::INT4_ARRAY)]);   // ValueConversionException
+"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+<pre class="code-sample" id="code-62599349f28a">
+<span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+6
+7
+8
+9</span>
+<span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore>
+
+<svg class="fold-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span><span class="code-sample-code">&lt;?php
+
+<details class="code-imports"><summary class="code-imports-placeholder">use &hellip; 2 imports</summary>use Flow\PostgreSql\Client\Types\ValueType;
+
+use function Flow\PostgreSql\DSL\typed;
+</details>
+$client-&gt;fetchScalar(&#039;SELECT $1::int4[]&#039;, [typed([1, null, 3], ValueType::INT4_ARRAY)]); // [1, null, 3]
+$client-&gt;fetchScalar(&#039;SELECT $1::int4[]&#039;, [typed(&#039;{1,2}&#039;, ValueType::INT4_ARRAY)]);      // [1, 2]
+$client-&gt;fetchScalar(&#039;SELECT $1::int4[]&#039;, [typed([&#039;a&#039; =&gt; 1], ValueType::INT4_ARRAY)]);   // ValueConversionException
+</span></pre>
+</div>
+
+<p>StringConverter gives a value that is not a string to the converter of its natural type:</p>
+<table>
+<thead>
+<tr>
+<th>PHP value</th>
+<th>Text</th>
+<th>Written by the converter of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code>, <code>false</code></td>
+<td><code>'t'</code>, <code>'f'</code></td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td><code>42</code></td>
+<td><code>'42'</code></td>
+<td><code>int8</code></td>
+</tr>
+<tr>
+<td><code>1.5</code></td>
+<td><code>'1.5'</code></td>
+<td><code>float8</code></td>
+</tr>
+<tr>
+<td><code>\DateTimeInterface</code></td>
+<td><code>'2026-01-02 03:04:05.000000'</code></td>
+<td><code>timestamp</code></td>
+</tr>
+<tr>
+<td><code>\DateInterval</code></td>
+<td><code>'03:04:05'</code></td>
+<td><code>time</code></td>
+</tr>
+<tr>
+<td>an array</td>
+<td><code>'{&quot;a&quot;:1}'</code></td>
+<td><code>jsonb</code></td>
+</tr>
+<tr>
+<td>an enum, <code>\Stringable</code></td>
+<td>the backed value or the name, the string</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>PostgreSQL judges the text. <code>typed(5, ValueType::INET)</code> in <code>SELECT $1::inet</code> throws <code>QueryException</code>:</p>
+<div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="">
+<div class="code-sample-header" data-pagefind-ignore>
+<div class="code-sample-heading">
+<span class="code-sample-lines">1 line</span>
+</div>
+<div class="code-sample-actions">
+<span class="code-sample-copied" aria-live="polite">Copied</span>
+<button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="Query execution failed [22P02]: Invalid data format or value in parameter $1. SQL: SELECT $1::inet
+"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+<pre class="code-sample" id="code-b2f88c5de3e4">
+<span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1</span>
+<span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">Query execution failed [22P02]: Invalid data format or value in parameter $1. SQL: SELECT $1::inet
+</span></pre>
+</div>
+
+<h2><a id="custom-valueconverters" href="#custom-valueconverters" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>Custom ValueConverters</h2>
+<p>Implement <code>ValueConverter</code> to change how a PostgreSQL type is written and read:</p>
+<div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php">
+<div class="code-sample-header" data-pagefind-ignore>
+<div class="code-sample-heading">
+<span class="code-sample-language">PHP</span><span class="code-sample-lines">&middot; 45 lines</span>
+</div>
+<div class="code-sample-actions">
+<span class="code-sample-copied" aria-live="polite">Copied</span>
+<button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="&lt;?php
+
+use Flow\PostgreSql\Client\Types\ValueConverter;
+use Flow\Types\Type;
+
+use function Flow\Types\DSL\{type_instance_of, type_string};
+
+final readonly class Money
 {
     public function __construct(
         public int $cents,
-        public string $currency = &#039;USD&#039;,
     ) {}
 }
 
-readonly class CustomMoneyConverter implements ValueConverter
+final readonly class CustomMoneyConverter implements ValueConverter
 {
-    public function supportedTypes(): array
+    public function supportedTypeNames(): array
     {
-        return [ValueType::MONEY, ValueType::NUMERIC];
+        return [&#039;numeric&#039;];
     }
 
     public function toDatabase(mixed $value): ?string
     {
-        if ($value === null) {
-            return null;
+        if ($value === null || is_string($value)) {
+            return $value;
         }
 
-        if ($value instanceof Money) {
-            return (string) ($value-&gt;cents / 100);
-        }
+        return number_format(type_instance_of(Money::class)-&gt;assert($value)-&gt;cents / 100, 2, &#039;.&#039;, &#039;&#039;);
+    }
 
-        return (string) $value;
+    public function fromDatabase(string $value): string
+    {
+        return $value;
+    }
+
+    public function flowType(): Type
+    {
+        return type_string();
+    }
+
+    public function keepsText(): bool
+    {
+        return true;
     }
 }
 "><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
 </div>
 </div>
-<pre class="code-sample" id="code-4f025fd20c44">
+<pre class="code-sample" id="code-633decb29a3b">
 <span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
 2
 3
-4
-5
-6
 7
 8
 9
@@ -2597,42 +2730,133 @@ readonly class CustomMoneyConverter implements ValueConverter
 30
 31
 32
-33</span>
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45</span>
 <span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore>
 
 <svg class="fold-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span><span class="code-sample-code">&lt;?php
 
-<details class="code-imports"><summary class="code-imports-placeholder">use &hellip; 2 imports</summary>use Flow\PostgreSql\Client\Types\{ValueConverter, ValueType};
+<details class="code-imports"><summary class="code-imports-placeholder">use &hellip; 4 imports</summary>use Flow\PostgreSql\Client\Types\ValueConverter;
+use Flow\Types\Type;
+
+use function Flow\Types\DSL\{type_instance_of, type_string};
 </details>
-// Example: Custom Money type
-readonly class Money
+final readonly class Money
 {
     public function __construct(
         public int $cents,
-        public string $currency = &#039;USD&#039;,
     ) {}
 }
 
-readonly class CustomMoneyConverter implements ValueConverter
+final readonly class CustomMoneyConverter implements ValueConverter
 {
-    public function supportedTypes(): array
+    public function supportedTypeNames(): array
     {
-        return [ValueType::MONEY, ValueType::NUMERIC];
+        return [&#039;numeric&#039;];
     }
 
     public function toDatabase(mixed $value): ?string
     {
-        if ($value === null) {
-            return null;
+        if ($value === null || is_string($value)) {
+            return $value;
         }
 
-        if ($value instanceof Money) {
-            return (string) ($value-&gt;cents / 100);
-        }
+        return number_format(type_instance_of(Money::class)-&gt;assert($value)-&gt;cents / 100, 2, &#039;.&#039;, &#039;&#039;);
+    }
 
-        return (string) $value;
+    public function fromDatabase(string $value): string
+    {
+        return $value;
+    }
+
+    public function flowType(): Type
+    {
+        return type_string();
+    }
+
+    public function keepsText(): bool
+    {
+        return true;
     }
 }
+</span></pre>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>supportedTypeNames()</code></td>
+<td>the type names that the converter serves, as in <code>pg_type.typname</code></td>
+</tr>
+<tr>
+<td><code>toDatabase()</code></td>
+<td>a value of <code>typed()</code>, and every value that the PostgreSQL adapter writes to a column of the type</td>
+</tr>
+<tr>
+<td><code>fromDatabase()</code></td>
+<td>every value of the type in <code>fetch*()</code>, <code>stream()</code> and <code>cursor()</code></td>
+</tr>
+<tr>
+<td><code>flowType()</code></td>
+<td>the type of the column in a Flow schema of the PostgreSQL adapter</td>
+</tr>
+<tr>
+<td><code>keepsText()</code></td>
+<td>If <code>fromDatabase()</code> returns its argument, return <code>true</code>. The client then skips <code>fromDatabase()</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>toDatabase()</code> gets a PHP value of the type, or a string that is already PostgreSQL text. Return such a string as it
+is. <code>fromDatabase()</code> never gets <code>NULL</code>.</p>
+<p><code>ValueType::typeName()</code> gives the name of a built-in type:</p>
+<div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php">
+<div class="code-sample-header" data-pagefind-ignore>
+<div class="code-sample-heading">
+<span class="code-sample-language">PHP</span><span class="code-sample-lines">&middot; 6 lines</span>
+</div>
+<div class="code-sample-actions">
+<span class="code-sample-copied" aria-live="polite">Copied</span>
+<button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="&lt;?php
+
+use Flow\PostgreSql\Client\Types\ValueType;
+
+ValueType::JSONB-&gt;typeName();      // &#039;jsonb&#039;
+ValueType::INT4_ARRAY-&gt;typeName(); // &#039;_int4&#039;
+"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+<pre class="code-sample" id="code-7d7c9290af36">
+<span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5
+6</span>
+<span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore>
+
+<svg class="fold-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span><span class="code-sample-code">&lt;?php
+
+<details class="code-imports"><summary class="code-imports-placeholder">use &hellip; 1 imports</summary>use Flow\PostgreSql\Client\Types\ValueType;
+</details>
+ValueType::JSONB-&gt;typeName();      // &#039;jsonb&#039;
+ValueType::INT4_ARRAY-&gt;typeName(); // &#039;_int4&#039;
 </span></pre>
 </div>
 
@@ -2694,39 +2918,69 @@ $client = pgsql_client(
 </span></pre>
 </div>
 
-<h2><a id="valueconverters-registry" href="#valueconverters-registry" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>ValueConverters Registry</h2>
-<p>The <code>ValueConverters</code> class manages type converters:</p>
+<p>Or on a client that exists:</p>
 <div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php">
 <div class="code-sample-header" data-pagefind-ignore>
 <div class="code-sample-heading">
-<span class="code-sample-language">PHP</span><span class="code-sample-lines">&middot; 20 lines</span>
+<span class="code-sample-language">PHP</span><span class="code-sample-lines">&middot; 3 lines</span>
 </div>
 <div class="code-sample-actions">
 <span class="code-sample-copied" aria-live="polite">Copied</span>
 <button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="&lt;?php
 
-use Flow\PostgreSql\Client\Types\{PostgreSqlVersion, ValueConverters, ValueType};
+$client-&gt;converters()-&gt;register(new CustomMoneyConverter());
+"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+<pre class="code-sample" id="code-f29f2a400f95">
+<span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3</span>
+<span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">&lt;?php
 
-// Create with defaults for PostgreSQL version
-$converters = ValueConverters::create(PostgreSqlVersion::V16);
+$client-&gt;converters()-&gt;register(new CustomMoneyConverter());
+</span></pre>
+</div>
+
+<h2><a id="valueconverters-registry" href="#valueconverters-registry" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>ValueConverters Registry</h2>
+<p>The <code>ValueConverters</code> class manages type converters:</p>
+<div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php">
+<div class="code-sample-header" data-pagefind-ignore>
+<div class="code-sample-heading">
+<span class="code-sample-language">PHP</span><span class="code-sample-lines">&middot; 26 lines</span>
+</div>
+<div class="code-sample-actions">
+<span class="code-sample-copied" aria-live="polite">Copied</span>
+<button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="&lt;?php
+
+use Flow\PostgreSql\Client\Types\{ValueConverters, ValueType};
+
+// Create with the default converters
+$converters = ValueConverters::create();
 
 // Register a custom converter (mutates the registry in place)
 $converters-&gt;register(new CustomMoneyConverter());
 
-// Check if a converter exists for a type
-if ($converters-&gt;has(ValueType::UUID)) {
+// Check if a converter is registered for a type name
+if ($converters-&gt;has(&#039;uuid&#039;)) {
     // UUID converter is registered
 }
 
-// Get converter for a specific PostgreSQL type
+// Get the converter of a type, by case or by type name
 $converter = $converters-&gt;forValueType(ValueType::JSONB);
+$converter = $converters-&gt;forTypeName(&#039;hstore&#039;);
+$converter = $converters-&gt;forTypeName(&#039;_hstore&#039;); // ArrayConverter for hstore[]
 
-// Remove a converter
+// Names of all types with a registered converter
+$names = $converters-&gt;typeNames();
+
+// Remove a converter, by case or by type name
 $converters-&gt;unregister(ValueType::MONEY);
+$converters-&gt;unregister(&#039;hstore&#039;);
 "><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
 </div>
 </div>
-<pre class="code-sample" id="code-c30d90624a55">
+<pre class="code-sample" id="code-2ed946fc04ec">
 <span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
 2
 3
@@ -2746,32 +3000,466 @@ $converters-&gt;unregister(ValueType::MONEY);
 17
 18
 19
-20</span>
+20
+21
+22
+23
+24
+25
+26</span>
 <span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore>
 
 <svg class="fold-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span><span class="code-sample-code">&lt;?php
 
-<details class="code-imports"><summary class="code-imports-placeholder">use &hellip; 3 imports</summary>use Flow\PostgreSql\Client\Types\{PostgreSqlVersion, ValueConverters, ValueType};
+<details class="code-imports"><summary class="code-imports-placeholder">use &hellip; 2 imports</summary>use Flow\PostgreSql\Client\Types\{ValueConverters, ValueType};
 </details>
-// Create with defaults for PostgreSQL version
-$converters = ValueConverters::create(PostgreSqlVersion::V16);
+// Create with the default converters
+$converters = ValueConverters::create();
 
 // Register a custom converter (mutates the registry in place)
 $converters-&gt;register(new CustomMoneyConverter());
 
-// Check if a converter exists for a type
-if ($converters-&gt;has(ValueType::UUID)) {
+// Check if a converter is registered for a type name
+if ($converters-&gt;has(&#039;uuid&#039;)) {
     // UUID converter is registered
 }
 
-// Get converter for a specific PostgreSQL type
+// Get the converter of a type, by case or by type name
 $converter = $converters-&gt;forValueType(ValueType::JSONB);
+$converter = $converters-&gt;forTypeName(&#039;hstore&#039;);
+$converter = $converters-&gt;forTypeName(&#039;_hstore&#039;); // ArrayConverter for hstore[]
 
-// Remove a converter
+// Names of all types with a registered converter
+$names = $converters-&gt;typeNames();
+
+// Remove a converter, by case or by type name
 $converters-&gt;unregister(ValueType::MONEY);
+$converters-&gt;unregister(&#039;hstore&#039;);
 </span></pre>
 </div>
 
+<ul>
+<li><code>register()</code> replaces the converter of any type, for the write and the read. The last registration for a name wins.</li>
+<li><code>forTypeName()</code> always gives a converter. A type with no registered converter, for example <code>tsvector</code>, gets the
+default text converter: the client returns its text.</li>
+<li>The key is the bare type name, so two types with one name in two schemas share one converter.</li>
+</ul>
+<h3><a id="replacing-the-text-converter" href="#replacing-the-text-converter" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>Replacing the text converter</h3>
+<p>A converter for <code>text</code> gets every value of a <code>text</code> column and every parameter without <code>typed()</code>:</p>
+<div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php">
+<div class="code-sample-header" data-pagefind-ignore>
+<div class="code-sample-heading">
+<span class="code-sample-language">PHP</span><span class="code-sample-lines">&middot; 44 lines</span>
+</div>
+<div class="code-sample-actions">
+<span class="code-sample-copied" aria-live="polite">Copied</span>
+<button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="&lt;?php
+
+use Flow\PostgreSql\Client\Types\Converter\StringConverter;
+use Flow\PostgreSql\Client\Types\{ValueConverter, ValueConverters};
+use Flow\Types\Type;
+
+use function Flow\Types\DSL\type_string;
+
+final readonly class TrimmedTextConverter implements ValueConverter
+{
+    private StringConverter $default;
+
+    public function __construct(ValueConverters $converters)
+    {
+        $this-&gt;default = new StringConverter($converters);
+    }
+
+    public function supportedTypeNames(): array
+    {
+        return [&#039;text&#039;];
+    }
+
+    public function toDatabase(mixed $value): ?string
+    {
+        return is_string($value) ? trim($value) : $this-&gt;default-&gt;toDatabase($value);
+    }
+
+    public function fromDatabase(string $value): string
+    {
+        return $value;
+    }
+
+    public function flowType(): Type
+    {
+        return type_string();
+    }
+
+    public function keepsText(): bool
+    {
+        return true;
+    }
+}
+
+$client-&gt;converters()-&gt;register(new TrimmedTextConverter($client-&gt;converters()));
+"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+<pre class="code-sample" id="code-5ae93b03d451">
+<span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44</span>
+<span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore>
+
+<svg class="fold-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span><span class="code-sample-code">&lt;?php
+
+<details class="code-imports"><summary class="code-imports-placeholder">use &hellip; 5 imports</summary>use Flow\PostgreSql\Client\Types\Converter\StringConverter;
+use Flow\PostgreSql\Client\Types\{ValueConverter, ValueConverters};
+use Flow\Types\Type;
+
+use function Flow\Types\DSL\type_string;
+</details>
+final readonly class TrimmedTextConverter implements ValueConverter
+{
+    private StringConverter $default;
+
+    public function __construct(ValueConverters $converters)
+    {
+        $this-&gt;default = new StringConverter($converters);
+    }
+
+    public function supportedTypeNames(): array
+    {
+        return [&#039;text&#039;];
+    }
+
+    public function toDatabase(mixed $value): ?string
+    {
+        return is_string($value) ? trim($value) : $this-&gt;default-&gt;toDatabase($value);
+    }
+
+    public function fromDatabase(string $value): string
+    {
+        return $value;
+    }
+
+    public function flowType(): Type
+    {
+        return type_string();
+    }
+
+    public function keepsText(): bool
+    {
+        return true;
+    }
+}
+
+$client-&gt;converters()-&gt;register(new TrimmedTextConverter($client-&gt;converters()));
+</span></pre>
+</div>
+
+<p>It serves only the names that it lists. <code>varchar</code>, <code>citext</code> and the other names of <code>StringConverter</code> keep the default
+text converter. A type with no registered converter, for example a user enum, keeps it too.</p>
+<h2><a id="extension-types" href="#extension-types" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>Extension Types</h2>
+<p><code>hstore</code>, <code>citext</code>, <code>ltree</code>, the pgvector types and the PostGIS types need no setup, see
+<a href="#extension-type-converters">Extension Type Converters</a>:</p>
+<div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php">
+<div class="code-sample-header" data-pagefind-ignore>
+<div class="code-sample-heading">
+<span class="code-sample-language">PHP</span><span class="code-sample-lines">&middot; 5 lines</span>
+</div>
+<div class="code-sample-actions">
+<span class="code-sample-copied" aria-live="polite">Copied</span>
+<button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="&lt;?php
+
+// items: tags hstore, history hstore[], email citext
+$client-&gt;fetchAll(&#039;SELECT tags, history, email FROM items&#039;);
+// [[&#039;tags&#039; =&gt; [&#039;size&#039; =&gt; null, &#039;color&#039; =&gt; &#039;red&#039;], &#039;history&#039; =&gt; [[&#039;a&#039; =&gt; &#039;1&#039;]], &#039;email&#039; =&gt; &#039;Alice@Example.com&#039;]]
+"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+<pre class="code-sample" id="code-4acd4843953a">
+<span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5</span>
+<span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">&lt;?php
+
+// items: tags hstore, history hstore[], email citext
+$client-&gt;fetchAll(&#039;SELECT tags, history, email FROM items&#039;);
+// [[&#039;tags&#039; =&gt; [&#039;size&#039; =&gt; null, &#039;color&#039; =&gt; &#039;red&#039;], &#039;history&#039; =&gt; [[&#039;a&#039; =&gt; &#039;1&#039;]], &#039;email&#039; =&gt; &#039;Alice@Example.com&#039;]]
+</span></pre>
+</div>
+
+<p>A type of your own with one of these names is not an extension value. Remove the converter, or register yours.
+Each line alone makes the client read and write <code>vector</code> as text:</p>
+<div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php">
+<div class="code-sample-header" data-pagefind-ignore>
+<div class="code-sample-heading">
+<span class="code-sample-language">PHP</span><span class="code-sample-lines">&middot; 6 lines</span>
+</div>
+<div class="code-sample-actions">
+<span class="code-sample-copied" aria-live="polite">Copied</span>
+<button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="&lt;?php
+
+use Flow\PostgreSql\Client\Types\Converter\StringConverter;
+
+$client-&gt;converters()-&gt;unregister(&#039;vector&#039;);
+$client-&gt;converters()-&gt;register(new StringConverter($client-&gt;converters(), &#039;vector&#039;));
+"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+<pre class="code-sample" id="code-c342da53cd9d">
+<span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5
+6</span>
+<span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore>
+
+<svg class="fold-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span><span class="code-sample-code">&lt;?php
+
+<details class="code-imports"><summary class="code-imports-placeholder">use &hellip; 1 imports</summary>use Flow\PostgreSql\Client\Types\Converter\StringConverter;
+</details>
+$client-&gt;converters()-&gt;unregister(&#039;vector&#039;);
+$client-&gt;converters()-&gt;register(new StringConverter($client-&gt;converters(), &#039;vector&#039;));
+</span></pre>
+</div>
+
+<p>A value that the converter cannot read throws <code>ValueConversionException</code>:</p>
+<div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="">
+<div class="code-sample-header" data-pagefind-ignore>
+<div class="code-sample-heading">
+<span class="code-sample-lines">1 line</span>
+</div>
+<div class="code-sample-actions">
+<span class="code-sample-copied" aria-live="polite">Copied</span>
+<button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="Cannot read &quot;(1,2)&quot; as the PostgreSQL type &quot;vector&quot;. Flow reads &quot;vector&quot; as a pgvector value. For another type with this name, call $client-&gt;converters()-&gt;unregister(&#039;vector&#039;) or register a converter of your own.
+"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+<pre class="code-sample" id="code-752debe788c8">
+<span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1</span>
+<span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">Cannot read &quot;(1,2)&quot; as the PostgreSQL type &quot;vector&quot;. Flow reads &quot;vector&quot; as a pgvector value. For another type with this name, call $client-&gt;converters()-&gt;unregister(&#039;vector&#039;) or register a converter of your own.
+</span></pre>
+</div>
+
+<h3><a id="a-type-of-your-own" href="#a-type-of-your-own" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>A type of your own</h3>
+<p>The client returns every other type, for example a user enum, as the text that PostgreSQL sends. Implement
+<code>ValueConverter</code> and register it for the type name. The converter then gives the PHP value on every read and
+the database text on every write.</p>
+<div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php">
+<div class="code-sample-header" data-pagefind-ignore>
+<div class="code-sample-heading">
+<span class="code-sample-language">PHP</span><span class="code-sample-lines">&middot; 40 lines</span>
+</div>
+<div class="code-sample-actions">
+<span class="code-sample-copied" aria-live="polite">Copied</span>
+<button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="&lt;?php
+
+use Flow\PostgreSql\Client\Types\ValueConverter;
+use Flow\Types\Type;
+
+use function Flow\Types\DSL\{type_enum, type_optional, type_string};
+
+enum Mood: string
+{
+    case HAPPY = &#039;happy&#039;;
+    case SAD = &#039;sad&#039;;
+}
+
+final class MoodConverter implements ValueConverter
+{
+    public function supportedTypeNames(): array
+    {
+        return [&#039;mood&#039;];
+    }
+
+    public function toDatabase(mixed $value): ?string
+    {
+        return $value instanceof Mood ? $value-&gt;value : type_optional(type_string())-&gt;assert($value);
+    }
+
+    public function fromDatabase(string $value): Mood
+    {
+        return Mood::from($value);
+    }
+
+    public function flowType(): Type
+    {
+        return type_enum(Mood::class);
+    }
+
+    public function keepsText(): bool
+    {
+        return false;
+    }
+}
+"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+<pre class="code-sample" id="code-d096ef7b0a8e">
+<span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40</span>
+<span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore>
+
+<svg class="fold-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span><span class="code-sample-code">&lt;?php
+
+<details class="code-imports"><summary class="code-imports-placeholder">use &hellip; 5 imports</summary>use Flow\PostgreSql\Client\Types\ValueConverter;
+use Flow\Types\Type;
+
+use function Flow\Types\DSL\{type_enum, type_optional, type_string};
+</details>
+enum Mood: string
+{
+    case HAPPY = &#039;happy&#039;;
+    case SAD = &#039;sad&#039;;
+}
+
+final class MoodConverter implements ValueConverter
+{
+    public function supportedTypeNames(): array
+    {
+        return [&#039;mood&#039;];
+    }
+
+    public function toDatabase(mixed $value): ?string
+    {
+        return $value instanceof Mood ? $value-&gt;value : type_optional(type_string())-&gt;assert($value);
+    }
+
+    public function fromDatabase(string $value): Mood
+    {
+        return Mood::from($value);
+    }
+
+    public function flowType(): Type
+    {
+        return type_enum(Mood::class);
+    }
+
+    public function keepsText(): bool
+    {
+        return false;
+    }
+}
+</span></pre>
+</div>
+
+<div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php">
+<div class="code-sample-header" data-pagefind-ignore>
+<div class="code-sample-heading">
+<span class="code-sample-language">PHP</span><span class="code-sample-lines">&middot; 10 lines</span>
+</div>
+<div class="code-sample-actions">
+<span class="code-sample-copied" aria-live="polite">Copied</span>
+<button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="&lt;?php
+
+// items: mood mood, moods mood[]
+$client-&gt;fetchAll(&#039;SELECT mood, moods FROM items&#039;);
+// [[&#039;mood&#039; =&gt; &#039;happy&#039;, &#039;moods&#039; =&gt; [&#039;happy&#039;, &#039;sad&#039;]]]
+
+$client-&gt;converters()-&gt;register(new MoodConverter());
+
+$client-&gt;fetchAll(&#039;SELECT mood, moods FROM items&#039;);
+// [[&#039;mood&#039; =&gt; Mood::HAPPY, &#039;moods&#039; =&gt; [Mood::HAPPY, Mood::SAD]]]
+"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+<pre class="code-sample" id="code-918fb36943c6">
+<span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5
+6
+7
+8
+9
+10</span>
+<span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">&lt;?php
+
+// items: mood mood, moods mood[]
+$client-&gt;fetchAll(&#039;SELECT mood, moods FROM items&#039;);
+// [[&#039;mood&#039; =&gt; &#039;happy&#039;, &#039;moods&#039; =&gt; [&#039;happy&#039;, &#039;sad&#039;]]]
+
+$client-&gt;converters()-&gt;register(new MoodConverter());
+
+$client-&gt;fetchAll(&#039;SELECT mood, moods FROM items&#039;);
+// [[&#039;mood&#039; =&gt; Mood::HAPPY, &#039;moods&#039; =&gt; [Mood::HAPPY, Mood::SAD]]]
+</span></pre>
+</div>
+
+<p>An array of the type (<code>mood[]</code>) is read and written element by element with the same converter.</p>
 <h2><a id="pre-converted-parameters" href="#pre-converted-parameters" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>Pre-converted Parameters</h2>
 <p><code>execute()</code> runs a converter for each parameter. Parameters that are already in the text form of PostgreSQL can skip that step:
 wrap the whole list in <code>converted_parameters()</code> and every value is sent as it is.</p>

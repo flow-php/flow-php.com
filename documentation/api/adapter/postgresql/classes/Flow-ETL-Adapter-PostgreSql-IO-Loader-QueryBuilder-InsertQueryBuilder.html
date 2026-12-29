@@ -127,7 +127,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-postgresql/src/Flow/ETL/Adapter/PostgreSql/IO/Loader/QueryBuilder/InsertQueryBuilder.php"><a href="files/src-adapter-etl-adapter-postgresql-src-flow-etl-adapter-postgresql-io-loader-querybuilder-insertquerybuilder.html"><abbr title="src/adapter/etl-adapter-postgresql/src/Flow/ETL/Adapter/PostgreSql/IO/Loader/QueryBuilder/InsertQueryBuilder.php">InsertQueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">25</span>
+    <span class="phpdocumentor-element-found-in__line">23</span>
 
     </aside>
 
@@ -164,9 +164,7 @@
     <span>
                                 &nbsp;: <abbr title="array{\Flow\PostgreSql\QueryBuilder\Sql, \Flow\PostgreSql\Client\ConvertedParameters}">ConvertedParameters}</abbr>    </span>
 </dt>
-<dd>Every value already in PostgreSQL&#039;s text form. A column&#039;s converter is resolved once, on its first non-null
-value - so a column of an unmapped type holding only nulls passes. Parameters are bound row by row, read
-straight from the columns.</dd>
+<dd>Every value already in PostgreSQL&#039;s text form. Parameters are bound row by row, read straight from the columns.</dd>
 
     </dl>
 
@@ -196,14 +194,14 @@ straight from the columns.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-postgresql/src/Flow/ETL/Adapter/PostgreSql/IO/Loader/QueryBuilder/InsertQueryBuilder.php"><a href="files/src-adapter-etl-adapter-postgresql-src-flow-etl-adapter-postgresql-io-loader-querybuilder-insertquerybuilder.html"><abbr title="src/adapter/etl-adapter-postgresql/src/Flow/ETL/Adapter/PostgreSql/IO/Loader/QueryBuilder/InsertQueryBuilder.php">InsertQueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">27</span>
+    <span class="phpdocumentor-element-found-in__line">25</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$table</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-ETL-Adapter-PostgreSql-Values-Schema-TypesMap.html"><abbr title="\Flow\ETL\Adapter\PostgreSql\Values\Schema\TypesMap">TypesMap</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$typesMap</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$table</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -214,13 +212,6 @@ straight from the columns.</dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$table</span>
                 : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$typesMap</span>
-                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Flow-ETL-Adapter-PostgreSql-Values-Schema-TypesMap.html"><abbr title="\Flow\ETL\Adapter\PostgreSql\Values\Schema\TypesMap">TypesMap</abbr></a></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -247,17 +238,15 @@ straight from the columns.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/adapter/etl-adapter-postgresql/src/Flow/ETL/Adapter/PostgreSql/IO/Loader/QueryBuilder/InsertQueryBuilder.php"><a href="files/src-adapter-etl-adapter-postgresql-src-flow-etl-adapter-postgresql-io-loader-querybuilder-insertquerybuilder.html"><abbr title="src/adapter/etl-adapter-postgresql/src/Flow/ETL/Adapter/PostgreSql/IO/Loader/QueryBuilder/InsertQueryBuilder.php">InsertQueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">43</span>
+    <span class="phpdocumentor-element-found-in__line">39</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Every value already in PostgreSQL&#039;s text form. A column&#039;s converter is resolved once, on its first non-null
-value - so a column of an unmapped type holding only nulls passes. Parameters are bound row by row, read
-straight from the columns.</p>
+        <p class="phpdocumentor-summary">Every value already in PostgreSQL&#039;s text form. Parameters are bound row by row, read straight from the columns.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">build</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string, array&lt;int, mixed&gt;&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$columns</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$count</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Flow\ETL\Values\Schema">Schema</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$schema</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Flow\PostgreSql\Client\Types\ValueConverters">ValueConverters</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$converters</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-LoaderOptions-InsertOptions.html"><abbr title="\Flow\ETL\Adapter\PostgreSql\IO\Loader\LoaderOptions\InsertOptions">InsertOptions</abbr></a>|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$options</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="array{\Flow\PostgreSql\QueryBuilder\Sql, \Flow\PostgreSql\Client\ConvertedParameters}">ConvertedParameters}</abbr></span></code>
+                    <span class="phpdocumentor-signature__name">build</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string, array&lt;int, mixed&gt;&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$columns</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$count</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-TableConverters.html"><abbr title="\Flow\ETL\Adapter\PostgreSql\IO\Loader\TableConverters">TableConverters</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$tableConverters</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-LoaderOptions-InsertOptions.html"><abbr title="\Flow\ETL\Adapter\PostgreSql\IO\Loader\LoaderOptions\InsertOptions">InsertOptions</abbr></a>|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$options</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="array{\Flow\PostgreSql\QueryBuilder\Sql, \Flow\PostgreSql\Client\ConvertedParameters}">ConvertedParameters}</abbr></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -282,15 +271,8 @@ straight from the columns.</p>
                 
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$schema</span>
-                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Flow\ETL\Values\Schema">Schema</abbr></span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$converters</span>
-                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Flow\PostgreSql\Client\Types\ValueConverters">ValueConverters</abbr></span>
+                <span class="phpdocumentor-argument-list__argument__name">$tableConverters</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-TableConverters.html"><abbr title="\Flow\ETL\Adapter\PostgreSql\IO\Loader\TableConverters">TableConverters</abbr></a></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -317,6 +299,12 @@ straight from the columns.</p>
                             <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><abbr title="\Flow\ETL\Foundation\Exception\InvalidArgumentException">InvalidArgumentException</abbr></span>
                                                                                         <section class="phpdocumentor-description"><p>a column that does not hold $count values</p>
+</section>
+
+                                    </dd>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><a href="classes/Flow-ETL-Adapter-PostgreSql-Foundation-Exception-TypeMappingException.html"><abbr title="\Flow\ETL\Adapter\PostgreSql\Foundation\Exception\TypeMappingException">TypeMappingException</abbr></a></span>
+                                                                                        <section class="phpdocumentor-description"><p>a value that the converter of its column refuses</p>
 </section>
 
                                     </dd>

@@ -201,6 +201,16 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-Bridge-Symfony-PostgreSqlBundle-DependencyInjection-Compiler-CommandLocatorPass.html#constant_LOCATOR_SERVICE_ID"
         },                {
+            "fqsen": "\\Flow\\Bridge\\Symfony\\PostgreSqlBundle\\DependencyInjection\\Compiler\\ValueConverterPass",
+            "name": "ValueConverterPass",
+            "summary": "",
+            "url": "classes/Flow-Bridge-Symfony-PostgreSqlBundle-DependencyInjection-Compiler-ValueConverterPass.html"
+        },                {
+            "fqsen": "\\Flow\\Bridge\\Symfony\\PostgreSqlBundle\\DependencyInjection\\Compiler\\ValueConverterPass\u003A\u003Aprocess\u0028\u0029",
+            "name": "process",
+            "summary": "",
+            "url": "classes/Flow-Bridge-Symfony-PostgreSqlBundle-DependencyInjection-Compiler-ValueConverterPass.html#method_process"
+        },                {
             "fqsen": "\\Flow\\Bridge\\Symfony\\PostgreSqlBundle\\FlowPostgreSqlBundle",
             "name": "FlowPostgreSqlBundle",
             "summary": "",

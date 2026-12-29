@@ -154,11 +154,11 @@
         "@lezer/common": "/assets/vendor/@lezer/common/common.index-4xSiebt.js",
         "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js",
         "/assets/search/symbol_scorer.js": "/assets/search/symbol_scorer-L97BZ8L.js",
-        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-P3q3hjD.js",
+        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-1kEJT_l.js",
         "/assets/codemirror/php_signature.js": "/assets/codemirror/php_signature-KNtTUyU.js",
         "/assets/codemirror/flow_tooltips.js": "/assets/codemirror/flow_tooltips-AUXBIMo.js",
         "/assets/codemirror/php_analysis.js": "/assets/codemirror/php_analysis-DEHbeMv.js",
-        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-68uiGOz.js",
+        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-cnJfeNS.js",
         "/assets/controllers/playground_share_controller.js": "/assets/controllers/playground_share_controller-wCHNWWO.js",
         "/assets/services/snippet-fingerprint.js": "/assets/services/snippet-fingerprint-7Nyp-G3.js",
         "/assets/controllers/playground_run_controller.js": "/assets/controllers/playground_run_controller-DLWxHL9.js",
@@ -1720,6 +1720,10 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <li><a href="#14-flow-phpetl-adapter-postgresql---topgsqltable-refuses-options-that-the-operation-does-not-read">14) flow-php/etl-adapter-postgresql - to_pgsql_table() refuses options that the operation does not read</a></li>
 <li><a href="#15-flow-phppostgresql---a-queryexception-of-the-sqlstate-class-42-has-the-message-of-the-server">15) flow-php/postgresql - a QueryException of the SQLSTATE class 42 has the message of the server</a></li>
 <li><a href="#16-flow-phpetl---arraymerge-merges-two-maps-by-key">16) flow-php/etl - arrayMerge() merges two maps by key</a></li>
+<li><a href="#17-flow-phppostgresql---one-valueconverter-writes-and-reads-a-type">17) flow-php/postgresql - one ValueConverter writes and reads a type</a></li>
+<li><a href="#18-flow-phppostgresql---boolean-and-array-parameters-are-written-by-the-converter-of-their-type">18) flow-php/postgresql - boolean and array parameters are written by the converter of their type</a></li>
+<li><a href="#19-flow-phpetl-adapter-postgresql---the-type-of-the-table-column-picks-the-converter-of-the-loader">19) flow-php/etl-adapter-postgresql - the type of the table column picks the converter of the loader</a></li>
+<li><a href="#20-flow-phpetl-adapter-postgresql---the-converter-gives-the-flow-type-of-a-column">20) flow-php/etl-adapter-postgresql - the converter gives the Flow type of a column</a></li>
 </ul>
 </li>
 <li><a href="#upgrading-from-048x-to-049x">Upgrading from 0.48.x to 0.49.x</a>
@@ -2438,6 +2442,220 @@ specific version to ensure a smooth upgrade process.</p>
 <tr>
 <td><code>arrayMerge()</code> of a map with a list, a structure, a json or a map without a common value type gives an array</td>
 <td>throws <code>SchemaNotDerivableException</code>. Cast the other operand to a map, or use <code>arrayValues()</code> on the map to merge it with a list</td>
+</tr>
+</tbody>
+</table>
+<h3><a id="17-flow-phppostgresql---one-valueconverter-writes-and-reads-a-type" href="#17-flow-phppostgresql---one-valueconverter-writes-and-reads-a-type" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>17) <code>flow-php/postgresql</code> - one <code>ValueConverter</code> writes and reads a type</h3>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>supportedTypes()</code> returns <code>array&lt;ValueType&gt;</code></td>
+<td><code>supportedTypeNames()</code> returns <code>list&lt;string&gt;</code>, the names as in <code>pg_type.typname</code></td>
+</tr>
+<tr>
+<td><code>return [ValueType::MONEY, ValueType::NUMERIC];</code></td>
+<td><code>return [ValueType::MONEY-&gt;typeName(), ValueType::NUMERIC-&gt;typeName()];</code></td>
+</tr>
+<tr>
+<td><code>implements ValueConverter</code> with <code>toDatabase()</code> only</td>
+<td>add <code>fromDatabase()</code>, <code>flowType()</code> and <code>keepsText()</code> that returns <code>true</code></td>
+</tr>
+<tr>
+<td><code>new StringConverter()</code></td>
+<td><code>$converters-&gt;register(new StringConverter($converters, 'text'))</code></td>
+</tr>
+<tr>
+<td><code>new ByteaConverter()</code></td>
+<td><code>new ByteaConverter($converters)</code></td>
+</tr>
+<tr>
+<td><code>new ValueConverters([...], $fallbackConverter)</code></td>
+<td><code>new ValueConverters([...])</code>. Register a converter for <code>text</code></td>
+</tr>
+<tr>
+<td><code>$converters-&gt;has(ValueType::INT4)</code></td>
+<td><code>$converters-&gt;has('int4')</code></td>
+</tr>
+<tr>
+<td><code>BoolArrayConverter</code>, <code>IntArrayConverter</code>, <code>FloatArrayConverter</code>, <code>TextArrayConverter</code>, <code>UuidArrayConverter</code>, <code>JsonArrayConverter</code></td>
+<td><code>ArrayConverter</code></td>
+</tr>
+<tr>
+<td><code>MoneyConverter</code>, <code>InetConverter</code>, <code>CidrConverter</code>, <code>MultirangeConverter</code></td>
+<td>removed. Replace <code>new MoneyConverter()</code> with <code>new StringConverter($converters, 'money')</code></td>
+</tr>
+<tr>
+<td><code>typed([1], ValueType::INET)</code>, also with <code>MONEY</code> or <code>CIDR</code>, throws <code>ValueConversionException</code></td>
+<td>throws <code>QueryException</code></td>
+</tr>
+<tr>
+<td><code>ValueConverters::create(PostgreSqlVersion::V16)</code></td>
+<td><code>ValueConverters::create()</code>. <code>PostgreSqlVersion</code> is removed</td>
+</tr>
+<tr>
+<td><code>ResultCaster</code></td>
+<td>removed</td>
+</tr>
+<tr>
+<td><code>new PgSqlCursor($result, $context)</code></td>
+<td><code>new PgSqlCursor($result, $context, $client-&gt;converters())</code></td>
+</tr>
+<tr>
+<td><code>hstore</code> is read as the string <code>&quot;a&quot;=&gt;&quot;1&quot;</code></td>
+<td>read as the array <code>['a' =&gt; '1']</code></td>
+</tr>
+<tr>
+<td><code>vector</code>, <code>halfvec</code> are read as the string <code>[1,2]</code></td>
+<td>read as the list <code>[1.0, 2.0]</code></td>
+</tr>
+</tbody>
+</table>
+<p>To read an extension type as a string again:</p>
+<div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="php">
+<div class="code-sample-header" data-pagefind-ignore>
+<div class="code-sample-heading">
+<span class="code-sample-language">PHP</span><span class="code-sample-lines">&middot; 1 line</span>
+</div>
+<div class="code-sample-actions">
+<span class="code-sample-copied" aria-live="polite">Copied</span>
+<button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="$client-&gt;converters()-&gt;unregister(&#039;hstore&#039;);
+"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+<pre class="code-sample" id="code-086416b4d04f">
+<span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1</span>
+<span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">$client-&gt;converters()-&gt;unregister(&#039;hstore&#039;);
+</span></pre>
+</div>
+
+<h3><a id="18-flow-phppostgresql---boolean-and-array-parameters-are-written-by-the-converter-of-their-type" href="#18-flow-phppostgresql---boolean-and-array-parameters-are-written-by-the-converter-of-their-type" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>18) <code>flow-php/postgresql</code> - boolean and array parameters are written by the converter of their type</h3>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A parameter <code>true</code> is sent as <code>'1'</code></td>
+<td><code>'t'</code>. For an integer column, send <code>1</code></td>
+</tr>
+<tr>
+<td>A parameter <code>false</code> is sent as <code>''</code></td>
+<td><code>'f'</code></td>
+</tr>
+<tr>
+<td><code>typed(['a' =&gt; 1], ValueType::INT4_ARRAY)</code> writes <code>{1}</code></td>
+<td>throws <code>ValueConversionException</code></td>
+</tr>
+<tr>
+<td><code>typed([1.5], ValueType::INT4_ARRAY)</code> writes <code>{1}</code></td>
+<td>throws <code>ValueConversionException</code></td>
+</tr>
+<tr>
+<td><code>typed([true], ValueType::TEXT_ARRAY)</code> writes <code>{1}</code></td>
+<td>writes <code>{t}</code></td>
+</tr>
+<tr>
+<td><code>typed(['{&quot;a&quot;:1}'], ValueType::JSON_ARRAY)</code> writes a JSON string</td>
+<td>writes the JSON object <code>{&quot;a&quot;:1}</code></td>
+</tr>
+</tbody>
+</table>
+<h3><a id="19-flow-phpetl-adapter-postgresql---the-type-of-the-table-column-picks-the-converter-of-the-loader" href="#19-flow-phpetl-adapter-postgresql---the-type-of-the-table-column-picks-the-converter-of-the-loader" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>19) <code>flow-php/etl-adapter-postgresql</code> - the type of the table column picks the converter of the loader</h3>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new PostgreSqlLoader($client, $table, $typesMap)</code></td>
+<td><code>new PostgreSqlLoader($client, $table)</code></td>
+</tr>
+<tr>
+<td><code>to_pgsql_table($client, $table)-&gt;withTypesMap($typesMap)</code></td>
+<td><code>to_pgsql_table($client, $table)</code></td>
+</tr>
+<tr>
+<td><code>new TypesMap([IntegerType::class =&gt; ValueType::INT2])</code></td>
+<td>removed</td>
+</tr>
+<tr>
+<td><code>TypesMap::map($column, $type, $value)</code>, <code>TypesMap::valueType($column, $type)</code></td>
+<td>removed</td>
+</tr>
+<tr>
+<td><code>EnumConverter</code>, <code>HTMLConverter</code>, <code>XMLConverter</code></td>
+<td>removed</td>
+</tr>
+<tr>
+<td><code>TypeMappingException::unmappedColumn()</code></td>
+<td>removed</td>
+</tr>
+<tr>
+<td>An INSERT with a value that PostgreSQL refuses throws <code>QueryException</code></td>
+<td>throws <code>TypeMappingException</code>, <code>QueryException</code> is previous</td>
+</tr>
+<tr>
+<td>A number in an <code>interval</code> column is stored</td>
+<td>throws <code>TypeMappingException</code>. Cast it to a string</td>
+</tr>
+<tr>
+<td>A float <code>INF</code> in a <code>date</code>, <code>timestamp</code>, <code>timestamptz</code> or <code>interval</code> column is stored as <code>infinity</code></td>
+<td>throws <code>TypeMappingException</code>. Write the string <code>'infinity'</code></td>
+</tr>
+<tr>
+<td>The JSON <code>{}</code> in an array column is stored as an empty array</td>
+<td>throws <code>TypeMappingException</code>. Write an empty list</td>
+</tr>
+<tr>
+<td>A nested list in a <code>date</code>, <code>timestamp</code> or <code>timestamptz</code> column is stored as a date</td>
+<td>throws <code>TypeMappingException</code></td>
+</tr>
+<tr>
+<td>A float with an exponent in a <code>json</code> column is stored as <code>1.0E+25</code></td>
+<td>stored as <code>1.0e+25</code></td>
+</tr>
+</tbody>
+</table>
+<h3><a id="20-flow-phpetl-adapter-postgresql---the-converter-gives-the-flow-type-of-a-column" href="#20-flow-phpetl-adapter-postgresql---the-converter-gives-the-flow-type-of-a-column" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>20) <code>flow-php/etl-adapter-postgresql</code> - the converter gives the Flow type of a column</h3>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new TypesMap([], [StringType::class =&gt; ColumnType::varchar(255)])</code></td>
+<td><code>new TypesMap([StringType::class =&gt; ColumnType::varchar(255)])</code>. PHP ignores the old second argument with no error</td>
+</tr>
+<tr>
+<td><code>pgsql_table_to_flow_schema($table, $typesMap)</code></td>
+<td><code>pgsql_table_to_flow_schema($table, $converters)</code></td>
+</tr>
+<tr>
+<td><code>TypesMap::toFlowType($columnType)</code>, <code>TypesMap::toFlowTypeWithTextFloor($columnType)</code></td>
+<td><code>$converters-&gt;forTypeName($name)-&gt;flowType()</code></td>
+</tr>
+<tr>
+<td><code>new ResultSchema($typesMap)</code></td>
+<td><code>new ResultSchema()</code></td>
+</tr>
+<tr>
+<td>A query with a geometric or a <code>record</code> column throws <code>SchemaNotDerivableException</code></td>
+<td>the column is read as string</td>
 </tr>
 </tbody>
 </table>

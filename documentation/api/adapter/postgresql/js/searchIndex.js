@@ -11,10 +11,15 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-ETL-Adapter-PostgreSql-Foundation-Exception-TypeMappingException.html#method_unsupportedColumnType"
         },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\Foundation\\Exception\\TypeMappingException\u003A\u003AunmappedColumn\u0028\u0029",
-            "name": "unmappedColumn",
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\Foundation\\Exception\\TypeMappingException\u003A\u003ArefusedValue\u0028\u0029",
+            "name": "refusedValue",
             "summary": "",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-Foundation-Exception-TypeMappingException.html#method_unmappedColumn"
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-Foundation-Exception-TypeMappingException.html#method_refusedValue"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\Foundation\\Exception\\TypeMappingException\u003A\u003ArefusedByPostgreSql\u0028\u0029",
+            "name": "refusedByPostgreSql",
+            "summary": "",
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-Foundation-Exception-TypeMappingException.html#method_refusedByPostgreSql"
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\Foundation\\Exception\\TypeMappingException\u003A\u003AunsupportedFlowType\u0028\u0029",
             "name": "unsupportedFlowType",
@@ -501,55 +506,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Extractor-ResultSchema.html"
         },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Extractor\\ResultSchema\u003A\u003A__construct\u0028\u0029",
-            "name": "__construct",
-            "summary": "",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Extractor-ResultSchema.html#method___construct"
-        },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Extractor\\ResultSchema\u003A\u003Aof\u0028\u0029",
             "name": "of",
             "summary": "",
             "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Extractor-ResultSchema.html#method_of"
-        },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\EnumConverter",
-            "name": "EnumConverter",
-            "summary": "",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-EnumConverter.html"
-        },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\EnumConverter\u003A\u003A__construct\u0028\u0029",
-            "name": "__construct",
-            "summary": "",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-EnumConverter.html#method___construct"
-        },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\EnumConverter\u003A\u003AsupportedTypes\u0028\u0029",
-            "name": "supportedTypes",
-            "summary": "",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-EnumConverter.html#method_supportedTypes"
-        },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\EnumConverter\u003A\u003AtoDatabase\u0028\u0029",
-            "name": "toDatabase",
-            "summary": "",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-EnumConverter.html#method_toDatabase"
-        },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\HTMLConverter",
-            "name": "HTMLConverter",
-            "summary": "",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-HTMLConverter.html"
-        },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\HTMLConverter\u003A\u003A__construct\u0028\u0029",
-            "name": "__construct",
-            "summary": "",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-HTMLConverter.html#method___construct"
-        },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\HTMLConverter\u003A\u003AsupportedTypes\u0028\u0029",
-            "name": "supportedTypes",
-            "summary": "",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-HTMLConverter.html#method_supportedTypes"
-        },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\HTMLConverter\u003A\u003AtoDatabase\u0028\u0029",
-            "name": "toDatabase",
-            "summary": "",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-HTMLConverter.html#method_toDatabase"
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\LoaderOptions\\DeleteOptions",
             "name": "DeleteOptions",
@@ -716,11 +676,6 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-PostgreSqlLoader.html#method_withOperation"
         },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\PostgreSqlLoader\u003A\u003AwithTypesMap\u0028\u0029",
-            "name": "withTypesMap",
-            "summary": "",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-PostgreSqlLoader.html#method_withTypesMap"
-        },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\PostgreSqlLoader\u003A\u003AwithUpdateOptions\u0028\u0029",
             "name": "withUpdateOptions",
             "summary": "",
@@ -783,7 +738,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\QueryBuilder\\InsertQueryBuilder\u003A\u003Abuild\u0028\u0029",
             "name": "build",
-            "summary": "Every\u0020value\u0020already\u0020in\u0020PostgreSQL\u0027s\u0020text\u0020form.\u0020A\u0020column\u0027s\u0020converter\u0020is\u0020resolved\u0020once,\u0020on\u0020its\u0020first\u0020non\u002Dnull\nvalue\u0020\u002D\u0020so\u0020a\u0020column\u0020of\u0020an\u0020unmapped\u0020type\u0020holding\u0020only\u0020nulls\u0020passes.\u0020Parameters\u0020are\u0020bound\u0020row\u0020by\u0020row,\u0020read\nstraight\u0020from\u0020the\u0020columns.",
+            "summary": "Every\u0020value\u0020already\u0020in\u0020PostgreSQL\u0027s\u0020text\u0020form.\u0020Parameters\u0020are\u0020bound\u0020row\u0020by\u0020row,\u0020read\u0020straight\u0020from\u0020the\u0020columns.",
             "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-QueryBuilder-InsertQueryBuilder.html#method_build"
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\QueryBuilder\\UpdateQueryBuilder",
@@ -801,25 +756,35 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-QueryBuilder-UpdateQueryBuilder.html#method_build"
         },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\XMLConverter",
-            "name": "XMLConverter",
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\TableConverters",
+            "name": "TableConverters",
             "summary": "",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-XMLConverter.html"
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-TableConverters.html"
         },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\XMLConverter\u003A\u003A__construct\u0028\u0029",
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\TableConverters\u003A\u003A__construct\u0028\u0029",
             "name": "__construct",
             "summary": "",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-XMLConverter.html#method___construct"
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-TableConverters.html#method___construct"
         },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\XMLConverter\u003A\u003AsupportedTypes\u0028\u0029",
-            "name": "supportedTypes",
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\TableConverters\u003A\u003AforColumn\u0028\u0029",
+            "name": "forColumn",
             "summary": "",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-XMLConverter.html#method_supportedTypes"
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-TableConverters.html#method_forColumn"
         },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\XMLConverter\u003A\u003AtoDatabase\u0028\u0029",
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\TableConverters\u003A\u003AtypeName\u0028\u0029",
+            "name": "typeName",
+            "summary": "",
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-TableConverters.html#method_typeName"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\TableConverters\u003A\u003AtoDatabase\u0028\u0029",
             "name": "toDatabase",
             "summary": "",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-XMLConverter.html#method_toDatabase"
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-TableConverters.html#method_toDatabase"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\TableConverters\u003A\u003Arefused\u0028\u0029",
+            "name": "refused",
+            "summary": "",
+            "url": "classes/Flow-ETL-Adapter-PostgreSql-IO-Loader-TableConverters.html#method_refused"
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\Values\\Schema\\PostgreSqlMetadata",
             "name": "PostgreSqlMetadata",
@@ -963,7 +928,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\Values\\Schema\\TypesMap",
             "name": "TypesMap",
-            "summary": "Maps\u0020between\u0020Flow\u0020ETL\u0020types\u0020and\u0020PostgreSQL\u0020types.",
+            "summary": "",
             "url": "classes/Flow-ETL-Adapter-PostgreSql-Values-Schema-TypesMap.html"
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\Values\\Schema\\TypesMap\u003A\u003A__construct\u0028\u0029",
@@ -971,35 +936,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Flow-ETL-Adapter-PostgreSql-Values-Schema-TypesMap.html#method___construct"
         },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\Values\\Schema\\TypesMap\u003A\u003Amap\u0028\u0029",
-            "name": "map",
-            "summary": "Maps\u0020a\u0020column\u0020value\u0020\u002B\u0020Flow\u0020type\u0020to\u0020a\u0020TypedValue\u0020suitable\u0020for\u0020PostgreSQL\u0020queries.",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-Values-Schema-TypesMap.html#method_map"
-        },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\Values\\Schema\\TypesMap\u003A\u003AvalueType\u0028\u0029",
-            "name": "valueType",
-            "summary": "The\u0020PostgreSQL\u0020value\u0020type\u0020a\u0020column\u0020of\u0020this\u0020Flow\u0020type\u0020is\u0020written\u0020as.",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-Values-Schema-TypesMap.html#method_valueType"
-        },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\Values\\Schema\\TypesMap\u003A\u003AtoColumnType\u0028\u0029",
             "name": "toColumnType",
-            "summary": "Maps\u0020a\u0020Flow\u0020type\u0020to\u0020a\u0020PostgreSQL\u0020DDL\u0020column\u0020type.",
+            "summary": "",
             "url": "classes/Flow-ETL-Adapter-PostgreSql-Values-Schema-TypesMap.html#method_toColumnType"
-        },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\Values\\Schema\\TypesMap\u003A\u003AtoFlowType\u0028\u0029",
-            "name": "toFlowType",
-            "summary": "Maps\u0020a\u0020PostgreSQL\u0020DDL\u0020column\u0020type\u0020back\u0020to\u0020a\u0020canonical\u0020Flow\u0020type.",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-Values-Schema-TypesMap.html#method_toFlowType"
-        },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\Values\\Schema\\TypesMap\u003A\u003AtoFlowTypeWithTextFloor\u0028\u0029",
-            "name": "toFlowTypeWithTextFloor",
-            "summary": "Same\u0020mapping,\u0020except\u0020that\u0020a\u0020name\u0020this\u0020map\u0020does\u0020not\u0020recognise\u0020takes\u0020the\u0020text\u0020floor\u0020instead\u0020of\nthrowing.\u0020Only\u0020the\u0020result\u0020route\u0020may\u0020use\u0020it\u003A\u0020there\u0020the\u0020caster\u0020leaves\u0020an\u0020unrecognised\u0020type\u0020as\ntext,\u0020so\u0020schema\u0020and\u0020data\u0020agree.\u0020The\u0020catalog\u0020route\u0020has\u0020no\u0020such\u0020pairing\u0020and\u0020must\u0020keep\u0020refusing.",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-Values-Schema-TypesMap.html#method_toFlowTypeWithTextFloor"
-        },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\Values\\Schema\\TypesMap\u003A\u003ADEFAULT_TYPES",
-            "name": "DEFAULT_TYPES",
-            "summary": "Default\u0020mapping\u0020of\u0020Flow\u0020type\u0020classes\u0020to\u0020PostgreSQL\u0020value\u0020types.",
-            "url": "classes/Flow-ETL-Adapter-PostgreSql-Values-Schema-TypesMap.html#constant_DEFAULT_TYPES"
         },                {
             "fqsen": "\\",
             "name": "\\",
@@ -1051,15 +991,15 @@ Search.appendIndex(
             "summary": "",
             "url": "namespaces/flow-etl-adapter-postgresql-io-extractor-pagination.html"
         },                {
-            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader",
-            "name": "Loader",
-            "summary": "",
-            "url": "namespaces/flow-etl-adapter-postgresql-io-loader.html"
-        },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\LoaderOptions",
             "name": "LoaderOptions",
             "summary": "",
             "url": "namespaces/flow-etl-adapter-postgresql-io-loader-loaderoptions.html"
+        },                {
+            "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader",
+            "name": "Loader",
+            "summary": "",
+            "url": "namespaces/flow-etl-adapter-postgresql-io-loader.html"
         },                {
             "fqsen": "\\Flow\\ETL\\Adapter\\PostgreSql\\IO\\Loader\\QueryBuilder",
             "name": "QueryBuilder",

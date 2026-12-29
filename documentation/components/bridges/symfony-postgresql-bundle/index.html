@@ -154,11 +154,11 @@
         "@lezer/common": "/assets/vendor/@lezer/common/common.index-4xSiebt.js",
         "@lezer/highlight": "/assets/vendor/@lezer/highlight/highlight.index-UY-SFMh.js",
         "/assets/search/symbol_scorer.js": "/assets/search/symbol_scorer-L97BZ8L.js",
-        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-P3q3hjD.js",
+        "/assets/codemirror/completions/flow-symbols.js": "/assets/codemirror/completions/flow-symbols-1kEJT_l.js",
         "/assets/codemirror/php_signature.js": "/assets/codemirror/php_signature-KNtTUyU.js",
         "/assets/codemirror/flow_tooltips.js": "/assets/codemirror/flow_tooltips-AUXBIMo.js",
         "/assets/codemirror/php_analysis.js": "/assets/codemirror/php_analysis-DEHbeMv.js",
-        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-68uiGOz.js",
+        "/assets/codemirror/completions/flow-api.js": "/assets/codemirror/completions/flow-api-cnJfeNS.js",
         "/assets/controllers/playground_share_controller.js": "/assets/controllers/playground_share_controller-wCHNWWO.js",
         "/assets/services/snippet-fingerprint.js": "/assets/services/snippet-fingerprint-7Nyp-G3.js",
         "/assets/controllers/playground_run_controller.js": "/assets/controllers/playground_run_controller-DLWxHL9.js",
@@ -1716,6 +1716,7 @@ schema migrations, schema diffs against a catalog, and optional telemetry for qu
 </ul>
 </li>
 <li><a href="#connection-options-and-session-settings">Connection Options and Session Settings</a></li>
+<li><a href="#value-converters">Value Converters</a></li>
 <li><a href="#telemetry">Telemetry</a></li>
 <li><a href="#web-profiler">Web Profiler</a></li>
 <li><a href="#migrations">Migrations</a>
@@ -2054,6 +2055,69 @@ when@test:
 <p>Values are strings or integers, and <code>%env()%</code> works. A key in <code>options</code> wins over the same key in the DSN, and the
 other DSN options stay. <code>session_settings</code> go through <code>withSessionSettings()</code>, after a value of <code>options.options</code>.
 Behind PgBouncer, read the <a href="/documentation/components/libs/postgresql/client-connection/#pgbouncer">PgBouncer note</a>.</p>
+<h3><a id="value-converters" href="#value-converters" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>Value Converters</h3>
+<p><code>hstore</code>, <code>citext</code>, <code>ltree</code>, the pgvector types and the PostGIS types need no service. To read and write another
+type, for example a user enum, add the tag <code>flow.postgresql.value_converter</code> to a service that implements
+<code>ValueConverter</code>. The converter class is in
+<a href="/documentation/components/libs/postgresql/client-types/#a-type-of-your-own">Extension Types</a>. A tagged service for
+a default name, for example <code>vector</code> or <code>int4</code>, replaces the default.</p>
+<div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="yaml">
+<div class="code-sample-header" data-pagefind-ignore>
+<div class="code-sample-heading">
+<span class="code-sample-language">YAML</span><span class="code-sample-lines">&middot; 8 lines</span>
+</div>
+<div class="code-sample-actions">
+<span class="code-sample-copied" aria-live="polite">Copied</span>
+<button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="# config/services.yaml
+services:
+  App\Database\MoodConverter:
+    tags: [&#039;flow.postgresql.value_converter&#039;]
+
+  App\Reporting\StatusConverter:
+    tags:
+      - { name: &#039;flow.postgresql.value_converter&#039;, connection: &#039;reporting&#039; }
+"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+<pre class="code-sample" id="code-c617f1357eaf">
+<span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1
+2
+3
+4
+5
+6
+7
+8</span>
+<span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code"># config/services.yaml
+services:
+  App\Database\MoodConverter:
+    tags: [&#039;flow.postgresql.value_converter&#039;]
+
+  App\Reporting\StatusConverter:
+    tags:
+      - { name: &#039;flow.postgresql.value_converter&#039;, connection: &#039;reporting&#039; }
+</span></pre>
+</div>
+
+<p><code>connection</code> is a key of <code>flow_postgresql.connections</code>. Without it, the bundle registers the converter on every
+connection. For more than one connection, add one tag for each. An unknown name fails at container compilation:</p>
+<div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="">
+<div class="code-sample-header" data-pagefind-ignore>
+<div class="code-sample-heading">
+<span class="code-sample-lines">1 line</span>
+</div>
+<div class="code-sample-actions">
+<span class="code-sample-copied" aria-live="polite">Copied</span>
+<button type="button" class="code-sample-copy" aria-label="Copy code" data-controller="clipboard" data-clipboard-kind-value="documentation" data-clipboard-text="Service &quot;App\Reporting\StatusConverter&quot; has the tag &quot;flow.postgresql.value_converter&quot; with the unknown connection &quot;reports&quot;. Use one of: default, reporting.
+"><img src="/assets/images/icons/copy-mJsWDQC.svg" alt="" width="16" height="16" class="code-sample-copy-icon dark:invert-0 invert"><svg class="code-sample-check-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+<pre class="code-sample" id="code-feeaf3c4f038">
+<span class="code-sample-numbers" aria-hidden="true" data-pagefind-ignore>1</span>
+<span class="code-sample-fold" aria-hidden="true" data-pagefind-ignore></span><span class="code-sample-code">Service &quot;App\Reporting\StatusConverter&quot; has the tag &quot;flow.postgresql.value_converter&quot; with the unknown connection &quot;reports&quot;. Use one of: default, reporting.
+</span></pre>
+</div>
+
 <h3><a id="telemetry" href="#telemetry" class="heading-permalink mr-2" aria-hidden="true" tabindex="-1" title="Permalink"></a>Telemetry</h3>
 <p>To get distributed tracing, query logging, and metrics for a connection, enable telemetry on that connection.</p>
 <div class="code-sample-box" data-controller="code-viewer" data-code-viewer-language-value="yaml">
