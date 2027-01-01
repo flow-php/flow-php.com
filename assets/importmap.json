@@ -8,7 +8,7 @@
         "type": "js"
     },
     "\/assets\/@symfony\/stimulus-bundle\/controllers.js": {
-        "path": "\/assets\/@symfony\/stimulus-bundle\/controllers-oDrki_t.js",
+        "path": "\/assets\/@symfony\/stimulus-bundle\/controllers-yXLMVZ2.js",
         "type": "js"
     },
     "\/assets\/controllers\/outbound_link_controller.js": {
@@ -68,7 +68,7 @@
         "type": "js"
     },
     "\/assets\/codemirror\/completions\/flow-symbols.js": {
-        "path": "\/assets\/codemirror\/completions\/flow-symbols-1kEJT_l.js",
+        "path": "\/assets\/codemirror\/completions\/flow-symbols-40waNiF.js",
         "type": "js"
     },
     "\/assets\/codemirror\/php_signature.js": {
@@ -84,7 +84,7 @@
         "type": "js"
     },
     "\/assets\/controllers\/code_viewer_controller.js": {
-        "path": "\/assets\/controllers\/code_viewer_controller-CchM1dn.js",
+        "path": "\/assets\/controllers\/code_viewer_controller-QpObPg1.js",
         "type": "js"
     },
     "\/assets\/codemirror\/themes\/theme-flow.js": {
@@ -108,7 +108,7 @@
         "type": "js"
     },
     "\/assets\/codemirror\/completions\/flow-api.js": {
-        "path": "\/assets\/codemirror\/completions\/flow-api-lofe3BF.js",
+        "path": "\/assets\/codemirror\/completions\/flow-api-wveWPoA.js",
         "type": "js"
     },
     "\/assets\/controllers\/playground_output_controller.js": {
@@ -197,6 +197,10 @@
     },
     "\/assets\/controllers\/playground_reset_controller.js": {
         "path": "\/assets\/controllers\/playground_reset_controller-kG4KSM4.js",
+        "type": "js"
+    },
+    "\/assets\/controllers\/parallel_pipeline_controller.js": {
+        "path": "\/assets\/controllers\/parallel_pipeline_controller-kYSDEmp.js",
         "type": "js"
     },
     "\/assets\/controllers\/playground_workspace_controller.js": {
