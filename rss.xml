@@ -4,7 +4,13 @@
         <link>https://flow-php.com/blog/</link>
         <atom:link href="https://flow-php.com/rss.xml" rel="self" type="application/rss+xml"/>
         <description>Articles, releases and guides from the Flow PHP data processing framework.</description>
-        <language>en</language>        <lastBuildDate>Tue, 17 Nov 2026 00:00:00 +0000</lastBuildDate>        <item>
+        <language>en</language>        <lastBuildDate>Fri, 01 Jan 2027 00:00:00 +0000</lastBuildDate>        <item>
+            <title>Flow PHP - Release 0.50.0</title>
+            <link>https://flow-php.com/blog/2027-01-01/flow-php-release-0500/</link>
+            <guid isPermaLink="true">https://flow-php.com/blog/2027-01-01/flow-php-release-0500/</guid>
+            <description>ClickHouse, PostgreSQL extension types, safe replace of shared files, Apache 2.0 license and a look back at 2026.</description>
+            <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+        </item>        <item>
             <title>Flow PHP - Release 0.48.0</title>
             <link>https://flow-php.com/blog/2026-11-17/flow-php-release-0480/</link>
             <guid isPermaLink="true">https://flow-php.com/blog/2026-11-17/flow-php-release-0480/</guid>
